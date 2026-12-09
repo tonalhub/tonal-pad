@@ -188,7 +188,8 @@
   const pretty = text => text.replace(/([A-G])b/g, '$1♭').replace(/([A-G])#/g, '$1♯');
   function showPlayed(atom, notes, chord) {
     $('played').textContent = P.dotOctaves(atom);
-    $('played-notes').textContent = [...notes].sort((a, b) => a - b).map(noteName).join(' ');
+    const sorted = [...notes].sort((a, b) => a - b), spelled = P.noteNames(atom, state.key, sorted);
+    $('played-notes').textContent = sorted.map((n, i) => spelled[i] || noteName(n)).join(' ');
     const sounding = chord && state.voicing === 'smart' && lastSmart && lastSmart.text === atom ? lastSmart.pitches : undefined;
     const labels = P.chordLabels(atom, state.key, sounding);
     $('played-chord').textContent = labels ? pretty(labels.chord) : '';
@@ -301,10 +302,6 @@
     state.length = beats;
     for (const b of document.querySelectorAll('[data-length]')) b.setAttribute('aria-pressed', String(Number(b.dataset.length) === beats));
   }
-  function stepLength(direction) {
-    const i = P.LENGTHS.findIndex(l => l.beats === state.length);
-    setLength(P.LENGTHS[Math.max(0, Math.min(P.LENGTHS.length - 1, i + direction))].beats);
-  }
   /** Pads just play by default; Step record (in the Steps panel) shows the recorder and records steps. */
   const recording = () => state.stepMode;
   function setStepMode(on) {
@@ -323,20 +320,6 @@
     if (key.kind === 'arpeggiator') { setArp(!state.arp); return true; }
     return false;
   }
-  /** Recorder keys: R record, Space rest, Backspace remove, [ ] step length, Enter play. */
-  function recorderKey(event) {
-    if (!state.stepMode) return false;
-    if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return false;
-    switch (event.code) {
-      case 'Space': addStep({ text: '0', notes: [], beats: state.length }); return true;
-      case 'Backspace': removeStep(); return true;
-      case 'BracketLeft': stepLength(-1); return true;
-      case 'BracketRight': stepLength(1); return true;
-      case 'Enter': play(); return true;
-      default: return false;
-    }
-  }
-
   // --- Input: computer keyboard ---------------------------------------------
   const pressed = new Map(); // code → signature of the pad to light
   const typing = el => el && (el.tagName === 'INPUT' || el.tagName === 'SELECT' || el.tagName === 'TEXTAREA');
@@ -349,7 +332,6 @@
       if (!event.repeat) { flashKey(event.code); setMode(state.mode === 'drums' ? 'chords' : 'drums'); }
       return;
     }
-    if (recorderKey(event)) { event.preventDefault(); if (!event.repeat) { start(); flashKey(event.code); } return; }
     if (state.mode === 'drums') {
       const hit = P.drumKey(event);
       if (!hit) return;
@@ -503,10 +485,10 @@
     for (const cap of document.querySelectorAll('.cap[data-code]')) cap.classList.toggle('active', codes.has(cap.dataset.code));
   }
   function flashKey(code) {
-    const cap = document.querySelector('.cap[data-code="' + code + '"]');
-    if (!cap) return;
-    cap.classList.add('active');
-    setTimeout(() => cap.classList.remove('active'), 150);
+    for (const cap of document.querySelectorAll('.cap[data-code="' + code + '"]')) {
+      cap.classList.add('active');
+      setTimeout(() => cap.classList.remove('active'), 150);
+    }
   }
 
   // --- Rendering -------------------------------------------------------------
@@ -537,17 +519,7 @@
     document.body.classList.toggle('drums', drums);
     for (const b of document.querySelectorAll('[data-mode]')) b.setAttribute('aria-pressed', String(b.dataset.mode === state.mode));
     for (const id of ['chip-key', 'chip-scale', 'chip-octave', 'chip-voicing']) $(id).hidden = drums;
-    for (const drum of P.DRUM_KIT) {
-      const small = document.querySelector('.cap[data-code="Digit' + drum.digit + '"] small');
-      if (!small) continue;
-      small.dataset.chord = small.dataset.chord || small.textContent;
-      small.textContent = drums ? drum.name.toLowerCase() : small.dataset.chord;
-    }
     $('chip-drums').hidden = !drums;
-    for (const cap of document.querySelectorAll('.cap[data-drum]')) {
-      cap.classList.toggle('blank', !drums);
-      cap.querySelector('small').textContent = drums ? cap.dataset.drum : '';
-    }
   }
   function scriptText() {
     const head = '# Tonal Pad sketch\n<tempo=' + state.tempo + '> <4/4> <1=' + (stepsStart || state.key.name) + '>'

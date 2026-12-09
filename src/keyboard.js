@@ -65,6 +65,9 @@
     if (event.ctrlKey || event.metaKey) return;
     if (event.code === 'ArrowRight' || event.code === 'ArrowLeft') return { kind: 'scale', step: event.code === 'ArrowRight' ? 1 : -1 };
     if (event.code === 'ArrowUp' || event.code === 'ArrowDown') return { kind: 'color', step: event.code === 'ArrowUp' ? 1 : -1 };
+    // - and = are flat and sharp by position, so the top row works on every layout (UK £ on Shift+3).
+    if (event.code === 'Minus' || event.code === 'NumpadSubtract') return { kind: 'accidental', delta: -1 };
+    if (event.code === 'Equal' || event.code === 'NumpadAdd') return { kind: 'accidental', delta: 1 };
     const typed = event.key && event.key.length === 1 && event.key.charCodeAt(0) < 128 ? event.key : undefined;
     const ch = typed || (BY_POSITION[event.code] ? BY_POSITION[event.code][event.shiftKey ? 1 : 0] : undefined);
     if (ch === '#') return { kind: 'accidental', delta: 1 };
@@ -333,7 +336,7 @@
       { code: 'PadQ', key: "'", label: "'", title: "Minor seventh (') — tap again to clear" }, { code: 'PadQQ', key: '"', label: '"', title: 'Major seventh (") — tap again to clear' }]
       .map(k => ({ ...k, tone: 'func' })),
     [{ code: 'Digit8', key: '8', label: '8 ↓', title: 'Octave down (8)' }, { code: 'Digit9', key: '9', label: '9 ↑', title: 'Octave up (9)' },
-      { code: 'KeyB', key: 'b', label: '♭', title: 'Semitone down (b): hold to shift, tap to stay' }, { code: 'PadSharp', key: '#', label: '♯', title: 'Semitone up (#): hold to shift, tap to stay' },
+      { code: 'KeyB', key: 'b', label: '♭', title: 'Flat, semitone down (- or b): hold to shift, tap to stay' }, { code: 'PadSharp', key: '#', label: '♯', title: 'Sharp, semitone up (= or #): hold to shift, tap to stay' },
       { code: 'KeyM', key: 'm', label: 'm', title: 'Hold: the sounding chord major ⇄ minor (m)' }].map(k => ({ ...k, tone: 'mod' })),
     [{ code: 'ArrowLeft', key: 'ArrowLeft', label: '◂ Scale', title: 'Previous scale (←)' }, { code: 'ArrowRight', key: 'ArrowRight', label: 'Scale ▸', title: 'Next scale (→)' },
       { code: 'KeyM', key: 'M', label: 'Maj ⇄ min', title: 'Degrees 1–7: major scale ⇄ minor scale (Shift+M)', shift: true },

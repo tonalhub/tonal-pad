@@ -68,6 +68,9 @@ test('key mapping follows key position and case', () => {
   assert.deepEqual({ ...key('KeyV', { shiftKey: true }) }, { kind: 'path', letter: 'V' });
   assert.deepEqual({ ...key('Comma', { key: ',' }) }, { kind: 'figure', mark: ',' });
   assert.deepEqual({ ...key('Digit3', { shiftKey: true, key: '#' }) }, { kind: 'accidental', delta: 1 });
+  assert.deepEqual({ ...key('Minus', { key: '-' }) }, { kind: 'accidental', delta: -1 });
+  assert.deepEqual({ ...key('Equal', { key: '=' }) }, { kind: 'accidental', delta: 1 });
+  assert.deepEqual({ ...key('Equal', { shiftKey: true, key: '+' }) }, { kind: 'accidental', delta: 1 }, 'by position, Shift or not');
   assert.deepEqual({ ...key('Digit0') }, { kind: 'arpeggiator' });
   assert.equal(key('KeyQ'), undefined);
   assert.equal(key('Digit5', { metaKey: true }), undefined, 'browser shortcuts stay free');
@@ -221,4 +224,12 @@ test('a drum track goes to MIDI channel 10', () => {
   const bytes = [...P.midiFile([], { drums: [{ text: '[Kx]', notes: [36, 42], velocities: { 36: 114, 42: 90 }, beats: 1 }], velocity: 90 })];
   assert.deepEqual(bytes.slice(8, 12), [0, 1, 0, 2]);
   assert.deepEqual(bytes.flatMap((b, i) => (b === 0x99 ? [[bytes[i + 1], bytes[i + 2]]] : [])), [[36, 114], [42, 90]]);
+});
+
+test('note names follow the written spelling', () => {
+  const C = P.readKey('C');
+  assert.equal(P.noteNames('7b', C, [70]).join(' '), 'B♭4');
+  assert.equal(P.noteNames('4#', C, [66]).join(' '), 'F♯4');
+  assert.equal(P.noteNames('[5#2#7#8]', C, [60, 63, 68]).join(' '), 'B♯3 D♯4 G♯4');
+  assert.equal(P.noteNames('sN', C, P.chordNotes('sN', C)).join(' '), 'G♭4 B♭4 D♭5');
 });

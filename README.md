@@ -37,6 +37,8 @@ The Roman numeral and chord symbol are shown beside the function, so you can rea
 - **Play first, record when you want**: the pads just play. Press **Step record** in the Steps panel and each chord, note or drum hit becomes a step; set its length, add rests, then open it in TonalScript or save a MIDI file.
 - No install, no account, no build step, no network requests: one HTML page and a few small scripts.
 - Works in any key: numbers are degrees, so the same fingers play in C, E♭ or F♯ minor.
+- The top row does it all: `1`–`7` degrees, `8` `9` octave, `0` arpeggio, `-` `=` flat and sharp. Keys are read
+  by position, so a UK or other QWERTY keyboard plays the same as a US one.
 - Real harmony, not chord presets: German function theory (`T S D`), relations (`Tp`, `DD`), sevenths, inversions,
   diminished chords, suspensions and drop voicings, the same way TonalScript writes them.
 
@@ -110,12 +112,8 @@ length chosen in the recorder. Steps become TonalScript with rhythm, a bar line 
 A step that runs over a bar line is split there and tied. A function's `~` means sus4, so a chord held
 over the bar line is written as the notes it sounded, in brackets, and tied: `T-- [1̇64] | [1̇64]~ D-- |`.
 
-| Key | In the recorder |
-| --- | --- |
-| `[` `]` | Step length: 1/16, 1/8, 1/4, 1/2, 3/4, whole |
-| `Space` | Add a rest |
-| `Backspace` | Remove the last step |
-| `Enter` | Play the steps (to the built-in sound and MIDI out) |
+The recorder's buttons set the step length, add a rest (**Rest**), remove the last step (**⌫**) and play
+the steps (**▶**).
 
 - **Save MIDI** writes a type-1 Standard MIDI File (tempo track and one note track on the chosen channel)
   that you can drag onto a track in any DAW.

@@ -138,13 +138,18 @@ textarea{width:100%;min-height:5.5rem;border:1px solid var(--line);border-radius
 .kb-row{display:flex;gap:.28rem}
 .cap{flex:1 1 0;min-width:0;min-height:3.05rem;border:1px solid var(--line);border-bottom-width:3px;border-radius:8px;background:var(--panel-2);padding:.2rem .3rem;display:flex;flex-direction:column;justify-content:space-between}
 .cap b{font-size:.9rem}
-.cap small{font-size:.66rem;line-height:1.1;color:var(--muted)}
+.cap small{font-size:.66rem;line-height:1.1;color:var(--muted);hyphens:manual;-webkit-hyphens:manual}
 .cap.w15{flex-grow:1.5}.cap.w18{flex-grow:1.8}.cap.w22{flex-grow:2.2}.cap.w6{flex-grow:6}
 .cap.blank{opacity:.35}
 .cap.k-degree{background:var(--degree)}.cap.k-degree small{color:var(--degree-ink)}
 .cap.k-func{background:var(--func)}.cap.k-func small{color:var(--func-ink)}
 .cap.k-bass{background:var(--bass)}.cap.k-bass small{color:var(--bass-ink)}
-.cap.k-rec{border-color:var(--rec)}.cap.k-rec small{color:var(--rec)}
+.cap.k-mode{border-color:var(--accent)}.cap.k-mode small{color:var(--accent)}
+.cap.k-drum{background:var(--degree)}.cap.k-drum small{color:var(--degree-ink)}
+.cap.k-acc{background:var(--mod)}.cap.k-acc small{color:var(--mod-ink);font-size:.72rem}
+.cap.k-mod{background:var(--mod)}.cap.k-mod small{color:var(--mod-ink)}
+.keymap.kb-drums,.legend.legend-drums,body.drums .keymap.kb-chords,body.drums .legend.legend-chords{display:none}
+body.drums .keymap.kb-drums{display:block}body.drums .legend.legend-drums{display:flex}
 .cap.active{background:var(--on);color:var(--on-ink)}.cap.active small{color:var(--on-ink)}
 .legend{display:flex;flex-wrap:wrap;gap:.4rem 1rem;margin-top:.6rem;font-size:.82rem;color:var(--muted)}
 .legend i{display:inline-block;width:.8rem;height:.8rem;border-radius:3px;margin-right:.3rem;vertical-align:-1px;border:1px solid var(--line)}
@@ -216,13 +221,13 @@ body.mini .pad.degree{min-height:3.1rem;font-size:1.2rem}
 </section>
 
 <div class="transport" role="toolbar" aria-label="Step recorder">
-  <div class="seg" role="group" aria-label="Step length ([ and ])">
+  <div class="seg" role="group" aria-label="Step length">
     <button type="button" data-length="0.25" title="Sixteenth">1/16</button><button type="button" data-length="0.5" title="Eighth">1/8</button><button type="button" data-length="1" title="Quarter">1/4</button><button type="button" data-length="2" title="Half">1/2</button><button type="button" data-length="3" title="Dotted half">3/4</button><button type="button" data-length="4" title="Whole">1</button>
   </div>
-  <button id="rest" type="button" title="Add a rest (Space)">Rest</button>
-  <button id="undo" type="button" aria-label="Remove the last step" title="Remove the last step (Backspace)">⌫</button>
+  <button id="rest" type="button" title="Add a rest">Rest</button>
+  <button id="undo" type="button" aria-label="Remove the last step" title="Remove the last step">⌫</button>
   <span class="sep"></span>
-  <button class="play-btn" data-play type="button" aria-label="Play the steps" title="Play the steps to the sound and MIDI out (Enter)">▶</button>
+  <button class="play-btn" data-play type="button" aria-label="Play the steps" title="Play the steps to the sound and MIDI out">▶</button>
   <button data-save-midi type="button" title="Save the steps as a MIDI file for your DAW">Save MIDI</button>
 </div>
 
@@ -281,12 +286,12 @@ body.mini .pad.degree{min-height:3.1rem;font-size:1.2rem}
 
   <section class="panel wide" aria-labelledby="h-keys">
     <h2 id="h-keys">Keys at a glance</h2>
-    <div class="keymap"><div class="kb" aria-hidden="true">
+    <div class="keymap kb-chords"><div class="kb" aria-hidden="true">
       <div class="kb-row">
-        <div class="cap k-rec" data-code="Backquote"><b>`</b><small>chords / drums</small></div>
+        <div class="cap k-mode" data-code="Backquote"><b>`</b><small>chords / drums</small></div>
         <div class="cap k-degree" data-code="Digit1"><b>1</b><small>degree</small></div>
         <div class="cap k-degree" data-code="Digit2"><b>2</b><small>degree</small></div>
-        <div class="cap k-degree" data-code="Digit3"><b>3</b><small>degree · ⇧ ♯</small></div>
+        <div class="cap k-degree" data-code="Digit3"><b>3</b><small>degree</small></div>
         <div class="cap k-degree" data-code="Digit4"><b>4</b><small>degree</small></div>
         <div class="cap k-degree" data-code="Digit5"><b>5</b><small>degree</small></div>
         <div class="cap k-degree" data-code="Digit6"><b>6</b><small>degree</small></div>
@@ -294,8 +299,8 @@ body.mini .pad.degree{min-height:3.1rem;font-size:1.2rem}
         <div class="cap" data-code="Digit8"><b>8</b><small>octave ↓</small></div>
         <div class="cap" data-code="Digit9"><b>9</b><small>octave ↑</small></div>
         <div class="cap" data-code="Digit0"><b>0</b><small>arpeggio</small></div>
-        <div class="cap blank" data-code="Minus" data-drum="lower / ghost"><b>-</b><small></small></div><div class="cap blank" data-code="Equal" data-drum="alternate"><b>=</b><small></small></div>
-        <div class="cap k-rec w18" data-code="Backspace"><b>⌫</b><small>remove step</small></div>
+        <div class="cap k-acc" data-code="Minus"><b>-</b><small>♭ flat</small></div><div class="cap k-acc" data-code="Equal"><b>=</b><small>♯ sharp</small></div>
+        <div class="cap blank w18"><b>⌫</b><small></small></div>
       </div>
       <div class="kb-row">
         <div class="cap blank w15"><b>Tab</b></div>
@@ -304,8 +309,8 @@ body.mini .pad.degree{min-height:3.1rem;font-size:1.2rem}
         <div class="cap k-func" data-code="KeyT"><b>T</b><small>tonic</small></div>
         <div class="cap blank"><b>Y</b></div><div class="cap blank"><b>U</b></div><div class="cap blank"><b>I</b></div><div class="cap blank"><b>O</b></div>
         <div class="cap k-func" data-code="KeyP"><b>P</b><small>relative</small></div>
-        <div class="cap k-rec" data-code="BracketLeft"><b>[</b><small>shorter</small></div>
-        <div class="cap k-rec" data-code="BracketRight"><b>]</b><small>longer</small></div>
+        <div class="cap blank"><b>[</b><small></small></div>
+        <div class="cap blank"><b>]</b><small></small></div>
         <div class="cap k-bass w15" data-code="Backslash"><b>\</b><small>bass 4th</small></div>
       </div>
       <div class="kb-row">
@@ -318,13 +323,13 @@ body.mini .pad.degree{min-height:3.1rem;font-size:1.2rem}
         <div class="cap blank"><b>H</b></div><div class="cap blank"><b>J</b></div><div class="cap blank"><b>K</b></div><div class="cap blank"><b>L</b></div>
         <div class="cap k-bass" data-code="Semicolon"><b>;</b><small>bass 7th · ⇧ 5th</small></div>
         <div class="cap k-func" data-code="Quote"><b>'</b><small>7th · ⇧ maj7</small></div>
-        <div class="cap k-rec w22" data-code="Enter"><b>Enter</b><small>play steps</small></div>
+        <div class="cap blank w22"><b>Enter</b><small></small></div>
       </div>
       <div class="kb-row">
         <div class="cap w22"><b>Shift</b><small>major: T S D N P G</small></div>
         <div class="cap blank"><b>Z</b></div><div class="cap blank"><b>X</b></div><div class="cap blank"><b>C</b></div>
         <div class="cap k-func" data-code="KeyV"><b>V</b><small>dim · ⇧ dim7</small></div>
-        <div class="cap" data-code="KeyB"><b>B</b><small>♭ semitone</small></div>
+        <div class="cap" data-code="KeyB"><b>B</b><small>♭ (as -)</small></div>
         <div class="cap k-func" data-code="KeyN"><b>N</b><small>semitone up</small></div>
         <div class="cap" data-code="KeyM"><b>M</b><small>maj ⇄ min</small></div>
         <div class="cap k-bass" data-code="Comma"><b>,</b><small>bass 3rd</small></div>
@@ -334,16 +339,85 @@ body.mini .pad.degree{min-height:3.1rem;font-size:1.2rem}
       </div>
       <div class="kb-row">
         <div class="cap blank w22"></div>
-        <div class="cap k-rec w6" data-code="Space"><b>Space</b><small>rest step</small></div>
+        <div class="cap blank w6"><b>Space</b><small></small></div>
         <div class="cap" data-code="ArrowLeft"><b>←</b><small>scale</small></div>
         <div class="cap" data-code="ArrowUp"><b>↑ ↓</b><small>colour</small></div>
         <div class="cap" data-code="ArrowRight"><b>→</b><small>scale</small></div>
       </div>
     </div></div>
-    <div class="legend"><span><i style="background:var(--degree)"></i>Degrees — while held, the top note of the chord</span>
+    <div class="legend legend-chords"><span><i style="background:var(--degree)"></i>Degrees — while held, the top note of the chord</span>
       <span><i style="background:var(--func)"></i>Chords and sevenths (lowercase = minor)</span>
-      <span><i style="background:var(--bass)"></i>Bass of the held chord</span>
-      <span><i style="border-color:var(--rec)"></i>Step recorder</span></div>
+      <span><i style="background:var(--bass)"></i>Bass of the held chord</span></div>
+    <div class="keymap kb-drums"><div class="kb" aria-hidden="true">
+      <div class="kb-row">
+        <div class="cap k-mode" data-code="Backquote"><b>`</b><small>chords</small></div>
+        <div class="cap k-drum" data-code="Digit1"><b>1</b><small>bass drum</small></div>
+        <div class="cap k-drum" data-code="Digit2"><b>2</b><small>snare</small></div>
+        <div class="cap k-drum" data-code="Digit3"><b>3</b><small>closed hi-hat</small></div>
+        <div class="cap k-drum" data-code="Digit4"><b>4</b><small>low tom</small></div>
+        <div class="cap k-drum" data-code="Digit5"><b>5</b><small>mid tom</small></div>
+        <div class="cap k-drum" data-code="Digit6"><b>6</b><small>hi tom</small></div>
+        <div class="cap k-drum" data-code="Digit7"><b>7</b><small>crash</small></div>
+        <div class="cap k-drum" data-code="Digit8"><b>8</b><small>ride</small></div>
+        <div class="cap k-drum" data-code="Digit9"><b>9</b><small>open hi-hat</small></div>
+        <div class="cap blank"><b>0</b><small></small></div>
+        <div class="cap k-mod" data-code="Minus"><b>-</b><small>lower / ghost</small></div>
+        <div class="cap k-mod" data-code="Equal"><b>=</b><small>alter&shy;nate</small></div>
+        <div class="cap blank w18"><b>⌫</b><small></small></div>
+      </div>
+      <div class="kb-row">
+        <div class="cap blank w15"><b>Tab</b></div>
+        <div class="cap blank"><b>Q</b><small></small></div>
+        <div class="cap blank"><b>W</b><small></small></div>
+        <div class="cap blank"><b>E</b><small></small></div>
+        <div class="cap k-drum" data-code="KeyR"><b>R</b><small>ride</small></div>
+        <div class="cap k-drum" data-code="KeyT"><b>T</b><small>tam&shy;bou&shy;rine</small></div>
+        <div class="cap blank"><b>Y</b><small></small></div>
+        <div class="cap blank"><b>U</b><small></small></div>
+        <div class="cap blank"><b>I</b><small></small></div>
+        <div class="cap k-drum" data-code="KeyO"><b>O</b><small>open hi-hat</small></div>
+        <div class="cap k-drum" data-code="KeyP"><b>P</b><small>pedal hi-hat</small></div>
+        <div class="cap blank"><b>[</b><small></small></div>
+        <div class="cap blank"><b>]</b><small></small></div>
+        <div class="cap blank w15"><b>\</b></div>
+      </div>
+      <div class="kb-row">
+        <div class="cap blank w18"><b>Caps</b></div>
+        <div class="cap blank"><b>A</b><small></small></div>
+        <div class="cap k-drum" data-code="KeyS"><b>S</b><small>snare</small></div>
+        <div class="cap blank"><b>D</b><small></small></div>
+        <div class="cap blank"><b>F</b><small></small></div>
+        <div class="cap blank"><b>G</b><small></small></div>
+        <div class="cap k-drum" data-code="KeyH"><b>H</b><small>hi tom</small></div>
+        <div class="cap blank"><b>J</b><small></small></div>
+        <div class="cap k-drum" data-code="KeyK"><b>K</b><small>bass drum</small></div>
+        <div class="cap k-drum" data-code="KeyL"><b>L</b><small>low tom</small></div>
+        <div class="cap blank"><b>;</b><small></small></div>
+        <div class="cap blank"><b>'</b><small></small></div>
+        <div class="cap blank w22"><b>Enter</b><small></small></div>
+      </div>
+      <div class="kb-row">
+        <div class="cap k-mod w22" data-code="ShiftLeft"><b>Shift</b><small>accent</small></div>
+        <div class="cap blank"><b>Z</b><small></small></div>
+        <div class="cap k-drum" data-code="KeyX"><b>X</b><small>closed hi-hat</small></div>
+        <div class="cap k-drum" data-code="KeyC"><b>C</b><small>crash</small></div>
+        <div class="cap blank"><b>V</b><small></small></div>
+        <div class="cap k-mod" data-code="KeyB"><b>B</b><small>lower / ghost</small></div>
+        <div class="cap blank"><b>N</b><small></small></div>
+        <div class="cap k-drum" data-code="KeyM"><b>M</b><small>mid tom</small></div>
+        <div class="cap blank"><b>,</b><small></small></div>
+        <div class="cap blank"><b>.</b><small></small></div>
+        <div class="cap blank"><b>/</b><small></small></div>
+        <div class="cap k-mod w22" data-code="ShiftRight"><b>Shift</b><small>accent</small></div>
+      </div>
+      <div class="kb-row">
+        <div class="cap blank w22"></div>
+        <div class="cap blank w6"><b>Space</b><small></small></div>
+        <div class="cap blank w22"></div>
+      </div>
+    </div></div>
+    <div class="legend legend-drums"><span><i style="background:var(--degree)"></i>Drums — 1–9 or the editor's letters</span>
+      <span><i style="background:var(--mod)"></i>Hold with a drum: lower / ghost, alternate, accent</span></div>
   </section>
 
   <details class="panel wide">
@@ -355,7 +429,7 @@ body.mini .pad.degree{min-height:3.1rem;font-size:1.2rem}
       <tr><td><kbd>p</kbd> then <kbd>Shift</kbd>+<kbd>T</kbd></td><td>The relative minor, A minor in C (<code>Tp</code>, vi). The relation stays until you press it again.</td></tr>
       <tr><td><kbd>Shift</kbd>+<kbd>D</kbd> + <b>D</b> pad</td><td>Hold D on the keyboard and tap the on-screen D pad: the dominant of the dominant (<code>DD</code>).</td></tr>
       <tr><td><kbd>Shift</kbd>+<kbd>V</kbd> then <kbd>Shift</kbd>+<kbd>D</kbd></td><td>The diminished seventh on the leading tone (<code>Dvv</code>, vii°⁷).</td></tr>
-      <tr><td><kbd>b</kbd> / <kbd>#</kbd></td><td>Semitone down / up: hold to shift, tap with nothing held to stay there.</td></tr>
+      <tr><td><kbd>-</kbd> / <kbd>=</kbd></td><td>Flat / sharp, a semitone down / up: hold to shift, tap with nothing held to stay there. <kbd>b</kbd> and <kbd>#</kbd> do the same.</td></tr>
       <tr><td><kbd>[</kbd> <kbd>]</kbd>, <kbd>Space</kbd></td><td>Set the length of the next steps; add a rest. Each chord or note you play is one step.</td></tr>
     </table>
     <p><b>Voicing.</b> <i>Close</i> plays each chord in close position under its top note, as the TonalScript editor does.
@@ -374,13 +448,13 @@ body.mini .pad.degree{min-height:3.1rem;font-size:1.2rem}
   playback and export.
 </footer>
 </main>
-<script src="src/harmony.js?v=4"></script>
-<script src="src/analysis.js?v=4"></script>
-<script src="src/voicing.js?v=4"></script>
-<script src="src/recorder.js?v=4"></script>
-<script src="src/keyboard.js?v=4"></script>
-<script src="src/sound.js?v=4"></script>
-<script src="src/drums.js?v=4"></script>
-<script src="src/app.js?v=4"></script>
+<script src="src/harmony.js?v=8"></script>
+<script src="src/analysis.js?v=8"></script>
+<script src="src/voicing.js?v=8"></script>
+<script src="src/recorder.js?v=8"></script>
+<script src="src/keyboard.js?v=8"></script>
+<script src="src/sound.js?v=8"></script>
+<script src="src/drums.js?v=8"></script>
+<script src="src/app.js?v=8"></script>
 </body>
 </html>

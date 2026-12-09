@@ -275,6 +275,27 @@
     return atoms.every(Boolean) ? '[' + atoms.join('') + ']' : undefined;
   }
 
+  /**
+   * Note names for the sounding notes, spelled from what was played: 7b is B♭4 and 4# is F♯4 in C,
+   * and a function or bracket keeps its chord spelling. A note it cannot place is left undefined.
+   */
+  function noteNames(text, key, notes) {
+    const written = String(text || '');
+    const bracket = /^\[(.*)\]$/.exec(written);
+    const tones = (bracket ? bracket[1].match(/[1-7](?:#{1,2}|b{1,2})?[89]*/g) || [] : [written])
+      .map(atom => readAtom(atom, key)).filter(Boolean);
+    if (!tones.length) {
+      const fn = readToken(written);
+      if (fn) tones.push(...realize(fn, key));
+    }
+    return notes.map(midi => {
+      const tone = tones.find(t => pc(t.midi) === pc(midi));
+      if (!tone) return undefined;
+      const octave = (midi - tone.alter - NATURALS[letterOf(tone.step)]) / 12 - 1;
+      return tone.step + (tone.alter > 0 ? '♯'.repeat(tone.alter) : '♭'.repeat(-tone.alter)) + octave;
+    });
+  }
+
   /** The pitch of a degree atom. */
   const atomMidi = (atom, key) => { const t = readAtom(atom, key); return t ? t.midi : NaN; };
 
@@ -289,6 +310,6 @@
   }
 
   root.TonalPad = Object.assign(root.TonalPad || {}, {
-    readKey, readToken, validPath, evaluate, chordPitches, chordLabels, chordParts, chordNotes, powerNotes, atomMidi, degreeAtom, atomOf, movedChordText, soundingBracket,
+    readKey, readToken, validPath, evaluate, chordPitches, chordLabels, chordParts, chordNotes, powerNotes, atomMidi, degreeAtom, atomOf, movedChordText, soundingBracket, noteNames,
   });
 })(typeof window !== 'undefined' ? window : globalThis);
