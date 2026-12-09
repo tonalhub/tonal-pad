@@ -12,15 +12,32 @@ Every chord shows its **Roman numeral** and chord symbol as you play (I, V⁶₅
 written down as [TonalScript](https://tonalscript.com) text. Save the steps as a **MIDI file** for your DAW,
 or open them in the [TonalScript editor](https://app.tonalscript.com) as a score with one click.
 
+## Chords by German function theory
+
+Tonal Pad plays chords the way German *Funktionstheorie* (Riemann's function theory, taught in German-speaking
+music schools) names them: by what a chord does in the key, not by its root letter. You choose a function,
+and the pad builds the chord in whatever key you are in.
+
+| Key | Function | In C major |
+| --- | --- | --- |
+| `T` `S` `D` | Tonic, subdominant, dominant (major) | C, F, G |
+| `t` `s` `d` | The same functions as minor chords | Cm, Fm, Gm |
+| `P` / `p` | *Parallele*: the relative chord, as in `Tp` | `Tp` = Am |
+| `G` / `g` | *Gegenklang*: the counter chord, as in `Tg` | `Tg` = Em |
+| `D` after a function | Its dominant, as in `DD`, the double dominant | `DD` = D |
+| `N` / `n` | A semitone up: the Neapolitan chord | `N` = D♭ |
+| `v` / `V` | Diminished / fully diminished seventh | `Dv` = B°, `Dvv` = B°⁷ |
+
+The Roman numeral and chord symbol are shown beside the function, so you can read each chord both ways.
+
 - **Drum pad** ([appendix](#appendix-drum-pad)): press `` ` `` for the TonalScript editor's twelve drum pads on `1`–`9`.
-- **Mini controller**: a small window with just the display, the recorder and the pads, to keep beside your DAW.
+- **Mini controller**: a small window with just the display and the pads (and the recorder after **Step record**), to keep beside your DAW.
 - **Four themes**: Studio (dark), Paper, Mint and Pink, remembered in your browser.
 - **Smart voice leading**: each chord moves to the four-voice position nearest the one before.
-- **Step recording**: each chord or note is one step; set its length, add rests, play it back to MIDI out.
-- **Play only**: one switch at the top hides the step recorder for the chord and drum pads, for live playing.
+- **Play first, record when you want**: the pads just play. Press **Step record** in the Steps panel and each chord, note or drum hit becomes a step; set its length, add rests, then open it in TonalScript or save a MIDI file.
 - No install, no account, no build step, no network requests: one HTML page and a few small scripts.
 - Works in any key: numbers are degrees, so the same fingers play in C, E♭ or F♯ minor.
-- Real harmony, not chord presets: functions (`T S D`), relations (`Tp`, `DD`), sevenths, inversions,
+- Real harmony, not chord presets: German function theory (`T S D`), relations (`Tp`, `DD`), sevenths, inversions,
   diminished chords, suspensions and drop voicings, the same way TonalScript writes them.
 
 ## Try it
@@ -80,7 +97,8 @@ pop-up blocker stops it, allow pop-ups for the page.
 
 ## Step recording
 
-With **Rec** on, everything you press together and release is one step, a chord or notes, with the step
+The pads only play until you press **Step record** in the Steps panel (in the mini window, at the top). The
+recorder then appears above the pads, and everything you press together and release is one step, a chord or notes, with the step
 length chosen in the recorder. Steps become TonalScript with rhythm, a bar line after every four beats:
 
 ```tonalscript
@@ -94,7 +112,6 @@ over the bar line is written as the notes it sounded, in brackets, and tied: `T-
 
 | Key | In the recorder |
 | --- | --- |
-| `R` | Record on / off (on the drum pad `R` is the ride; use the **Rec** button) |
 | `[` `]` | Step length: 1/16, 1/8, 1/4, 1/2, 3/4, whole |
 | `Space` | Add a rest |
 | `Backspace` | Remove the last step |
@@ -177,7 +194,7 @@ tambourine. Press `` ` `` again for chords.
   + gives a cross-stick `s̸` and a ride bell `r̸`. An accent is written in uppercase (`S`).
 - Pads struck together are one step, such as `[kx]`.
 - Drums go to MIDI channel 10, the General MIDI drum channel, whatever channel the chords use.
-- With **Rec** on, drum steps are recorded on their own row, with the same step lengths, rests and `⌫`.
+- In step recording, drum steps are recorded on their own row, with the same step lengths, rests and `⌫`.
   ▶ plays both rows together.
 - **Save MIDI** adds a drum track, and the TonalScript text gets a `<d>` drum row under the chords:
 

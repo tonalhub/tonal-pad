@@ -10,7 +10,7 @@
   // --- State -----------------------------------------------------------------
   const state = {
     key: P.readKey('C'), scale: 'Ion', colorLevel: 0, voicing: 'close',
-    arp: false, arpPattern: 'up', arpRate: 8, tempo: 100, record: true, length: 1, mode: 'chords', playOnly: false,
+    arp: false, arpPattern: 'up', arpRate: 8, tempo: 100, length: 1, mode: 'chords', stepMode: false,
   };
   const midi = new P.MidiOut(), synth = new P.Synth();
   let synthOn = true;
@@ -305,14 +305,13 @@
     const i = P.LENGTHS.findIndex(l => l.beats === state.length);
     setLength(P.LENGTHS[Math.max(0, Math.min(P.LENGTHS.length - 1, i + direction))].beats);
   }
-  function setRecord(on) { state.record = on; renderStatus(); }
-  /** Play only: both pads just play; the step recorder is hidden and records nothing. */
-  const recording = () => state.record && !state.playOnly;
-  function setPlayOnly(on) {
-    if (on && playing()) stopPlay();
-    state.playOnly = on;
-    try { localStorage.setItem('tonal-pad-play-only', on ? '1' : ''); } catch { /* storage may be off */ }
+  /** Pads just play by default; Step record (in the Steps panel) shows the recorder and records steps. */
+  const recording = () => state.stepMode;
+  function setStepMode(on) {
+    if (!on && playing()) stopPlay();
+    state.stepMode = on;
     renderStatus();
+    if (on && !document.body.classList.contains('mini')) document.querySelector('.display').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
   function setVoicing(value) { state.voicing = value; lastChord = undefined; apply(instrument.refresh()); renderStatus(); renderSteps(); }
   /** Keys that change a mode rather than play. Returns true when handled. */
@@ -325,11 +324,9 @@
   }
   /** Recorder keys: R record, Space rest, Backspace remove, [ ] step length, Enter play. */
   function recorderKey(event) {
-    if (state.playOnly) return false;
+    if (!state.stepMode) return false;
     if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return false;
     switch (event.code) {
-      // On the drum pad R is the ride, as in the editor; Rec stays on its button.
-      case 'KeyR': if (state.mode === 'drums') return false; setRecord(!state.record); return true;
       case 'Space': addStep({ text: '0', notes: [], beats: state.length }); return true;
       case 'Backspace': removeStep(); return true;
       case 'BracketLeft': stepLength(-1); return true;
@@ -522,7 +519,6 @@
     $('arp').checked = state.arp;
     $('key').value = state.key.name;
     $('voicing').value = state.voicing;
-    for (const b of document.querySelectorAll('[data-record]')) b.setAttribute('aria-pressed', String(state.record));
     $('chip-key').textContent = state.key.name;
     $('chip-scale').textContent = scale.name.replace(/ \(.*\)/, '');
     $('chip-octave').textContent = 'Oct ' + octave;
@@ -531,8 +527,11 @@
     $('chip-color').hidden = state.colorLevel === 0;
     $('chip-arp').hidden = !state.arp;
     $('chip-rec').hidden = !recording();
-    document.body.classList.toggle('play-only', state.playOnly);
-    for (const b of document.querySelectorAll('[data-play-only]')) b.setAttribute('aria-pressed', String(state.playOnly));
+    document.body.classList.toggle('step-mode', state.stepMode);
+    for (const b of document.querySelectorAll('[data-step-mode]')) {
+      b.setAttribute('aria-pressed', String(state.stepMode));
+      b.textContent = state.stepMode ? 'Stop step recording' : 'Step record';
+    }
     const drums = state.mode === 'drums';
     document.body.classList.toggle('drums', drums);
     for (const b of document.querySelectorAll('[data-mode]')) b.setAttribute('aria-pressed', String(b.dataset.mode === state.mode));
@@ -649,8 +648,7 @@
     on('channel', 'change', e => { router.release(midi); midi.channel = Number(e.target.value) - 1; renderMidi(); });
     on('panic', 'click', () => { releaseAll(); arpStop(); stopPlay(); stopDemo(); router.panic(); midi.send([0xb0 | P.DRUM_CHANNEL, 123, 0]); });
 
-    for (const b of document.querySelectorAll('[data-record]')) b.addEventListener('click', () => setRecord(!state.record));
-    for (const b of document.querySelectorAll('[data-play-only]')) b.addEventListener('click', () => setPlayOnly(!state.playOnly));
+    for (const b of document.querySelectorAll('[data-step-mode]')) b.addEventListener('click', () => setStepMode(!state.stepMode));
     for (const b of document.querySelectorAll('[data-mode]')) b.addEventListener('click', () => { start(); setMode(b.dataset.mode); });
     for (const b of document.querySelectorAll('[data-play]')) b.addEventListener('click', play);
     for (const b of document.querySelectorAll('[data-save-midi]')) b.addEventListener('click', saveMidi);
@@ -713,7 +711,6 @@
     }
     for (const b of document.querySelectorAll('[data-theme-choice]')) b.addEventListener('click', () => setTheme(b.dataset.themeChoice));
     setTheme(document.documentElement.dataset.theme || 'studio');
-    try { state.playOnly = localStorage.getItem('tonal-pad-play-only') === '1'; } catch { /* storage may be off */ }
     buildPads(); buildDrumPads(); bindControls(); setLength(1); renderStatus(); renderSteps(); renderLit(); renderMidi();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
