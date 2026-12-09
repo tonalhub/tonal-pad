@@ -3,10 +3,10 @@
 //
 // Turns a chord token such as T, 5D', 19Tp, or Dvv into sounding MIDI notes in a key.
 // Grammar (TonalScript functional notation, the subset the pad can play):
-//   [soprano] path [colour] [seventh] [figure]
+//   [soprano] path [color] [seventh] [figure]
 //   soprano  1–7, optional # / b, optional octave marks 9 (up) / 8 (down)   e.g. 5, 4#, 19
 //   path     T S D N (major) or t s d n (minor), then p P g G v N n, DD, SS  e.g. Tp, DD, Dvv
-//   colour   ~ sus4 · 9 sus2 · 99 augmented · 8 drop 2 · 88 drop 3
+//   color   ~ sus4 · 9 sus2 · 99 augmented · 8 drop 2 · 88 drop 3
 //   seventh  ' minor seventh · " major seventh
 //   figure   bass: . root · , third · : fifth · ; seventh · / second · \ fourth
 (function (root) {

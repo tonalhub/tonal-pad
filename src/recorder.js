@@ -18,7 +18,7 @@
 
   /**
    * Octave marks as TonalScript displays them: one dot per octave above or below the number,
-   * two octaves as a double dot (19 → 1̇, 18 → 1̣, 199 → 1̈). Function colours such as T9 stay as typed.
+   * two octaves as a double dot (19 → 1̇, 18 → 1̣, 199 → 1̈). Function colors such as T9 stay as typed.
    */
   function dotOctaves(text) {
     // Digits 0–7 are notes (a top note, a bass or a bracket member); the dots sit on the digit, before # or b.

@@ -5,12 +5,12 @@
 // sound, note off), so the same logic drives the built-in synth, MIDI out and the text log.
 //
 // - 1–7: a degree. While it is held it is the soprano: T S D N (Shift = major) build a chord
-//   below it (1T). P/p/G/g select a latched relation (Tp), v/V a diminished chord,
+//   below it (1T). P/p/G/g select a relation (Tp = pT): held with a chord it lasts while held, tapped alone it stays on, v/V a diminished chord,
 //   ' and " a seventh, and . , : ; / \ choose the bass. Releasing the degree ends the sound.
 // - T S D N with no degree held: a chord of its own while the letter is held.
 //   DD and SS compound while the first letter is held.
-// - 8 / 9: octave down / up. b / #: semitone down / up (hold to shift, tap to stay).
-// - ← →: one of twelve scales for the degrees. ↑ ↓: chord colour. m held: major ⇄ minor.
+// - 8 / 9: octave down / up. - / = (the keys right of 0) or b: semitone down / up (hold to shift, tap to stay).
+// - ← →: one of twelve scales for the degrees. ↑ ↓: chord color. m held: major ⇄ minor.
 //   Shift+M: the degrees between a major and a minor scale. 0: arpeggiator.
 (function (root) {
   'use strict';
@@ -38,60 +38,75 @@
   /** The scale written as script degrees, e.g. 1 2 3b 4 5 6b 7b. */
   const scalePattern = id => SCALES[scaleIndex(id)].alters.map((a, i) => String(i + 1) + (a < 0 ? 'b' : a > 0 ? '#' : '')).join(' ');
 
-  /** Chord colours the ↑ ↓ keys step through, written after the function path. */
+  /** Chord colors the ↑ ↓ keys step through, written after the function path. */
   const CHORD_COLORS = [
     { level: 3, mark: '99', name: 'Aug' }, { level: 2, mark: '9', name: 'Sus2' }, { level: 1, mark: '~', name: 'Sus4' },
     { level: 0, mark: '', name: 'Plain' }, { level: -1, mark: '8', name: 'Drop 2' }, { level: -2, mark: '88', name: 'Drop 3' },
   ];
   const colorMark = level => (CHORD_COLORS.find(c => c.level === level) || { mark: '' }).mark;
 
-  /** Punctuation by its US key position, for input methods that report no character. */
-  const BY_POSITION = { Quote: ["'", '"'], Semicolon: [';', ':'], Period: ['.', '.'], Comma: [',', ','], Slash: ['/', '/'], Backslash: ['\\', '\\'], IntlBackslash: ['\\', '\\'] };
+  /**
+   * Punctuation by its US key position, for keys whose printed character is not a figure:
+   * a German keyboard plays the - key as / (Shift: \\ bass 4th) and Shift+Ä as ". ; and : need
+   * no fallback (German types them with Shift on , and .), and the # key is sharp. Input methods
+   * that report no character use it too.
+   */
+  const BY_POSITION = { Quote: ["'", '"'], Period: ['.', '.'], Comma: [',', ','], Slash: ['/', '\\'], Backslash: ['\\', '\\'] };
+  /** US Shift symbols typed while Shift holds a major chord: Shift+, is still the bass 3rd. */
+  const SHIFTED = { '<': ['Comma', ','], '>': ['Period', '.'], '?': ['Slash', '/'], '|': ['Backslash', '\\'] };
+
+  function symbolKey(ch) {
+    if (ch === "'" || ch === '"') return { kind: 'seventh', mark: ch };
+    if ('.,:;/\\'.includes(ch)) return { kind: 'figure', mark: ch };
+  }
+  function letterKey(letter, upper) {
+    if (letter === 'B') return { kind: 'accidental', delta: -1 };
+    if (letter === 'R') return { kind: 'reset' };
+    if ('TSDN'.includes(letter)) return { kind: 'function', letter, minor: !upper };
+    if (letter === 'P' || letter === 'G') return { kind: 'path', letter: upper ? letter : letter.toLowerCase() };
+    if (letter === 'V') return { kind: 'path', letter: upper ? 'V' : 'v' };
+    if (letter === 'M') return upper ? { kind: 'scaleMode' } : { kind: 'flip' };
+  }
 
   /**
-   * What a key does, or undefined. Symbols are read by the typed character, so they follow
-   * the printed key on every layout; digits and letters by key position, so Shift and
-   * non-Latin input methods do not change them.
+   * What a key does, or undefined. One rule for every layout (US, UK, German …):
+   * - the number row 1–0 and the two keys right of 0 (♭ ♯) go by position, so Shift and the
+   *   layout never change them;
+   * - every other key goes by the character printed on it (typed), so : on a German keyboard is
+   *   Shift+. and T is T on QWERTZ or AZERTY;
+   * - a figure that a layout has only on the number row also works from its US position.
    */
   function playKey(event) {
-    if (event.ctrlKey && event.altKey && !event.metaKey) {
-      // AltGr on Windows reports Control+Alt; only the symbols it types count.
-      const symbol = event.key && event.key.length === 1 ? event.key : '';
-      if (symbol === '#') return { kind: 'accidental', delta: 1 };
-      if (symbol === "'" || symbol === '"') return { kind: 'seventh', mark: symbol };
-      if (symbol && '.,:;/\\'.includes(symbol)) return { kind: 'figure', mark: symbol };
-      return;
-    }
-    if (event.ctrlKey || event.metaKey) return;
-    if (event.code === 'ArrowRight' || event.code === 'ArrowLeft') return { kind: 'scale', step: event.code === 'ArrowRight' ? 1 : -1 };
-    if (event.code === 'ArrowUp' || event.code === 'ArrowDown') return { kind: 'color', step: event.code === 'ArrowUp' ? 1 : -1 };
-    // - and = are flat and sharp by position, so the top row works on every layout (UK £ on Shift+3).
-    if (event.code === 'Minus' || event.code === 'NumpadSubtract') return { kind: 'accidental', delta: -1 };
-    if (event.code === 'Equal' || event.code === 'NumpadAdd') return { kind: 'accidental', delta: 1 };
     const typed = event.key && event.key.length === 1 && event.key.charCodeAt(0) < 128 ? event.key : undefined;
-    const ch = typed || (BY_POSITION[event.code] ? BY_POSITION[event.code][event.shiftKey ? 1 : 0] : undefined);
-    if (ch === '#') return { kind: 'accidental', delta: 1 };
-    if (event.code === 'Digit3' && event.shiftKey && (event.key === 'Process' || event.key === 'Unidentified')) return { kind: 'accidental', delta: 1 };
-    if (ch === "'" || ch === '"') return { kind: 'seventh', mark: ch };
-    if (ch && '.,:;/\\'.includes(ch)) return { kind: 'figure', mark: ch };
-    const unshifted = ch ? { '<': ',', '>': '.', '?': '/', '|': '\\' }[ch] : undefined;
-    if (unshifted) return { kind: 'figure', mark: unshifted };
-    const digit = /^(?:Digit|Numpad)([0-9])$/.exec(event.code || '');
+    // AltGr on Windows reports Control+Alt; only the symbols it types count.
+    if (event.ctrlKey && event.altKey && !event.metaKey) return typed ? symbolKey(typed) : undefined;
+    if (event.ctrlKey || event.metaKey) return;
+    const code = event.code || '';
+    if (code === 'ArrowRight' || code === 'ArrowLeft') return { kind: 'scale', step: code === 'ArrowRight' ? 1 : -1 };
+    if (code === 'ArrowUp' || code === 'ArrowDown') return { kind: 'color', step: code === 'ArrowUp' ? 1 : -1 };
+    // By position: the two keys right of 0 are flat and sharp on every layout.
+    if (code === 'Minus' || code === 'NumpadSubtract') return { kind: 'accidental', delta: -1 };
+    if (code === 'Equal' || code === 'NumpadAdd') return { kind: 'accidental', delta: 1 };
+    const digit = /^(?:Digit|Numpad)([0-9])$/.exec(code);
     if (digit) {
       const n = Number(digit[1]);
       if (n >= 1 && n <= 7) return { kind: 'degree', degree: n };
       if (n === 8 || n === 9) return { kind: 'octave', direction: n === 8 ? -1 : 1 };
       return { kind: 'arpeggiator' };
     }
-    const letter = (/^Key([A-Z])$/.exec(event.code || '') || [])[1];
-    if (!letter) return;
-    if (letter === 'B') return { kind: 'accidental', delta: -1 };
-    // Letters follow their case as typed: Shift (or Caps Lock) gives the capital.
-    const upper = event.shiftKey !== Boolean(event.getModifierState && event.getModifierState('CapsLock'));
-    if ('TSDN'.includes(letter)) return { kind: 'function', letter, minor: !upper };
-    if (letter === 'P' || letter === 'G') return { kind: 'path', letter: upper ? letter : letter.toLowerCase() };
-    if (letter === 'V') return { kind: 'path', letter: upper ? 'V' : 'v' };
-    if (letter === 'M') return event.shiftKey ? { kind: 'scaleMode' } : { kind: 'flip' };
+    // By character: letters keep their case as typed (Shift or Caps Lock gives the capital).
+    if (typed && /[A-Za-z]/.test(typed)) return letterKey(typed.toUpperCase(), typed !== typed.toLowerCase());
+    if (typed) {
+      const symbol = symbolKey(typed);
+      if (symbol) return symbol;
+      // The # key (German, UK) is sharp; on US keyboards # is Shift+3, which stays degree 3.
+      if (typed === '#') return { kind: 'accidental', delta: 1 };
+      if (SHIFTED[typed] && SHIFTED[typed][0] === code.replace('Intl', '')) return symbolKey(SHIFTED[typed][1]);
+    }
+    if (BY_POSITION[code]) return symbolKey(BY_POSITION[code][event.shiftKey ? 1 : 0]);
+    // Non-Latin input methods (Korean, Greek …) report no Latin letter: read the key position.
+    const letter = (/^Key([A-Z])$/.exec(code) || [])[1];
+    if (letter && !typed) return letterKey(letter, event.shiftKey !== Boolean(event.getModifierState && event.getModifierState('CapsLock')));
   }
 
   /** The function path for a held chord key and the letters pressed with it, as typed (T + p = Tp). */
@@ -118,7 +133,7 @@
       this.context = context;
       this.baseOctave = 0; this.baseAlter = 0; this.color = ''; this.autoOctave = false;
       this.scaleAlters = [0, 0, 0, 0, 0, 0, 0];
-      this.octaveKeys = new Set(); this.selectorKeys = new Set(); this.modifiers = new Map();
+      this.octaveKeys = new Set(); this.selectorKeys = new Map(); this.modifiers = new Map();
       this.held = new Map(); this.letters = new Set(); this.order = 0;
       this.relation = undefined; this.diminished = undefined; this.seventh = '';
       this.target = undefined; this.flipped = undefined; this.anchor = undefined;
@@ -141,6 +156,12 @@
       return this.retuneAll();
     }
     setScale(alters) { this.scaleAlters = alters; return this.retuneAll(); }
+    /** Back to the start: octave 0, no ♭/♯, no relation, diminished or seventh left on. */
+    reset() {
+      const moved = this.setOctave(0);
+      this.baseAlter = 0; this.relation = undefined; this.diminished = undefined; this.seventh = '';
+      return [...moved, ...this.retuneAll()];
+    }
     setColor(mark) { this.color = mark; return this.retuneAll(); }
     /** The key or voicing changed: every held sound follows at once. */
     refresh() { return this.retuneAll(true); }
@@ -152,7 +173,7 @@
         h.base === undefined ? this.octave : clamp(h.base + this.sum('octave'), -3, 3),
         clamp(this.scaleAlters[h.degree - 1] + this.alter - shift, -2, 2));
       if (!h.harmony) return { atom: soprano, notes: [this.context.pitch(soprano)] };
-      // The colour where the chord allows it, otherwise the plain chord.
+      // The color where the chord allows it, otherwise the plain chord.
       for (const color of this.color ? [this.color, ''] : ['']) {
         const fn = harmonyText(h.harmony, color, this.relation, this.diminished, this.seventh);
         if (!fn) return;
@@ -184,18 +205,29 @@
       const chords = [...this.held].filter(([, x]) => x.harmony).sort((a, b) => b[1].order - a[1].order);
       return chords.length ? chords[0][0] : undefined;
     }
-    use() { for (const m of this.modifiers.values()) m.used = true; }
+    use() { for (const m of [...this.modifiers.values(), ...this.selectorKeys.values()]) m.used = true; }
 
     down(code, key) {
       if (key.kind === 'path' || key.kind === 'seventh') {
         if (this.selectorKeys.has(code)) return [];
-        this.selectorKeys.add(code);
-        if (key.kind === 'seventh') { this.seventh = this.seventh === key.mark ? '' : key.mark; return this.retuneAll(); }
-        if (key.letter === 'v' || key.letter === 'V') { this.diminished = this.diminished === key.letter ? undefined : key.letter; return this.retuneAll(); }
+        // Held with a chord (either order: Tp or pT) a selector lasts while held; tapped alone it stays on.
+        const hold = { used: !this.idle };
+        this.selectorKeys.set(code, hold);
+        if (key.kind === 'seventh') {
+          this.seventh = this.seventh === key.mark ? '' : key.mark;
+          Object.assign(hold, { field: 'seventh', value: this.seventh });
+          return this.retuneAll();
+        }
+        if (key.letter === 'v' || key.letter === 'V') {
+          this.diminished = this.diminished === key.letter ? undefined : key.letter;
+          Object.assign(hold, { field: 'diminished', value: this.diminished });
+          return this.retuneAll();
+        }
         const before = this.relation;
         this.relation = before === key.letter ? undefined : key.letter;
         // A relation never silently drops an operator from an overlong path.
         if ([...this.held.values()].some(h => h.harmony && !harmonyText(h.harmony, '', this.relation, this.diminished))) { this.relation = before; return []; }
+        Object.assign(hold, { field: 'relation', value: this.relation });
         return this.retuneAll();
       }
       if (key.kind === 'octave') {
@@ -274,7 +306,13 @@
     }
 
     up(code) {
-      if (this.selectorKeys.delete(code)) return [];
+      const hold = this.selectorKeys.get(code);
+      if (hold) {
+        this.selectorKeys.delete(code);
+        // Used in a chord: it ends with the key; the sounding chord keeps its name until released.
+        if (hold.used && hold.field && hold.value && this[hold.field] === hold.value) this[hold.field] = hold.field === 'seventh' ? '' : undefined;
+        return [];
+      }
       if (this.octaveKeys.delete(code)) return [];
       this.letters.delete(code);
       if (this.flipped && this.flipped.code === code) {
@@ -327,24 +365,29 @@
   const PAD_ROWS = [
     [1, 2, 3, 4, 5, 6, 7].map(n => ({ code: 'Digit' + n, key: String(n), label: String(n), title: 'Degree ' + n + ' — the top note while held', tone: 'degree' })),
     [['T', 'Tonic, major'], ['S', 'Subdominant, major'], ['D', 'Dominant, major'], ['N', 'Semitone up, major'],
-      ['P', 'Relation P — tap again to clear'], ['G', 'Relation G — tap again to clear'], ['V', 'Fully diminished — tap again to clear']]
+      ['P', 'Relation P — hold with a chord (either order), or tap to keep it on'], ['G', 'Relation G — hold with a chord (either order), or tap to keep it on'], ['V', 'Fully diminished — hold with a chord (either order), or tap to keep it on']]
       .map(([l, t]) => ({ code: 'Key' + l, key: l, label: l, title: t + ' (Shift+' + l + ')', shift: true, tone: 'func' })),
     [['t', 'Tonic, minor'], ['s', 'Subdominant, minor'], ['d', 'Dominant, minor'], ['n', 'Semitone up, minor'],
-      ['p', 'Relation p — tap again to clear'], ['g', 'Relation g — tap again to clear'], ['v', 'Diminished — tap again to clear']]
+      ['p', 'Relation p — hold with a chord (either order), or tap to keep it on'], ['g', 'Relation g — hold with a chord (either order), or tap to keep it on'], ['v', 'Diminished — hold with a chord (either order), or tap to keep it on']]
       .map(([l, t]) => ({ code: 'Key' + l.toUpperCase(), key: l, label: l, title: t + ' (' + l + ')', tone: 'func' })),
     [...['.', ',', ':', ';', '/', '\\'].map((f, i) => ({ code: 'PadFig' + i, key: f, label: f, title: 'Bass: ' + ['root', 'third', 'fifth', 'seventh', 'second', 'fourth'][i] + ' (' + f + ')' })),
-      { code: 'PadQ', key: "'", label: "'", title: "Minor seventh (') — tap again to clear" }, { code: 'PadQQ', key: '"', label: '"', title: 'Major seventh (") — tap again to clear' }]
+      { code: 'PadQ', key: "'", label: "'", title: "Minor seventh (') — hold with a chord (either order), or tap to keep it on" }, { code: 'PadQQ', key: '"', label: '"', title: 'Major seventh (") — hold with a chord (either order), or tap to keep it on' }]
       .map(k => ({ ...k, tone: 'func' })),
     [{ code: 'Digit8', key: '8', label: '8 ↓', title: 'Octave down (8)' }, { code: 'Digit9', key: '9', label: '9 ↑', title: 'Octave up (9)' },
-      { code: 'KeyB', key: 'b', label: '♭', title: 'Flat, semitone down (- or b): hold to shift, tap to stay' }, { code: 'PadSharp', key: '#', label: '♯', title: 'Sharp, semitone up (= or #): hold to shift, tap to stay' },
+      { code: 'Digit0', key: '0', label: 'Arp', title: 'Arpeggiator on / off (0)' },
+      { code: 'KeyB', key: 'b', label: '♭', title: 'Flat, semitone down (- or b): hold to shift, tap to stay' }, { code: 'PadSharp', key: '#', label: '♯', title: 'Sharp, semitone up (=): hold to shift, tap to stay' },
       { code: 'KeyM', key: 'm', label: 'm', title: 'Hold: the sounding chord major ⇄ minor (m)' }].map(k => ({ ...k, tone: 'mod' })),
-    [{ code: 'ArrowLeft', key: 'ArrowLeft', label: '◂ Scale', title: 'Previous scale (←)' }, { code: 'ArrowRight', key: 'ArrowRight', label: 'Scale ▸', title: 'Next scale (→)' },
+    // Like a Mac keyboard's bottom row: a wide Space (sustain) in the middle, the arrows on the right
+    // with Color ▴ stacked over Color ▾ between ◂ Scale and Scale ▸.
+    [{ code: 'KeyR', key: 'r', label: 'Reset', title: 'Reset octave, ♭ / ♯, scale, color and the p g v \' " selectors (r)' },
       { code: 'KeyM', key: 'M', label: 'Maj ⇄ min', title: 'Degrees 1–7: major scale ⇄ minor scale (Shift+M)', shift: true },
-      { code: 'ArrowDown', key: 'ArrowDown', label: 'Colour ▾', title: 'Chord colour down: drop 2, drop 3 (↓)' }, { code: 'ArrowUp', key: 'ArrowUp', label: 'Colour ▴', title: 'Chord colour up: sus4, sus2, aug (↑)' },
-      { code: 'Digit0', key: '0', label: 'Arp', title: 'Arpeggiator on / off (0)' }].map(k => ({ ...k, tone: 'mod' })),
+      { code: 'Space', key: ' ', label: 'Sustain', title: 'Sustain pedal (Space): hold to sustain, or tap with nothing held to keep it on', pedal: true },
+      { code: 'ArrowLeft', key: 'ArrowLeft', label: '◂ Scale', title: 'Previous scale (←)' },
+      { code: 'ArrowUp', key: 'ArrowUp', label: 'Color ▴', title: 'Chord color up: sus4, sus2, aug (↑)' }, { code: 'ArrowDown', key: 'ArrowDown', label: 'Color ▾', title: 'Chord color down: drop 2, drop 3 (↓)' },
+      { code: 'ArrowRight', key: 'ArrowRight', label: 'Scale ▸', title: 'Next scale (→)' }].map(k => ({ ...k, tone: 'mod' })),
   ];
   /** The key a pad stands for, read as if that computer key were pressed. */
-  const padKey = pad => playKey({ code: pad.code.startsWith('Pad') ? '' : pad.code, key: pad.key, shiftKey: Boolean(pad.shift), altKey: false, ctrlKey: false, metaKey: false });
+  const padKey = pad => playKey({ code: pad.key === '#' ? 'Equal' : pad.code.startsWith('Pad') ? '' : pad.code, key: pad.key, shiftKey: Boolean(pad.shift), altKey: false, ctrlKey: false, metaKey: false });
 
   Object.assign(root.TonalPad, {
     SCALES, stepScale, toggleScaleMode, scalePattern, CHORD_COLORS, colorMark, playKey, chordPath,

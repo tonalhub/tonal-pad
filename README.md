@@ -30,15 +30,21 @@ and the pad builds the chord in whatever key you are in.
 
 The Roman numeral and chord symbol are shown beside the function, so you can read each chord both ways.
 
-- **Drum pad** ([appendix](#appendix-drum-pad)): press `` ` `` for the TonalScript editor's twelve drum pads on `1`–`9`.
+- **Drum pad** ([appendix](#appendix-drum-pad)): choose **Drums** at the top for the TonalScript editor's twelve drum pads on `1`–`9`.
 - **Mini controller**: a small window with just the display and the pads (and the recorder after **Step record**), to keep beside your DAW.
 - **Four themes**: Studio (dark), Paper, Mint and Pink, remembered in your browser.
 - **Smart voice leading**: each chord moves to the four-voice position nearest the one before.
+- **Reset with `r`**: the **Reset** pad (where Arp was; Arp now sits left of ♭) puts octave, ♭ / ♯, scale and color back to the start and turns off a latched `p` `g` `v` `'` `"`.
+- **Piano and drum samples**: the built-in sound is a recorded grand piano and General MIDI drum kit from the MIT-licensed MuseScore General SoundFont (2.8 MB, fetched after your first key or tap; a synthesized tone plays until they arrive). Choose **Synth** under Output for a held tone.
+- **Space is the sustain pedal**: as in the editor's pad, hold `Space` and released notes ring on until it lifts; tap it with nothing held to keep the pedal on, and tap again to lift it. MIDI out sends the pedal as CC64 with its note-offs, so a DAW records it as played. **Sound on / off** sets the built-in sound only.
 - **Play first, record when you want**: the pads just play. Press **Step record** in the Steps panel and each chord, note or drum hit becomes a step; set its length, add rests, then open it in TonalScript or save a MIDI file.
 - No install, no account, no build step, no network requests: one HTML page and a few small scripts.
 - Works in any key: numbers are degrees, so the same fingers play in C, E♭ or F♯ minor.
-- The top row does it all: `1`–`7` degrees, `8` `9` octave, `0` arpeggio, `-` `=` flat and sharp. Keys are read
-  by position, so a UK or other QWERTY keyboard plays the same as a US one.
+- The top row does it all: `1`–`7` degrees, `8` `9` octave, `0` arpeggio, `-` `=` flat and sharp.
+- Any keyboard, US, UK or German: the number row and the two keys right of `0` work by position; every
+  other key by the character printed on it (`:` is `Shift`+`.` on a German keyboard). A figure that a layout
+  has only on the number row also works from the US position: on a German keyboard `Shift`+`Ä` gives `"`,
+  the `-` key `/` and `Shift`+`-` `\`, and the `#` key is ♯; on a UK keyboard `Shift`+`'` gives `"` and `#` is ♯. **Keys at a glance** draws both guides: US (also Korean keyboards, which share the US keys) and German QWERTZ; it picks German for a German browser or keyboard and remembers your choice.
 - Real harmony, not chord presets: German function theory (`T S D`), relations (`Tp`, `DD`), sevenths, inversions,
   diminished chords, suspensions and drop voicings, the same way TonalScript writes them.
 
@@ -54,8 +60,11 @@ it make sound, then play:
 | hold `5`, then `Shift`+`D` | G major chord with G on top | `5D` |
 | hold `Shift`+`D`, press `'` | G7 | `D'` |
 | hold `Shift`+`D`, tap the on-screen **D** pad | D major, the dominant of the dominant | `DD` |
-| `p`, then `Shift`+`T` | A minor, the relative of C | `Tp` |
+| `Shift`+`T` with `p`, in either order | A minor, the relative of C | `Tp` |
 | hold `Shift`+`T`, press `,` | C major with E in the bass | `T,` |
+
+`p` `g` `v` `'` `"` work while held with a chord, in either order (`Tp` = `pT`); tap one alone and it stays on
+until you tap it again.
 
 **Hear a demo** plays a short progression with its Roman numerals. **Keys at a glance** on the page shows
 every key on a keyboard map. The full language is in the [TonalScript grammar](../grammar/GRAMMAR.md), and [the AI prompt](../ai/AI_PROMPT.md) lets an assistant write it for you.
@@ -161,7 +170,7 @@ tokens, the labels and chord symbols matched the editor's exactly.
 | `src/analysis.js` | Chord symbols and Roman numerals |
 | `src/voicing.js` | Smart voice leading |
 | `src/recorder.js` | Step rhythm as TonalScript text, and MIDI files |
-| `src/keyboard.js` | Keys → sound actions (the pad's state machine), scales, colours, pad layout |
+| `src/keyboard.js` | Keys → sound actions (the pad's state machine), scales, colors, pad layout |
 | `src/drums.js` | The drum pad: kit, drum script, drum sounds |
 | `src/sound.js` | Web MIDI output and the built-in synth |
 | `src/app.js` | Wiring: input, output, display, recorder, demo, mini window |
@@ -173,10 +182,10 @@ There is no build step. The scripts are plain browser JavaScript and also load i
 
 ![The drum pad in the mini window](images/tonal-pad-mini-drums.png)
 
-Press `` ` `` (left of `1`) or choose **Drums** at the top, and the TonalScript editor's twelve drum pads
+Choose **Drums** at the top, and the TonalScript editor's twelve drum pads
 take the place of the chord pads, in the same order and with the same keys. `1`–`9` on the number row or
 the numeric keypad, or the drum letters `k s x l m h c r o`, play the kit; `p` plays a pedal hi-hat and `t` a
-tambourine. Press `` ` `` again for chords.
+tambourine. Choose **Chords** to go back.
 
 | | | |
 | --- | --- | --- |
@@ -208,7 +217,7 @@ A drum hit does not ring on, so a step that runs over a bar line keeps its hit a
 
 ## License
 
-The code is released under the [MIT License](LICENSE).
+The code is released under the [MIT License](LICENSE). The piano and drum samples in `samples/` are rendered from MuseScore General 0.2.0, also MIT; its credits and notices are kept in [samples/LICENSE.md](samples/LICENSE.md).
 
 "TonalScript" and "Tonal Pad" are names of the TonalScript project. The MIT License covers the code;
 it does not grant the right to use these names or logos for another product.

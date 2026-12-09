@@ -13,10 +13,59 @@
     arp: false, arpPattern: 'up', arpRate: 8, tempo: 100, length: 1, mode: 'chords', stepMode: false,
   };
   const midi = new P.MidiOut(), synth = new P.Synth();
-  let synthOn = true;
-  const outputs = () => [...(synthOn ? [synth] : []), ...(midi.ready ? [midi] : [])];
+  let synthOn = true, soundWanted = true, sustain = false;
+  /**
+   * Space is the sustain pedal, as in the editor's pad. MIDI out gets CC64 and its note-offs as played,
+   * so a DAW records the pedal; the built-in synth holds released notes until the pedal lifts.
+   */
+  const ringing = new Set();
+  const pedalSynth = {
+    noteOn(note) { ringing.delete(note); synth.noteOn(note); },
+    noteOff(note) { if (sustain) ringing.add(note); else synth.noteOff(note); },
+    panic() { ringing.clear(); synth.panic(); },
+  };
+  /**
+   * Like b / #: tapped with nothing held (and nothing played during the press), the pedal stays on,
+   * or turns off if it was on; pressed over held notes or played under, it sustains only while held.
+   */
+  const pedal = { latched: false, used: false, holders: new Set() };
+  function pedalPress(id) {
+    if (!pedal.holders.size) pedal.used = router.count.size > 0;
+    pedal.holders.add(id);
+    setSustain(true);
+  }
+  function pedalRelease(id, cancel = false) {
+    if (!pedal.holders.delete(id) || pedal.holders.size) return;
+    if (!pedal.used && !cancel) pedal.latched = !pedal.latched;
+    setSustain(pedal.latched);
+  }
+  function setSustain(down) {
+    if (down === sustain) return;
+    sustain = down;
+    if (midi.ready) midi.send([0xb0 | midi.channel, 64, down ? 127 : 0]);
+    if (down) return;
+    for (const n of ringing) if (!router.count.has(n)) synth.noteOff(n);
+    ringing.clear();
+  }
+  const outputs = () => [...(synthOn ? [pedalSynth] : []), ...(midi.ready ? [midi] : [])];
   const router = new P.NoteRouter(outputs);
   const drumSynth = new P.DrumSynth(synth);
+  /** Sound on / off sets the built-in sound only; MIDI out keeps its notes. */
+  function syncSound() {
+    const next = soundWanted;
+    if (next !== synthOn) {
+      if (!next) { for (const n of [...router.count.keys(), ...ringing]) synth.noteOff(n, 0.03); ringing.clear(); }
+      synthOn = next;
+      if (next) for (const n of router.count.keys()) synth.noteOn(n);
+    }
+    const box = document.getElementById('synth');
+    if (box) box.checked = soundWanted;
+    for (const b of document.querySelectorAll('[data-sound]')) {
+      b.setAttribute('aria-pressed', String(soundWanted));
+      b.textContent = soundWanted ? 'Sound on' : 'Sound off';
+    }
+  }
+  function setSound(on) { soundWanted = on; syncSound(); }
 
   /** The chord heard last, so smart voicing can move the next one smoothly. */
   let lastChord, lastSmart;
@@ -54,6 +103,7 @@
 
   function apply(actions) {
     for (const action of actions) {
+      if (action.type !== 'off' && pedal.holders.size) pedal.used = true;
       const old = sounds.get(action.id);
       if (action.type === 'off') {
         if (action.separate) finishGesture();
@@ -122,6 +172,7 @@
   const drumsHeld = new Set();
   const drumMods = new Map(); // id → { modifier, used, latchable, shifted }
   const drumLatch = { alteration: '', accent: false };
+  let shiftHeld = false; // Shift accents the next drum hit; the pads show it while held
   function drumModifiers() {
     const held = [...drumMods.values()];
     const alteration = held.map(m => m.modifier).filter(m => m !== '>').pop() || drumLatch.alteration;
@@ -292,6 +343,15 @@
 
   // --- Modes -----------------------------------------------------------------
   function setScale(id) { state.scale = id; apply(instrument.setScale(P.SCALES.find(s => s.id === id).alters)); }
+  /** r / Reset: octave, ♭ / ♯, scale, color and latched selectors back to their start. */
+  function resetPlay() {
+    state.scale = state.key.minor ? 'Aeo' : 'Ion';
+    state.colorLevel = 0;
+    instrument.scaleAlters = P.SCALES.find(s => s.id === state.scale).alters;
+    instrument.color = P.colorMark(0);
+    apply(instrument.reset());
+    renderLit();
+  }
   function setColor(level) { state.colorLevel = Math.max(-2, Math.min(3, level)); apply(instrument.setColor(P.colorMark(state.colorLevel))); }
   function setKey(name) {
     state.key = P.readKey(name);
@@ -318,6 +378,7 @@
     if (key.kind === 'scaleMode') { setScale(P.toggleScaleMode(state.scale)); return true; }
     if (key.kind === 'color') { setColor(state.colorLevel + key.step); return true; }
     if (key.kind === 'arpeggiator') { setArp(!state.arp); return true; }
+    if (key.kind === 'reset') { resetPlay(); return true; }
     return false;
   }
   // --- Input: computer keyboard ---------------------------------------------
@@ -325,14 +386,16 @@
   const typing = el => el && (el.tagName === 'INPUT' || el.tagName === 'SELECT' || el.tagName === 'TEXTAREA');
   document.addEventListener('keydown', event => {
     if (typing(event.target) || event.isComposing) return;
-    // Space and Enter on a focused button press that button.
-    if ((event.code === 'Space' || event.code === 'Enter') && event.target && event.target.tagName === 'BUTTON') return;
-    if (event.code === 'Backquote' && !event.ctrlKey && !event.metaKey && !event.altKey) {
+    // Space: hold for the sustain pedal (also on a focused button).
+    if (event.code === 'Space' && !event.ctrlKey && !event.metaKey && !event.altKey) {
       event.preventDefault();
-      if (!event.repeat) { flashKey(event.code); setMode(state.mode === 'drums' ? 'chords' : 'drums'); }
+      if (!event.repeat) { start(); pressed.set('Space', 'pedal:'); pedalPress('Space'); renderLit(); }
       return;
     }
+    // Enter on a focused button presses that button.
+    if (event.code === 'Enter' && event.target && event.target.tagName === 'BUTTON') return;
     if (state.mode === 'drums') {
+      if (event.key === 'Shift') { if (!shiftHeld) { shiftHeld = true; renderDrumPads(); } return; }
       const hit = P.drumKey(event);
       if (!hit) return;
       event.preventDefault();
@@ -353,6 +416,13 @@
     renderLit();
   });
   document.addEventListener('keyup', event => {
+    if (event.key === 'Shift' && shiftHeld) { shiftHeld = false; renderDrumPads(); }
+    if (event.code === 'Space' && pedal.holders.has('Space')) {
+      // Released on a focused button, Space must not click it.
+      event.preventDefault();
+      pressed.delete('Space'); pedalRelease('Space'); renderLit();
+      return;
+    }
     if (!pressed.has(event.code)) return;
     pressed.delete(event.code);
     if (drumsHeld.has(event.code)) { drumUp(event.code); renderLit(); return; }
@@ -360,7 +430,7 @@
     apply(instrument.up(event.code));
     renderLit();
   });
-  const releaseAll = () => { pressed.clear(); drumsHeld.clear(); drumMods.clear(); commitDrums(); apply(instrument.releaseAll()); renderLit(); };
+  const releaseAll = () => { if (shiftHeld) { shiftHeld = false; renderDrumPads(); } pedalFingers.clear(); pedal.holders.clear(); pedal.latched = false; setSustain(false); pressed.clear(); drumsHeld.clear(); drumMods.clear(); commitDrums(); apply(instrument.releaseAll()); renderLit(); };
   root.addEventListener('blur', releaseAll);
   document.addEventListener('visibilitychange', () => { if (document.hidden) releaseAll(); });
 
@@ -371,7 +441,52 @@
     P.PAD_ROWS.forEach((row, r) => {
       const line = document.createElement('div');
       line.className = 'pad-row row-' + r;
-      for (const pad of row) {
+      for (let i = 0; i < row.length; i++) {
+        const pad = row[i];
+        // Color ▴ and ▾ share one column, stacked like a Mac keyboard's up and down arrows.
+        if (pad.code === 'ArrowUp' && row[i + 1] && row[i + 1].code === 'ArrowDown') {
+          const stack = document.createElement('span');
+          stack.className = 'pad-stack';
+          stack.append(padButton(pad), padButton(row[++i]));
+          line.append(stack);
+        } else line.append(padButton(pad));
+      }
+      box.append(line);
+    });
+  }
+  /** The sustain pedal pad: held by any finger, released when the last lets go. */
+  const pedalFingers = new Set();
+  function pedalButton(pad) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'pad mod pedal';
+    button.textContent = pad.label;
+    button.title = pad.title;
+    button.setAttribute('aria-label', pad.title);
+    button.dataset.signature = 'pedal:';
+    button.dataset.code = pad.code;
+    const end = event => {
+      if (!pedalFingers.delete(event.pointerId)) return;
+      if (!pedalFingers.size) pressed.delete('pedal-pad');
+      pedalRelease('pointer:' + event.pointerId, event.type === 'pointercancel');
+      renderLit();
+    };
+    button.addEventListener('pointerdown', event => {
+      event.preventDefault();
+      start();
+      try { button.setPointerCapture(event.pointerId); } catch { /* the pointer is already gone */ }
+      pedalFingers.add(event.pointerId);
+      pedalPress('pointer:' + event.pointerId);
+      pressed.set('pedal-pad', 'pedal:');
+      renderLit();
+    });
+    button.addEventListener('pointerup', end);
+    button.addEventListener('pointercancel', end);
+    padButtons.push(button);
+    return button;
+  }
+  function padButton(pad) {
+        if (pad.pedal) return pedalButton(pad);
         const key = P.padKey(pad), button = document.createElement('button');
         button.type = 'button';
         button.className = 'pad ' + pad.tone + (pad.label === '♭' || pad.label === '♯' ? ' accidental' : '');
@@ -379,6 +494,7 @@
         button.title = pad.title;
         button.setAttribute('aria-label', pad.title);
         button.dataset.signature = P.keySignature(key);
+        if (pad.code) button.dataset.code = pad.code;
         button.addEventListener('pointerdown', event => {
           event.preventDefault();
           start();
@@ -398,17 +514,14 @@
         };
         button.addEventListener('pointerup', end);
         button.addEventListener('pointercancel', end);
-        // Keyboard users: Enter / Space on a focused pad plays it once.
+        // Keyboard users: Enter on a focused pad plays it once (Space is the sustain pedal).
         button.addEventListener('click', event => {
           if (event.detail !== 0 || modeKey(key)) { renderLit(); return; }
           const code = 'click:' + pad.code;
           apply(instrument.down(code, key)); apply(instrument.up(code)); renderLit();
         });
         padButtons.push(button);
-        line.append(button);
-      }
-      box.append(line);
-    });
+        return button;
   }
   /** The drum pads in the editor's order: 1 2 3 / 4 5 6 / 7 8 9, then − + >. */
   function buildDrumPads() {
@@ -462,6 +575,8 @@
   /** Each pad shows what it plays now, with − / + / > applied, as the editor does. */
   function renderDrumPads() {
     const mods = drumModifiers();
+    const shiftAccent = shiftHeld && ![...drumMods.values()].some(m => m.shifted);
+    if (shiftAccent) mods.accent = true;
     for (const button of document.querySelectorAll('#drum-pads .pad[data-digit]')) {
       const strike = P.drumStrike(P.DRUM_KIT[button.dataset.digit - 1], mods.alteration, mods.accent);
       button.querySelector('b').textContent = button.dataset.digit + strike.text;
@@ -471,7 +586,7 @@
     }
     for (const button of document.querySelectorAll('#drum-pads .pad[data-modifier]')) {
       const id = button.dataset.modifier;
-      button.setAttribute('aria-pressed', String(id === '>' ? drumLatch.accent : drumLatch.alteration === id));
+      button.setAttribute('aria-pressed', String(id === '>' ? drumLatch.accent || shiftAccent : drumLatch.alteration === id));
     }
   }
   function renderLit() {
@@ -480,8 +595,11 @@
     if (instrument.pathV) lit.add('path:' + instrument.pathV);
     if (instrument.seventhShift) lit.add('seventh:' + instrument.seventhShift);
     if (state.arp) lit.add('arpeggiator:');
+    if (pedal.latched) lit.add('pedal:');
     for (const b of padButtons) b.classList.toggle('active', lit.has(b.dataset.signature));
     const codes = new Set(pressed.keys());
+    // A selector that stays on (p g v ' ") keeps its key lit on the keyboard picture too.
+    for (const b of padButtons) if (b.dataset.code && /^(path|seventh):/.test(b.dataset.signature) && b.classList.contains('active')) codes.add(b.dataset.code.startsWith('PadQ') ? 'Quote' : b.dataset.code);
     for (const cap of document.querySelectorAll('.cap[data-code]')) cap.classList.toggle('active', codes.has(cap.dataset.code));
   }
   function flashKey(code) {
@@ -553,12 +671,14 @@
   }
 
   // --- Audio start (browsers need a user gesture) -----------------------------
-  let started = false;
+  let starting = false;
+  /** Start the sound on a user gesture; until it runs (phones), every touch or key tries again. */
   function start() {
-    if (started) return;
-    started = true;
-    synth.start().catch(() => { synthOn = false; $('synth').checked = false; notice('This browser blocked sound. Use MIDI out, or reload and press a pad.'); });
+    if (synth.running || starting) return;
+    starting = true;
+    synth.start().catch(() => {}).finally(() => { starting = false; });
   }
+  for (const type of ['pointerup', 'touchend', 'keydown']) document.addEventListener(type, () => start(), { capture: true, passive: true });
   const notice = text => { $('notice').textContent = text; };
 
   // --- Export ---------------------------------------------------------------
@@ -597,11 +717,10 @@
     on('arp-rate', 'change', e => { state.arpRate = Number(e.target.value); });
     on('tempo', 'change', e => { state.tempo = Math.max(30, Math.min(240, Number(e.target.value) || 100)); e.target.value = state.tempo; renderSteps(); });
     on('velocity', 'input', e => { midi.velocity = Number(e.target.value); $('velocity-value').textContent = e.target.value; });
-    on('synth', 'change', e => {
-      start();
-      if (!e.target.checked) router.release(synth);
-      synthOn = e.target.checked;
-    });
+    on('synth', 'change', e => { start(); setSound(e.target.checked); });
+    on('tone', 'change', e => { synth.tone = e.target.value; });
+    for (const b of document.querySelectorAll('[data-sound]')) b.addEventListener('click', () => { start(); setSound(!soundWanted); });
+    syncSound();
     on('connect', 'click', async () => {
       start();
       try {
@@ -614,7 +733,7 @@
       router.release(midi);
       midi.select(e.target.value);
       // With a MIDI port chosen, the DAW usually makes the sound: mute the built-in synth.
-      if (midi.ready && synthOn) { router.release(synth); synthOn = false; $('synth').checked = false; }
+      if (midi.ready && soundWanted) setSound(false);
       renderMidi();
       notice(midi.ready ? 'Sending to ' + e.target.selectedOptions[0].textContent + ', channel ' + (midi.channel + 1) + '.' : 'MIDI out is off.');
     });
@@ -660,6 +779,21 @@
     for (const b of document.querySelectorAll('[data-theme-choice]')) b.setAttribute('aria-pressed', String(b.dataset.themeChoice === name));
     try { localStorage.setItem('tonal-pad-theme', name); } catch { /* storage may be off */ }
   }
+  /** The key guide: US (also Korean, the same keys) or German QWERTZ; remembered in this browser. */
+  function setKeyboard(name, remember = true) {
+    document.body.classList.toggle('kb-de', name === 'de');
+    for (const b of document.querySelectorAll('[data-kb]')) b.setAttribute('aria-pressed', String(b.dataset.kb === name));
+    if (remember) try { localStorage.setItem('tonal-pad-keyboard', name); } catch { /* storage may be off */ }
+  }
+  function initKeyboard() {
+    let saved;
+    try { saved = localStorage.getItem('tonal-pad-keyboard'); } catch { /* storage may be off */ }
+    setKeyboard(saved || (/^de\b/i.test(navigator.language || '') ? 'de' : 'us'), false);
+    // Chrome and Edge can name the layout: on QWERTZ the key at US Y types z.
+    if (!saved && navigator.keyboard && navigator.keyboard.getLayoutMap) {
+      navigator.keyboard.getLayoutMap().then(map => { if (map.get('KeyY') === 'z') setKeyboard('de', false); }).catch(() => {});
+    }
+  }
   function fillPorts(ports) {
     const select = $('output'), current = select.value;
     select.replaceChildren(new Option('Off', ''), ...ports.map(p => new Option(p.name, p.id)));
@@ -684,6 +818,8 @@
     }
     for (const b of document.querySelectorAll('[data-theme-choice]')) b.addEventListener('click', () => setTheme(b.dataset.themeChoice));
     setTheme(document.documentElement.dataset.theme || 'studio');
+    for (const b of document.querySelectorAll('[data-kb]')) b.addEventListener('click', () => setKeyboard(b.dataset.kb));
+    initKeyboard();
     buildPads(); buildDrumPads(); bindControls(); setLength(1); renderStatus(); renderSteps(); renderLit(); renderMidi();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

@@ -67,7 +67,9 @@ test('key mapping follows key position and case', () => {
   assert.deepEqual({ ...key('KeyT') }, { kind: 'function', letter: 'T', minor: true });
   assert.deepEqual({ ...key('KeyV', { shiftKey: true }) }, { kind: 'path', letter: 'V' });
   assert.deepEqual({ ...key('Comma', { key: ',' }) }, { kind: 'figure', mark: ',' });
-  assert.deepEqual({ ...key('Digit3', { shiftKey: true, key: '#' }) }, { kind: 'accidental', delta: 1 });
+  assert.deepEqual({ ...key('Digit3', { shiftKey: true, key: '#' }) }, { kind: 'degree', degree: 3 }, 'Shift+3 stays degree 3');
+  assert.deepEqual({ ...key('Equal', { key: '=' }) }, { kind: 'accidental', delta: 1 });
+  assert.deepEqual({ ...key('Minus', { key: 'ß' }) }, { kind: 'accidental', delta: -1 }, 'by position on any layout');
   assert.deepEqual({ ...key('Minus', { key: '-' }) }, { kind: 'accidental', delta: -1 });
   assert.deepEqual({ ...key('Equal', { key: '=' }) }, { kind: 'accidental', delta: 1 });
   assert.deepEqual({ ...key('Equal', { shiftKey: true, key: '+' }) }, { kind: 'accidental', delta: 1 }, 'by position, Shift or not');
@@ -106,6 +108,25 @@ test('relation and diminished selectors latch until pressed again', () => {
   k.down('KeyP', key('KeyP')); k.up('KeyP');
   k.down('KeyV', key('KeyV', { shiftKey: true })); k.up('KeyV');
   assert.equal(k.down('KeyD', key('KeyD', { shiftKey: true }))[0].atom, 'Dvv');
+});
+
+test('a selector held with a chord works in either order and ends with the key', () => {
+  const k = newInstrument(), T = () => key('KeyT', { shiftKey: true });
+  // p then T
+  k.down('KeyP', key('KeyP'));
+  assert.equal(k.down('KeyT', T())[0].atom, 'Tp');
+  k.up('KeyT'); k.up('KeyP');
+  assert.equal(k.down('KeyT', T())[0].atom, 'T', 'p held with a chord does not stay on');
+  // T then p
+  assert.equal(k.down('KeyP', key('KeyP'))[0].atom, 'Tp');
+  k.up('KeyP'); k.up('KeyT');
+  assert.equal(k.down('KeyT', T())[0].atom, 'T');
+  k.up('KeyT');
+  // D then ' gives D7 only while held
+  k.down('KeyD', key('KeyD', { shiftKey: true }));
+  assert.equal(k.down('Quote', key('Quote', { key: "'" }))[0].atom, "D'");
+  k.up('Quote'); k.up('KeyD');
+  assert.equal(k.down('KeyD', key('KeyD', { shiftKey: true }))[0].atom, 'D');
 });
 
 test('a held semitone shift moves a chord as a whole and spells it as a bracket', () => {
@@ -232,4 +253,54 @@ test('note names follow the written spelling', () => {
   assert.equal(P.noteNames('4#', C, [66]).join(' '), 'F♯4');
   assert.equal(P.noteNames('[5#2#7#8]', C, [60, 63, 68]).join(' '), 'B♯3 D♯4 G♯4');
   assert.equal(P.noteNames('sN', C, P.chordNotes('sN', C)).join(' '), 'G♭4 B♭4 D♭5');
+});
+
+test('r resets octave, accidental and latched selectors', () => {
+  assert.deepEqual({ ...key('KeyR') }, { kind: 'reset' });
+  assert.deepEqual({ ...key('KeyR', { shiftKey: true }) }, { kind: 'reset' });
+  const k = newInstrument(), T = () => key('KeyT', { shiftKey: true });
+  const tap = (code, k2) => { k.down(code, k2); k.up(code); };
+  tap('Digit9', key('Digit9')); tap('Minus', key('Minus', { key: '-' })); tap('KeyP', key('KeyP'));
+  assert.equal(k.octave, 1); assert.equal(k.alter, -1); assert.equal(k.pathShift, 'p');
+  k.reset();
+  assert.equal(k.octave, 0); assert.equal(k.alter, 0); assert.equal(k.pathShift, undefined);
+  assert.equal(k.down('KeyT', T())[0].atom, 'T');
+});
+
+test('one rule for US, UK and German keyboards', () => {
+  const ev = (code, k, extra = {}) => ({ ...P.playKey({ code, key: k, shiftKey: false, altKey: false, ctrlKey: false, metaKey: false, ...extra }) });
+  const S = { shiftKey: true };
+  // Number row and the two keys right of 0: by position on every layout.
+  assert.deepEqual(ev('Digit7', '/', S), { kind: 'degree', degree: 7 }, 'German Shift+7 stays degree 7');
+  assert.deepEqual(ev('Digit2', '"', S), { kind: 'degree', degree: 2 }, 'UK / German Shift+2 stays degree 2');
+  assert.deepEqual(ev('Minus', 'ß'), { kind: 'accidental', delta: -1 });
+  assert.deepEqual(ev('Equal', 'Dead'), { kind: 'accidental', delta: 1 }, 'German ´ dead key is sharp');
+  // German: symbols by the printed character …
+  assert.deepEqual(ev('Period', ':', S), { kind: 'figure', mark: ':' });
+  assert.deepEqual(ev('Comma', ';', S), { kind: 'figure', mark: ';' });
+  assert.deepEqual(ev('Backslash', "'", S), { kind: 'seventh', mark: "'" }, 'Shift+#');
+  assert.deepEqual(ev('Minus', '\\', { ctrlKey: true, altKey: true }), { kind: 'figure', mark: '\\' }, 'AltGr+ß');
+  // … and the number-row ones from their US position.
+  assert.deepEqual(ev('Slash', '-'), { kind: 'figure', mark: '/' }, 'the - key');
+  assert.deepEqual(ev('Backslash', '#'), { kind: 'accidental', delta: 1 }, 'the # key is sharp');
+  assert.deepEqual(ev('Slash', '_', S), { kind: 'figure', mark: '\\' }, 'Shift+- is the bass 4th');
+  assert.deepEqual(ev('IntlBackslash', '<'), {}, 'the < key is free');
+  assert.deepEqual(ev('Quote', 'ä'), { kind: 'seventh', mark: "'" });
+  assert.deepEqual(ev('Quote', 'Ä', S), { kind: 'seventh', mark: '"' });
+  assert.deepEqual(ev('Semicolon', 'ö'), {}, 'Ö is free: ; and : are Shift+, and Shift+.');
+  assert.deepEqual(ev('Semicolon', ';'), { kind: 'figure', mark: ';' }, 'US ;');
+  assert.deepEqual(ev('Semicolon', ':', S), { kind: 'figure', mark: ':' }, 'US :');
+  // UK
+  assert.deepEqual(ev('Quote', '@', S), { kind: 'seventh', mark: '"' });
+  assert.deepEqual(ev('Backslash', '#'), { kind: 'accidental', delta: 1 }, 'UK # key');
+  assert.deepEqual(ev('IntlBackslash', '\\'), { kind: 'figure', mark: '\\' });
+  // US: Shift held for a major chord keeps the figure keys.
+  assert.deepEqual(ev('Comma', '<', S), { kind: 'figure', mark: ',' });
+  assert.deepEqual(ev('Slash', '?', S), { kind: 'figure', mark: '/' });
+  assert.deepEqual(ev('Quote', '"', S), { kind: 'seventh', mark: '"' });
+  // Letters by character (AZERTY m), or by position under a Korean input method.
+  assert.deepEqual(ev('Semicolon', 'm'), { kind: 'flip' });
+  assert.deepEqual(ev('KeyT', 'ㅅ'), { kind: 'function', letter: 'T', minor: true });
+  assert.deepEqual(ev('KeyT', 'ㅆ', S), { kind: 'function', letter: 'T', minor: false });
+  assert.deepEqual(ev('KeyY', 'z'), {}, 'German Z (US Y position) does nothing');
 });

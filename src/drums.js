@@ -48,8 +48,9 @@
     const code = event.code || '', key = event.key || '', shift = Boolean(event.shiftKey);
     const m = /^(?:Digit|Numpad)([1-9])$/.exec(code);
     if (m) return { drum: DRUM_KIT[Number(m[1]) - 1], accent: shift };
-    const letter = /^Key([A-Z])$/.exec(code);
-    if (letter && DRUM_LETTERS.has(letter[1].toLowerCase())) return { drum: DRUM_LETTERS.get(letter[1].toLowerCase()), accent: shift };
+    // Letters by the character typed (QWERTZ, AZERTY …), or by position when no Latin letter comes.
+    const typed = /^[A-Za-z]$/.test(key) ? key.toLowerCase() : !/^[\x20-\x7e]$/.test(key) ? ((/^Key([A-Z])$/.exec(code) || [])[1] || '').toLowerCase() : '';
+    if (DRUM_LETTERS.has(typed)) return { drum: DRUM_LETTERS.get(typed), accent: shift };
     if (key === '>') return { modifier: '>', shifted: false };
     if (code === 'Equal' || code === 'NumpadAdd' || ['+', '#', '♯'].includes(key)) return { modifier: '+', shifted: shift };
     if (code === 'Minus' || code === 'NumpadSubtract' || code === 'KeyB' || ['-', '−', '_', 'b', 'B', '♭'].includes(key)) return { modifier: '−', shifted: shift };
@@ -130,9 +131,24 @@
       source.connect(filter); filter.connect(this.envelope(peak, decay, t));
       source.start(t);
     }
+    /** A recorded drum hit; a closed or pedal hi-hat chokes a ringing open hi-hat. */
+    play(midi, buffer, velocity) {
+      const ctx = this.ctx, t = ctx.currentTime, src = ctx.createBufferSource(), gain = ctx.createGain();
+      if ((midi === 42 || midi === 44) && this.openHat) {
+        const h = this.openHat; this.openHat = undefined;
+        h.gain.gain.cancelScheduledValues(t); h.gain.gain.setValueAtTime(h.gain.gain.value, t);
+        h.gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.05); try { h.src.stop(t + 0.06); } catch { /* ended */ }
+      }
+      src.buffer = buffer;
+      gain.gain.value = 1.05 * Math.pow(Math.max(1, velocity) / 127, 2.2);
+      src.connect(gain); gain.connect(this.synth.out || ctx.destination); src.start(t);
+      if (midi === 46) this.openHat = { src, gain };
+    }
     /** A General MIDI drum note at a MIDI velocity. */
     hit(midi, velocity = 96) {
       if (!this.ctx) return;
+      const sample = this.synth.drums && this.synth.drums.buffers.get(midi);
+      if (sample) return this.play(midi, sample, velocity);
       const t = this.ctx.currentTime, v = this.synth.volume * 2.2 * velocity / 96;
       switch (midi) {
         case 35: this.tone(120, 40, 0.42, v * 2.2, t); break;
