@@ -561,7 +561,7 @@
     const bars = beats / 4;
     $('step-count').textContent = list.length
       ? list.length + (list.length === 1 ? ' step · ' : ' steps · ') + (Number.isInteger(bars) ? bars : bars.toFixed(2)) + (bars === 1 ? ' bar' : ' bars')
-      : (state.mode === 'drums' ? 'No drum steps yet — play 1–9 to record' : 'No steps yet — play to record');
+      : (!state.stepMode ? 'No steps yet — press Step record, then play' : state.mode === 'drums' ? 'Recording — play 1–9' : 'Recording — play a chord or note');
     $('step-list').replaceChildren(...list.slice(-24).map(s => {
       const li = document.createElement('li');
       li.textContent = state.mode === 'drums' ? P.drumRhythm(s.text, s.beats) : P.rhythmText(s.text, s.beats);
