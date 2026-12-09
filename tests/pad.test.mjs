@@ -181,6 +181,10 @@ test('step rhythm is written where TonalScript reads it', () => {
   assert.equal(P.rhythmText('5T18.', 1), '5T1\u0323.');
   assert.equal(P.rhythmText('199', 1), '1\u0308');
   assert.equal(P.rhythmText("D',", 2), "D',-");
+  assert.equal(P.dotOctaves('Dv'), 'D\u0338');
+  assert.equal(P.dotOctaves('4Dvv.'), '4D\u0338v.');
+  assert.equal(P.dotOctaves("19DDv'"), "1\u0307DD\u0338'");
+  assert.equal(P.rhythmText('Dv', 0.5), 'D\u0338_');
   assert.equal(P.rhythmText('[531]', 4), '[531]---');
   assert.equal(P.rhythmText('0', 3), '0--');
   assert.equal(P.stepsText([{ text: 'T', beats: 2 }, { text: 'S', beats: 1 }, { text: 'D,', beats: 0.5 }, { text: '5', beats: 0.5 },

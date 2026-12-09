@@ -21,8 +21,9 @@
    * two octaves as a double dot (19 → 1̇, 18 → 1̣, 199 → 1̈). Function colors such as T9 stay as typed.
    */
   function dotOctaves(text) {
+    // As in the editor, the first diminished v joins the letter before it as a stroke: Dv → D̸, Dvv → D̸v.
     // Digits 0–7 are notes (a top note, a bass or a bracket member); the dots sit on the digit, before # or b.
-    return text.replace(/([0-7])(#{1,2}|b{1,2})?([89]+)/g, (all, digit, accidental = '', marks) => {
+    return text.replace(/([TSDNPGtsdnpg])v/, '$1\u0338').replace(/([0-7])(#{1,2}|b{1,2})?([89]+)/g, (all, digit, accidental = '', marks) => {
       const octave = [...marks].reduce((sum, c) => sum + (c === '9' ? 1 : -1), 0);
       const n = Math.abs(octave);
       return digit + (octave > 0 ? '\u0308' : '\u0324').repeat(Math.floor(n / 2))
