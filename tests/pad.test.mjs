@@ -1,0 +1,224 @@
+// SPDX-License-Identifier: MIT
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { readFileSync } from 'node:fs';
+import { runInNewContext } from 'node:vm';
+
+// Load the browser scripts the way the page does: one shared global.
+const context = {};
+for (const file of ['harmony', 'analysis', 'voicing', 'recorder', 'keyboard', 'drums']) runInNewContext(readFileSync(new URL('../src/' + file + '.js', import.meta.url), 'utf8'), context);
+const P = context.TonalPad;
+/** Arrays made inside the script context are compared by value. */
+const plain = value => JSON.parse(JSON.stringify(value));
+const notes = (token, key = 'C') => [...P.chordNotes(token, P.readKey(key))];
+const power = (token, key = 'C') => [...P.powerNotes(token, P.readKey(key))];
+
+test('functions, relations, sevenths and figures in C major', () => {
+  assert.deepEqual(notes('T'), [60, 64, 67]);
+  assert.deepEqual(notes("D'"), [67, 71, 74, 77]);
+  assert.deepEqual(notes('DD'), [62, 66, 69]);
+  assert.deepEqual(notes('Tp'), [69, 72, 76]);
+  assert.deepEqual(notes('Dvv'), [71, 74, 77, 80]);
+  assert.deepEqual(notes('T,'), [52, 60, 67], 'third in the bass');
+  assert.deepEqual(notes('D;'), [65, 67, 71, 74], 'a seventh bass adds the seventh');
+  assert.deepEqual(notes('T8'), [52, 60, 67], 'drop 2');
+  assert.deepEqual(notes('T99'), [60, 64, 68], 'augmented');
+});
+
+test('a held degree is the top note and completes a plain triad', () => {
+  assert.deepEqual(notes('5D'), [59, 62, 67]);
+  assert.deepEqual(notes('19T,'), [64, 67, 72]);
+  assert.deepEqual(notes('4T'), [55, 60, 65], '4 over T is a suspended fourth');
+  assert.deepEqual(notes('7bT'), [60, 64, 67, 70], '7b over T adds the minor seventh');
+  assert.deepEqual(notes('6T'), [60, 64, 69], '6 over T plays the chord on 6');
+});
+
+test('other keys: numbers are parallel-major degrees', () => {
+  assert.deepEqual(notes('S"', 'G'), [72, 76, 79, 83]);
+  assert.deepEqual(notes('t', 'Am'), [69, 72, 76]);
+  assert.deepEqual(notes("D'", 'Am'), [76, 80, 83, 86]);
+  assert.deepEqual(notes('N', 'Eb'), [64, 68, 71]);
+  assert.deepEqual(notes('sP', 'F#m'), [74, 78, 81]);
+  assert.equal(P.atomMidi('3', P.readKey('Am')), 73, 'a bare 3 is C sharp in A minor');
+  assert.equal(P.atomMidi('3b', P.readKey('Am')), 72);
+});
+
+test('power chords keep a held degree on top', () => {
+  assert.deepEqual(power('T'), [60, 67, 72]);
+  assert.deepEqual(power('4T'), [48, 55, 60, 65]);
+  assert.deepEqual(power("D'"), [67, 74, 79]);
+});
+
+test('invalid tokens play nothing', () => {
+  for (const token of ['TT', 'Tpp', 'X', 'T~9', '1', 'DDDD']) assert.deepEqual(notes(token), [], token);
+});
+
+const key = (code, extra = {}) => P.playKey({ code, key: '', shiftKey: false, altKey: false, ctrlKey: false, metaKey: false, ...extra });
+const C = P.readKey('C');
+const newInstrument = () => new P.KeyboardInstrument({
+  pitch: atom => P.atomMidi(atom, C),
+  chord: (text, octave) => P.chordNotes(text, C, octave),
+  spell: (atom, octave, shift) => P.movedChordText(P.chordPitches(atom, C, octave), shift, C),
+});
+
+test('key mapping follows key position and case', () => {
+  assert.deepEqual({ ...key('Digit5') }, { kind: 'degree', degree: 5 });
+  assert.deepEqual({ ...key('KeyT', { shiftKey: true }) }, { kind: 'function', letter: 'T', minor: false });
+  assert.deepEqual({ ...key('KeyT') }, { kind: 'function', letter: 'T', minor: true });
+  assert.deepEqual({ ...key('KeyV', { shiftKey: true }) }, { kind: 'path', letter: 'V' });
+  assert.deepEqual({ ...key('Comma', { key: ',' }) }, { kind: 'figure', mark: ',' });
+  assert.deepEqual({ ...key('Digit3', { shiftKey: true, key: '#' }) }, { kind: 'accidental', delta: 1 });
+  assert.deepEqual({ ...key('Digit0') }, { kind: 'arpeggiator' });
+  assert.equal(key('KeyQ'), undefined);
+  assert.equal(key('Digit5', { metaKey: true }), undefined, 'browser shortcuts stay free');
+});
+
+test('hold 5, add D, add a seventh, release', () => {
+  const k = newInstrument();
+  assert.deepEqual(plain(k.down('Digit5', key('Digit5')).map(a => [a.type, a.atom, a.notes])), [['on', '5', [67]]]);
+  const chord = k.down('KeyD', key('KeyD', { shiftKey: true }));
+  assert.deepEqual(plain(chord.map(a => [a.type, a.atom, a.notes])), [['retune', '5D', [59, 62, 67]]]);
+  const seventh = k.down('Quote', key('Quote', { key: "'" }));
+  assert.equal(seventh[0].atom, "5D'");
+  k.up('Quote'); k.up('KeyD');
+  assert.deepEqual(plain(k.up('Digit5').map(a => a.type)), ['off']);
+  assert.ok(k.idle);
+});
+
+test('DD compounds while the first D is held; T then S are separate chords', () => {
+  const k = newInstrument();
+  k.down('KeyD', key('KeyD', { shiftKey: true }));
+  assert.equal(k.down('KeyD2', key('KeyD', { shiftKey: true }))[0].atom, 'DD');
+  k.releaseAll();
+  k.down('KeyT', key('KeyT', { shiftKey: true }));
+  const next = k.down('KeyS', key('KeyS', { shiftKey: true }));
+  assert.deepEqual(plain(next.map(a => [a.type, a.atom ?? null])), [['off', null], ['on', 'S']]);
+});
+
+test('relation and diminished selectors latch until pressed again', () => {
+  const k = newInstrument();
+  k.down('KeyP', key('KeyP')); k.up('KeyP');
+  assert.equal(k.down('KeyT', key('KeyT', { shiftKey: true }))[0].atom, 'Tp');
+  k.up('KeyT');
+  k.down('KeyP', key('KeyP')); k.up('KeyP');
+  k.down('KeyV', key('KeyV', { shiftKey: true })); k.up('KeyV');
+  assert.equal(k.down('KeyD', key('KeyD', { shiftKey: true }))[0].atom, 'Dvv');
+});
+
+test('a held semitone shift moves a chord as a whole and spells it as a bracket', () => {
+  const k = newInstrument();
+  k.down('KeyB', key('KeyB'));
+  const on = k.down('KeyT', key('KeyT', { shiftKey: true }))[0];
+  assert.deepEqual([...on.notes], [59, 63, 66]);
+  assert.equal(on.atom, '[5b3b1b]');
+});
+
+test('step text: chords keep their token, notes together become a bracket', () => {
+  assert.equal(P.stepText('5D', []), '5D');
+  assert.equal(P.stepText(undefined, [{ atom: '1', midi: 60 }]), '1');
+  assert.equal(P.stepText(undefined, [{ atom: '1', midi: 60 }, { atom: '5', midi: 67 }, { atom: '3', midi: 64 }]), '[531]');
+});
+
+test('chord symbols and Roman numerals match TonalScript analysis', () => {
+  const labels = (token, key = 'C') => plain(P.chordLabels(token, P.readKey(key)));
+  assert.deepEqual(labels('T'), { chord: 'C', roman: 'I' });
+  assert.deepEqual(labels("D',"), { chord: 'G7/B', roman: 'V⁶₅' });
+  assert.deepEqual(labels('T"'), { chord: 'Cmaj7', roman: 'Iᐞ⁷' });
+  assert.deepEqual(labels('Dvv'), { chord: 'Bdim7', roman: 'vii°⁷' });
+  assert.deepEqual(labels('T:'), { chord: 'C/G', roman: 'I⁶₄' });
+  assert.deepEqual(labels('TN'), { chord: 'Db', roman: '♭II' });
+  assert.deepEqual(labels('t', 'Am'), { chord: 'Am', roman: 'i' });
+  assert.deepEqual(labels('tP', 'Am'), { chord: 'C', roman: 'III' });
+  assert.deepEqual(labels('[5#31]'), { chord: 'Caug', roman: 'I+' });
+  assert.equal(P.chordLabels('5', P.readKey('C')), undefined);
+});
+
+test('smart voicing keeps the chord complete, the bass on the root and a held top note on top', () => {
+  const key = P.readKey('C');
+  let previous;
+  for (const token of ['T', 'Sp', "D'", 'Tp', 'D,', '5T']) {
+    const pitches = plain(P.smartPitches(token, key, 0, previous));
+    const notes = pitches.map(t => t.midi), pcs = new Set(notes.map(n => n % 12));
+    for (const n of P.chordNotes(token, key)) assert.ok(pcs.has(n % 12), token + ' misses a chord tone');
+    assert.equal(notes.length, 4);
+    if (token === 'D,') assert.equal(notes[0] % 12, 11); // B in the bass
+    if (token === 'Sp') assert.equal(notes[0] % 12, 2);  // D, the root
+    if (token === '5T') assert.equal(notes[3], 67);      // G4 stays on top
+    for (let i = 1; i < previous?.length; i++) assert.ok(Math.abs(notes[i] - previous[i]) <= 7, token + ' leaps');
+    previous = notes;
+  }
+});
+
+test('step rhythm is written where TonalScript reads it', () => {
+  assert.equal(P.rhythmText('T', 0.5), 'T_');
+  assert.equal(P.rhythmText('T,', 0.25), 'T__,');
+  assert.equal(P.rhythmText('19T,', 0.5), '1\u0307_T,');
+  assert.equal(P.rhythmText('[5#831]', 1), '[5\u0323#31]');
+  assert.equal(P.rhythmText('5T18.', 1), '5T1\u0323.');
+  assert.equal(P.rhythmText('199', 1), '1\u0308');
+  assert.equal(P.rhythmText("D',", 2), "D',-");
+  assert.equal(P.rhythmText('[531]', 4), '[531]---');
+  assert.equal(P.rhythmText('0', 3), '0--');
+  assert.equal(P.stepsText([{ text: 'T', beats: 2 }, { text: 'S', beats: 1 }, { text: 'D,', beats: 0.5 }, { text: '5', beats: 0.5 },
+    { tag: '<1=G>' }, { text: 'T', beats: 4 }]), 'T- S D_, 5_ | <1=G> T--- |');
+});
+
+test('a step held over a barline is split there and tied', () => {
+  const C = P.readKey('C');
+  assert.equal(P.soundingBracket('S', C, [65, 69, 72]), '[1964]');
+  assert.equal(P.soundingBracket('5', C, [67]), undefined);
+  const steps = [{ text: 'T', beats: 3 }, { text: 'S', beats: 2, tie: P.soundingBracket('S', C, [65, 69, 72]) },
+    { text: '5', beats: 3.5 }, { text: '0', beats: 3 }, { text: '[53]', beats: 1.5 }];
+  assert.equal(P.stepsText(steps), 'T-- [1\u030764] | [1\u030764]~ 5-- | 5~_ 0-- [53]_ | [53]~');
+  assert.equal(P.stepsText([{ text: 'T', beats: 3 }, { text: '0', beats: 2 }]), 'T-- 0 | 0');
+  // Without its sounding bracket a function stays whole, as before.
+  assert.equal(P.stepsText([{ text: 'T', beats: 3 }, { text: 'S', beats: 2 }]), 'T-- S- |');
+});
+
+test('a step recording becomes a type-1 MIDI file', () => {
+  const bytes = [...P.midiFile([{ text: 'T', beats: 1, notes: [60, 64, 67] }, { text: '0', beats: 1, notes: [] }], { tempo: 120, channel: 2 })];
+  assert.equal(String.fromCharCode(...bytes.slice(0, 4)), 'MThd');
+  assert.deepEqual(bytes.slice(8, 14), [0, 1, 0, 2, 1, 224]); // format 1, two tracks, 480 per quarter
+  const tempo = bytes.indexOf(0x51);
+  assert.deepEqual(bytes.slice(tempo + 2, tempo + 5), [0x07, 0xa1, 0x20]); // 500000 µs per quarter
+  const ons = bytes.flatMap((b, i) => (b === 0x92 ? [bytes[i + 1]] : []));
+  assert.deepEqual(ons, [60, 64, 67]);
+});
+
+test('the drum pad writes TonalScript drum script', () => {
+  const kit = d => P.DRUM_KIT[d - 1];
+  assert.deepEqual(P.DRUM_KIT.map(d => d.letter).join(''), 'ksxlmhcro');
+  assert.equal(P.DRUM_MODIFIERS.map(m => m.id).join(' '), '− + >');
+  assert.equal(P.drumKey({ code: 'Numpad2', shiftKey: true }).drum.letter, 's');
+  assert.equal(P.drumKey({ code: 'Digit2', shiftKey: true }).accent, true);
+  assert.equal(P.drumKey({ code: 'Minus' }).modifier, '−');
+  assert.equal(P.drumKey({ code: 'Equal' }).modifier, '+');
+  assert.equal(P.drumKey({ code: 'Digit0' }), undefined);
+  // The editor's keys: drum letters, p and t, and + / − typed on any layout.
+  assert.equal(P.drumKey({ code: 'KeyK', key: 'k' }).drum.letter, 'k');
+  assert.equal(P.drumKey({ code: 'KeyR', key: 'r' }).drum.letter, 'r');
+  assert.equal(P.drumKey({ code: 'KeyS', key: 'S', shiftKey: true }).accent, true);
+  assert.equal(P.drumKey({ code: 'KeyP', key: 'p' }).drum.midi, 44);
+  assert.equal(P.drumKey({ code: 'KeyT', key: 't' }).drum.midi, 54);
+  assert.equal(P.drumKey({ code: 'KeyQ', key: 'q' }), undefined);
+  assert.deepEqual(plain(P.drumKey({ code: 'Equal', key: '+', shiftKey: true })), { modifier: '+', shifted: true });
+  assert.deepEqual(plain(P.drumKey({ code: 'Backslash', key: '#' })), { modifier: '+', shifted: false });
+  assert.deepEqual(plain(P.drumKey({ code: 'Minus', key: '_', shiftKey: true })), { modifier: '−', shifted: true });
+  assert.equal(P.drumKey({ code: 'Digit3', key: '#', shiftKey: true }).drum.letter, 'x');
+  assert.equal(P.drumKey({ code: 'Period', key: '>', shiftKey: true }).modifier, '>');
+  const strike = (d, alteration = '', accent = false) => P.drumStrike(kit(d), alteration, accent);
+  // The editor's strikes: ghost and cross-stick snare, low kick, pedal hi-hat, ride bell.
+  assert.deepEqual([strike(2, '−'), strike(2, '+'), strike(1, '−'), strike(3, '−'), strike(8, '+'), strike(2, '', true)]
+    .map(s => [s.text, s.midi, s.velocity].join(' ')).join(' | '),
+  [['s\u0336', 38, 44], ['s\u0338', 37, 96], ['k\u0336', 35, 96], ['x\u0336', 44, 96], ['r\u0338', 53, 96], ['S', 38, 120]].map(a => a.join(' ')).join(' | '));
+  assert.equal(strike(4, '+').text, 'l'); // a pad without that strike plays its own sound
+  assert.equal(P.drumText([strike(1), strike(3)]), '[kx]');
+  assert.equal(P.drumRhythm('[kx]', 0.5), '[kx]_');
+  assert.equal(P.drumStepsText([{ text: 'k', beats: 3 }, { text: 's', beats: 2 }, { text: 'x', beats: 3 }]), 'k-- s | 0 x-- |');
+});
+
+test('a drum track goes to MIDI channel 10', () => {
+  const bytes = [...P.midiFile([], { drums: [{ text: '[Kx]', notes: [36, 42], velocities: { 36: 114, 42: 90 }, beats: 1 }], velocity: 90 })];
+  assert.deepEqual(bytes.slice(8, 12), [0, 1, 0, 2]);
+  assert.deepEqual(bytes.flatMap((b, i) => (b === 0x99 ? [[bytes[i + 1], bytes[i + 2]]] : [])), [[36, 114], [42, 90]]);
+});
