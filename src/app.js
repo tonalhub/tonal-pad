@@ -12,6 +12,11 @@
     key: P.readKey('C'), scale: 'Ion', colorLevel: 0, voicing: 'smart',
     arp: false, arpPattern: 'up', arpRate: 8, tempo: 100, length: 1, mode: 'chords', stepMode: false,
   };
+  // --- Language: ?lang= (the homepage passes its own), then the saved choice, then the browser ------------
+  let savedLang;
+  try { savedLang = localStorage.getItem('tonal-pad-lang'); } catch { /* storage may be off */ }
+  let lang = P.i18n.pick(root.location.search, savedLang, navigator.languages || [navigator.language]);
+  const tr = (text, ...args) => P.i18n.t(lang, text, ...args);
   const midi = new P.MidiOut(), synth = new P.Synth();
   let synthOn = true, sustain = false;
   /**
@@ -62,7 +67,7 @@
     if (box) box.checked = on;
     for (const b of document.querySelectorAll('[data-sound]')) {
       b.setAttribute('aria-pressed', String(on));
-      b.textContent = on ? 'Sound on' : 'Sound off';
+      b.textContent = tr(on ? 'Sound on' : 'Sound off');
     }
   }
 
@@ -325,7 +330,7 @@
     if (demoTimer !== undefined) { stopDemo(); return; }
     start(); stopPlay();
     let i = 0;
-    $('demo').textContent = '■ Stop demo';
+    $('demo').textContent = tr('■ Stop demo');
     const next = () => {
       router.off(demoNotes); demoNotes = [];
       if (i >= DEMO.length) { stopDemo(); return; }
@@ -341,7 +346,7 @@
   function stopDemo() {
     clearTimeout(demoTimer); demoTimer = undefined;
     router.off(demoNotes); demoNotes = [];
-    $('demo').textContent = '▶ Hear a demo';
+    $('demo').textContent = tr('▶ Hear a demo');
   }
 
   // --- Modes -----------------------------------------------------------------
@@ -636,25 +641,25 @@
   function renderStatus() {
     const scale = P.SCALES.find(s => s.id === state.scale);
     const octave = (instrument.baseOctave > 0 ? '+' : '') + instrument.baseOctave;
-    $('scale').textContent = scale.name;
+    $('scale').textContent = tr(scale.name);
     $('scale-pattern').textContent = P.scalePattern(state.scale);
     $('octave').textContent = octave;
-    $('color').textContent = P.CHORD_COLORS.find(c => c.level === state.colorLevel).name;
+    $('color').textContent = tr(P.CHORD_COLORS.find(c => c.level === state.colorLevel).name);
     $('arp').checked = state.arp;
     $('key').value = state.key.name;
     $('voicing').value = state.voicing;
     $('chip-key').textContent = state.key.name;
-    $('chip-scale').textContent = scale.name.replace(/ \(.*\)/, '');
-    $('chip-octave').textContent = 'Oct ' + octave + (instrument.autoOctave ? ' auto' : '');
-    $('chip-voicing').textContent = { close: 'Close', smart: 'Smart', power: 'Power' }[state.voicing];
-    $('chip-color').textContent = P.CHORD_COLORS.find(c => c.level === state.colorLevel).name;
+    $('chip-scale').textContent = tr(scale.name).replace(/ \(.*\)/, '');
+    $('chip-octave').textContent = tr('Oct {0}', octave) + (instrument.autoOctave ? ' ' + tr('auto') : '');
+    $('chip-voicing').textContent = tr({ close: 'Close', smart: 'Smart', power: 'Power' }[state.voicing]);
+    $('chip-color').textContent = tr(P.CHORD_COLORS.find(c => c.level === state.colorLevel).name);
     $('chip-color').hidden = state.colorLevel === 0;
     $('chip-arp').hidden = !state.arp;
     $('chip-rec').hidden = !recording();
     document.body.classList.toggle('step-mode', state.stepMode);
     for (const b of document.querySelectorAll('[data-step-mode]')) {
       b.setAttribute('aria-pressed', String(state.stepMode));
-      b.textContent = state.stepMode ? 'Stop step recording' : 'Step record';
+      b.textContent = tr(state.stepMode ? 'Stop step recording' : 'Step record');
     }
     const drums = state.mode === 'drums';
     document.body.classList.toggle('drums', drums);
@@ -674,8 +679,8 @@
     const list = track().filter(s => !s.tag), beats = list.reduce((sum, s) => sum + s.beats, 0);
     const bars = beats / 4;
     $('step-count').textContent = list.length
-      ? list.length + (list.length === 1 ? ' step · ' : ' steps · ') + (Number.isInteger(bars) ? bars : bars.toFixed(2)) + (bars === 1 ? ' bar' : ' bars')
-      : (!state.stepMode ? 'No steps yet — press Step record, then play' : state.mode === 'drums' ? 'Recording — play 1–9' : 'Recording — play a chord or note');
+      ? tr(list.length === 1 ? '{0} step' : '{0} steps', list.length) + ' · ' + tr(bars === 1 ? '{0} bar' : '{0} bars', Number.isInteger(bars) ? bars : bars.toFixed(2))
+      : tr(!state.stepMode ? 'No steps yet — press Step record, then play' : state.mode === 'drums' ? 'Recording — play 1–9' : 'Recording — play a chord or note');
     $('step-list').replaceChildren(...list.slice(-24).map(s => {
       const li = document.createElement('li');
       li.textContent = state.mode === 'drums' ? P.drumRhythm(s.text, s.beats) : P.rhythmText(s.text, s.beats);
@@ -686,7 +691,7 @@
   function renderPlaying() {
     for (const b of document.querySelectorAll('[data-play]')) {
       b.textContent = playing() ? '■' : '▶';
-      b.setAttribute('aria-label', playing() ? 'Stop' : 'Play the steps');
+      b.setAttribute('aria-label', tr(playing() ? 'Stop' : 'Play the steps'));
     }
     const items = [...$('step-list').children], total = track().filter(s => !s.tag).length;
     const first = total - items.length;
@@ -705,7 +710,7 @@
     }).catch(() => {}).finally(() => { starting = false; });
   }
   for (const type of ['pointerup', 'touchend', 'keydown']) document.addEventListener(type, () => start(), { capture: true, passive: true });
-  const notice = text => { $('notice').textContent = text; };
+  const notice = text => { $('notice').textContent = tr(text); };
 
   // --- Export ---------------------------------------------------------------
   function download(name, data, type) {
@@ -760,7 +765,7 @@
       midi.select(e.target.value);
       followPort();
       renderMidi();
-      notice(midi.ready ? 'Sending to ' + e.target.selectedOptions[0].textContent + ', channel ' + (midi.channel + 1) + '.' : 'MIDI out is off.');
+      notice(midi.ready ? tr('Sending to {0}, channel {1}.', e.target.selectedOptions[0].textContent, midi.channel + 1) : 'MIDI out is off.');
     });
     on('channel', 'change', e => { router.release(midi); midi.channel = Number(e.target.value) - 1; renderMidi(); });
     on('panic', 'click', () => { releaseAll(); arpStop(); stopPlay(); stopDemo(); router.panic(); midi.send([0xb0 | P.DRUM_CHANNEL, 123, 0]); });
@@ -827,15 +832,28 @@
   }
   function fillPorts(ports) {
     const select = $('output'), current = select.value;
-    select.replaceChildren(new Option('Off', ''), ...ports.map(p => new Option(p.name, p.id)));
+    select.replaceChildren(new Option(tr('Off'), ''), ...ports.map(p => new Option(p.name, p.id)));
     select.value = ports.some(p => p.id === current) ? current : '';
     select.disabled = false;
     if (current && !ports.some(p => p.id === current)) { midi.select(''); followPort(); notice('The MIDI output was disconnected.'); }
     renderMidi();
   }
+  /** Show the page in a language; the static text, the pad titles and everything the scripts write. */
+  function setLang(next, remember) {
+    lang = next;
+    if (remember) try { localStorage.setItem('tonal-pad-lang', next); } catch { /* storage may be off */ }
+    document.documentElement.lang = next;
+    $('lang').value = next;
+    const manual = document.querySelector('.manual-link');
+    if (manual) manual.href = next === 'en' ? 'manual.html' : 'manual.' + next + '.html';
+    P.i18n.apply(next, document.body);
+    setSound(synthOn); renderStatus(); renderSteps(); renderMidi(); renderDrumPads();
+    $('demo').textContent = tr(demoTimer !== undefined ? '■ Stop demo' : '▶ Hear a demo');
+    $('notice').textContent = '';
+  }
   function renderMidi() {
     const chip = $('chip-midi');
-    chip.textContent = midi.ready ? 'MIDI → ' + $('output').selectedOptions[0].textContent + ' · ch ' + (midi.channel + 1) : 'MIDI off';
+    chip.textContent = midi.ready ? 'MIDI → ' + $('output').selectedOptions[0].textContent + ' · ch ' + (midi.channel + 1) : tr('MIDI off');
     chip.classList.toggle('on', midi.ready);
   }
 
@@ -852,6 +870,8 @@
     for (const b of document.querySelectorAll('[data-kb]')) b.addEventListener('click', () => setKeyboard(b.dataset.kb));
     initKeyboard();
     buildPads(); buildDrumPads(); bindControls(); setLength(1); renderStatus(); renderSteps(); renderLit(); renderMidi();
+    on('lang', 'change', e => setLang(e.target.value, true));
+    setLang(lang, false);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })(window);

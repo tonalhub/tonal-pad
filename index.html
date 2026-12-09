@@ -200,7 +200,8 @@ body.mini .pad{font-size:.9rem}
 body.mini .row-5 .pad{font-size:.8rem}
 body.mini .pad.degree{min-height:3.1rem;font-size:1.2rem}
 #mini-full{display:none}
-body.mini .top .theme,body.mini .manual-link{display:none}
+body.mini .top .theme,body.mini .manual-link,body.mini .lang-pick{display:none}
+html:lang(ko) body{word-break:keep-all}
 .manual-link{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:.35rem .9rem}
 @media (max-width:560px){#mini-open{display:none}}
 @media (max-width:560px){.pad.drum{min-height:4.2rem}body{--pad-h:2.7rem}.pad{font-size:.92rem}.pad.degree{min-height:3.5rem}.pad.mod{font-size:.75rem}.display .roman{font-size:2rem}.display .token{font-size:1.6rem}}
@@ -215,6 +216,7 @@ body.mini .top .theme,body.mini .manual-link{display:none}
   <button type="button" data-sound aria-pressed="true" title="Built-in sound on / off. Hold Space for the sustain pedal">Sound on</button>
   <button type="button" class="mini-step" data-step-mode aria-pressed="false" title="Record what you play as steps">Step record</button>
   <span id="chip-midi" class="chip">MIDI off</span>
+  <select id="lang" class="lang-pick" aria-label="Language"><option value="en">English</option><option value="ko">한국어</option><option value="de">Deutsch</option></select>
   <a class="manual-link" href="manual.html" title="How the keys work: principles, every chord on the twelve roots, inversions, scales and the Tonnetz">Manual</a>
   <button id="mini-open" type="button" title="Open a small controller window to keep beside your DAW">Mini window</button>
   <button id="mini-full" type="button" title="Open the full page with settings and help">Full page</button>
@@ -222,7 +224,7 @@ body.mini .top .theme,body.mini .manual-link{display:none}
 
 <section class="intro" aria-labelledby="intro-title">
   <h1 id="intro-title">Your keyboard is a MIDI instrument.</h1>
-  <p class="lead">Press <kbd>1</kbd>–<kbd>7</kbd> for scale degrees and <kbd>T</kbd> <kbd>S</kbd> <kbd>D</kbd> for chords by their
+  <p class="lead" data-i18n="lead">Press <kbd>1</kbd>–<kbd>7</kbd> for scale degrees and <kbd>T</kbd> <kbd>S</kbd> <kbd>D</kbd> for chords by their
     harmonic function, as in German function theory (<i>Funktionstheorie</i>). Every chord shows its Roman numeral as you play. Send it all to your DAW straight from Chrome,
     step-record a progression, and save it as a MIDI file or open it as a score. Choose <b>Drums</b> at the top and the number keys become a drum pad.</p>
   <div class="cta">
@@ -231,10 +233,10 @@ body.mini .top .theme,body.mini .manual-link{display:none}
     <a href="#h-keys" class="chip" style="padding:.45rem .9rem">See every key</a>
   </div>
   <div class="features">
-    <div class="feature"><b>Chords by function</b><span>German function theory: T, S, D, Tp, DD. Hold a degree and press a function: <code>5</code> + <code>T</code> is a C chord with G on top. Sevenths, inversions and colors are one key away.</span></div>
+    <div class="feature"><b>Chords by function</b><span data-i18n="f1">German function theory: T, S, D, Tp, DD. Hold a degree and press a function: <code>5</code> + <code>T</code> is a C chord with G on top. Sevenths, inversions and colors are one key away.</span></div>
     <div class="feature"><b>Roman numerals, live</b><span>I, V⁶₅, vii°⁷ — labelled the way the TonalScript editor analyses them.</span></div>
     <div class="feature"><b>MIDI out, no install</b><span>Web MIDI sends notes to any port: IAC, loopMIDI, a hardware synth or your DAW.</span></div>
-    <div class="feature"><b>Step record → MIDI and score</b><span>Each chord is a step. Save a <code>.mid</code> file or open the steps as notation in TonalScript.</span></div>
+    <div class="feature"><b>Step record → MIDI and score</b><span data-i18n="f4">Each chord is a step. Save a <code>.mid</code> file or open the steps as notation in TonalScript.</span></div>
   </div>
 </section>
 
@@ -258,7 +260,7 @@ body.mini .top .theme,body.mini .manual-link{display:none}
   <button data-save-midi type="button" title="Save the steps as a MIDI file for your DAW">Save MIDI</button>
 </div>
 
-<section aria-label="Pads"><div id="pads"></div><div id="drum-pads" aria-label="Drum pads"></div><p id="drum-hint"><kbd>1</kbd>–<kbd>9</kbd>, the keypad or the letters <kbd>k</kbd> <kbd>s</kbd> <kbd>x</kbd> … · <kbd>-</kbd> lower / ghost, <kbd>+</kbd> alternate, <kbd>Shift</kbd> accent: hold with a drum, or tap alone to keep it on</p></section>
+<section aria-label="Pads"><div id="pads"></div><div id="drum-pads" aria-label="Drum pads"></div><p id="drum-hint" data-i18n="drumhint"><kbd>1</kbd>–<kbd>9</kbd>, the keypad or the letters <kbd>k</kbd> <kbd>s</kbd> <kbd>x</kbd> … · <kbd>-</kbd> lower / ghost, <kbd>+</kbd> alternate, <kbd>Shift</kbd> accent: hold with a drum, or tap alone to keep it on</p></section>
 <p id="notice" role="status"></p>
 
 <div class="rack">
@@ -303,11 +305,11 @@ body.mini .top .theme,body.mini .manual-link{display:none}
 
   <section class="panel wide" id="steps-panel" aria-labelledby="h-steps">
     <h2 id="h-steps">Steps</h2>
-    <p class="steps-how">Play freely above. To keep what you play, press <b>Step record</b>: each chord or drum hit becomes a step,
+    <p class="steps-how" data-i18n="stepshow">Play freely above. To keep what you play, press <b>Step record</b>: each chord or drum hit becomes a step,
       then open the steps in TonalScript as a score or save a MIDI file.</p>
     <div class="row"><button type="button" data-step-mode aria-pressed="false" class="primary" title="Record what you play as steps (the recorder appears above the pads)">Step record</button><span id="step-count"></span></div>
     <ol id="step-list" class="steps" aria-label="Recorded steps"></ol>
-    <label for="script" style="color:var(--muted);font-size:.85rem">TonalScript text — open it in the <a href="https://app.tonalscript.com">TonalScript editor</a> for notation, chord symbols, Roman numerals and export</label>
+    <label for="script" data-i18n="scriptlabel" style="color:var(--muted);font-size:.85rem">TonalScript text — open it in the <a href="https://app.tonalscript.com">TonalScript editor</a> for notation, chord symbols, Roman numerals and export</label>
     <textarea id="script" readonly spellcheck="false"></textarea>
     <div class="row"><button data-open-editor type="button" class="primary" title="Open the steps as a score in the TonalScript editor">Open in TonalScript</button><button id="copy" type="button">Copy text</button><button data-save-midi type="button">Save MIDI</button><button id="clear" type="button">Clear</button></div>
   </section>
@@ -603,28 +605,28 @@ body.mini .top .theme,body.mini .manual-link{display:none}
     <summary>How to play</summary>
     <table>
       <tr><th>Do this</th><th>You get</th></tr>
-      <tr><td><kbd>5</kbd> + <kbd>Shift</kbd>+<kbd>T</kbd></td><td>Hold 5, then T: a C major chord with G on top, written <code>5T</code>.</td></tr>
-      <tr><td><kbd>Shift</kbd>+<kbd>D</kbd> then <kbd>'</kbd></td><td>Hold D and add the seventh: G7, <code>D'</code>, V⁷. Press <kbd>,</kbd> too for the third in the bass: <code>D',</code>, V⁶₅. Like the seventh, a bass figure (<kbd>.</kbd> <kbd>,</kbd> <kbd>:</kbd> <kbd>;</kbd> <kbd>/</kbd> <kbd>\</kbd>) lasts while held with a chord, or tap it alone to keep it on for every chord until you tap it again.</td></tr>
-      <tr><td><kbd>p</kbd> then <kbd>Shift</kbd>+<kbd>T</kbd></td><td>The relative minor, A minor in C (<code>Tp</code>, vi). The relation stays until you press it again.</td></tr>
-      <tr><td><kbd>Shift</kbd>+<kbd>D</kbd> + <b>D</b> pad</td><td>Hold D on the keyboard and tap the on-screen D pad: the dominant of the dominant (<code>DD</code>).</td></tr>
-      <tr><td><kbd>Shift</kbd>+<kbd>V</kbd> then <kbd>Shift</kbd>+<kbd>D</kbd></td><td>The diminished seventh on the leading tone (<code>Dvv</code>, vii°⁷).</td></tr>
-      <tr><td><kbd>-</kbd> / <kbd>=</kbd></td><td>Flat / sharp, a semitone down / up: hold to shift, tap with nothing held to stay there. <kbd>b</kbd> also lowers. On every keyboard layout these are the two keys right of <kbd>0</kbd>; <kbd>Shift</kbd>+<kbd>3</kbd> stays degree 3.</td></tr>
-      <tr><td>Any keyboard</td><td>The number row and the two keys right of <kbd>0</kbd> work by position; every other key by the character printed on it. A figure that your layout has only on the number row also works from its US position: on a German keyboard <kbd>Shift</kbd>+<kbd>Ä</kbd> gives <kbd>"</kbd>, the <kbd>-</kbd> key <kbd>/</kbd> and <kbd>Shift</kbd>+<kbd>-</kbd> <kbd>\</kbd>, and the <kbd>#</kbd> key is ♯; on a UK keyboard <kbd>Shift</kbd>+<kbd>'</kbd> gives <kbd>"</kbd> and <kbd>#</kbd> is ♯.</td></tr>
-      <tr><td><kbd>o</kbd></td><td>Smart octave on / off: each degree sounds in the octave nearest the note before, so a melody never jumps. It starts on; the Octave chip shows <b>auto</b> while it is on.</td></tr>
-      <tr><td><kbd>r</kbd></td><td>Reset: octave, ♭ / ♯, scale and color back to the start, and the <kbd>p</kbd> <kbd>g</kbd> <kbd>v</kbd> <kbd>'</kbd> <kbd>"</kbd> selectors and bass figures off. The arpeggiator and the sustain pedal stay as they are.</td></tr>
-      <tr><td><kbd>Space</kbd></td><td>Sustain pedal, like <kbd>-</kbd> / <kbd>=</kbd>: hold it over notes to sustain while held, or tap it with nothing held to keep it on (tap again for off). Released notes ring on until the pedal lifts. MIDI out sends the pedal as CC64, so a DAW records it.</td></tr>
+      <tr><td><kbd>5</kbd> + <kbd>Shift</kbd>+<kbd>T</kbd></td><td data-i18n="h1">Hold 5, then T: a C major chord with G on top, written <code>5T</code>.</td></tr>
+      <tr><td data-i18n="k2"><kbd>Shift</kbd>+<kbd>D</kbd> then <kbd>'</kbd></td><td data-i18n="h2">Hold D and add the seventh: G7, <code>D'</code>, V⁷. Press <kbd>,</kbd> too for the third in the bass: <code>D',</code>, V⁶₅. Like the seventh, a bass figure (<kbd>.</kbd> <kbd>,</kbd> <kbd>:</kbd> <kbd>;</kbd> <kbd>/</kbd> <kbd>\</kbd>) lasts while held with a chord, or tap it alone to keep it on for every chord until you tap it again.</td></tr>
+      <tr><td data-i18n="k3"><kbd>p</kbd> then <kbd>Shift</kbd>+<kbd>T</kbd></td><td data-i18n="h3">The relative minor, A minor in C (<code>Tp</code>, vi). The relation stays until you press it again.</td></tr>
+      <tr><td data-i18n="k4"><kbd>Shift</kbd>+<kbd>D</kbd> + <b>D</b> pad</td><td data-i18n="h4">Hold D on the keyboard and tap the on-screen D pad: the dominant of the dominant (<code>DD</code>).</td></tr>
+      <tr><td data-i18n="k5"><kbd>Shift</kbd>+<kbd>V</kbd> then <kbd>Shift</kbd>+<kbd>D</kbd></td><td data-i18n="h5">The diminished seventh on the leading tone (<code>Dvv</code>, vii°⁷).</td></tr>
+      <tr><td><kbd>-</kbd> / <kbd>=</kbd></td><td data-i18n="h6">Flat / sharp, a semitone down / up: hold to shift, tap with nothing held to stay there. <kbd>b</kbd> also lowers. On every keyboard layout these are the two keys right of <kbd>0</kbd>; <kbd>Shift</kbd>+<kbd>3</kbd> stays degree 3.</td></tr>
+      <tr><td>Any keyboard</td><td data-i18n="h7">The number row and the two keys right of <kbd>0</kbd> work by position; every other key by the character printed on it. A figure that your layout has only on the number row also works from its US position: on a German keyboard <kbd>Shift</kbd>+<kbd>Ä</kbd> gives <kbd>"</kbd>, the <kbd>-</kbd> key <kbd>/</kbd> and <kbd>Shift</kbd>+<kbd>-</kbd> <kbd>\</kbd>, and the <kbd>#</kbd> key is ♯; on a UK keyboard <kbd>Shift</kbd>+<kbd>'</kbd> gives <kbd>"</kbd> and <kbd>#</kbd> is ♯.</td></tr>
+      <tr><td><kbd>o</kbd></td><td data-i18n="h8">Smart octave on / off: each degree sounds in the octave nearest the note before, so a melody never jumps. It starts on; the Octave chip shows <b>auto</b> while it is on.</td></tr>
+      <tr><td><kbd>r</kbd></td><td data-i18n="h9">Reset: octave, ♭ / ♯, scale and color back to the start, and the <kbd>p</kbd> <kbd>g</kbd> <kbd>v</kbd> <kbd>'</kbd> <kbd>"</kbd> selectors and bass figures off. The arpeggiator and the sustain pedal stay as they are.</td></tr>
+      <tr><td><kbd>Space</kbd></td><td data-i18n="h10">Sustain pedal, like <kbd>-</kbd> / <kbd>=</kbd>: hold it over notes to sustain while held, or tap it with nothing held to keep it on (tap again for off). Released notes ring on until the pedal lifts. MIDI out sends the pedal as CC64, so a DAW records it.</td></tr>
     </table>
-    <p><b>Voicing.</b> <i>Close</i> plays each chord in close position under its top note, as the TonalScript editor does.
+    <p data-i18n="hvoicing"><b>Voicing.</b> <i>Close</i> plays each chord in close position under its top note, as the TonalScript editor does.
       <i>Smart voice leading</i>, the default, moves each chord to the four-voice position nearest the previous one: the bass on the root or
       the chosen bass, a held top note on top. <i>Power chord</i> plays root, fifth and octave.</p>
-    <p><b>Mini controller.</b> The mini window keeps only the display, the recorder and the pads, small enough to sit beside
+    <p data-i18n="hmini"><b>Mini controller.</b> The mini window keeps only the display, the recorder and the pads, small enough to sit beside
       your DAW. Click its pads with the mouse at any time; the computer keys play while the mini window has focus.</p>
-    <p>Numbers are degrees of the major scale on the key's root, in major and minor keys alike: in A minor the natural-minor
+    <p data-i18n="hminor">Numbers are degrees of the major scale on the key's root, in major and minor keys alike: in A minor the natural-minor
       third is <code>3b</code>. Pick a minor scale with <kbd>←</kbd> <kbd>→</kbd> to play it with plain numbers.</p>
   </details>
 </div>
 
-<footer>
+<footer data-i18n="footer">
   Tonal Pad is open source under the MIT License. It writes <a href="https://tonalscript.com">TonalScript</a>, a text
   language for music — open your steps in the <a href="https://app.tonalscript.com">TonalScript editor</a> for notation,
   playback and export.
@@ -637,6 +639,7 @@ body.mini .top .theme,body.mini .manual-link{display:none}
 <script src="src/keyboard.js?v=31"></script>
 <script src="src/sound.js?v=31"></script>
 <script src="src/drums.js?v=31"></script>
+<script src="src/i18n.js?v=31"></script>
 <script src="src/app.js?v=31"></script>
 </body>
 </html>

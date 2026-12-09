@@ -6,7 +6,7 @@ import { runInNewContext } from 'node:vm';
 
 // Load the browser scripts the way the page does: one shared global.
 const context = {};
-for (const file of ['harmony', 'analysis', 'voicing', 'recorder', 'keyboard', 'drums', 'sound']) runInNewContext(readFileSync(new URL('../src/' + file + '.js', import.meta.url), 'utf8'), context);
+for (const file of ['harmony', 'analysis', 'voicing', 'recorder', 'keyboard', 'drums', 'sound', 'i18n']) runInNewContext(readFileSync(new URL('../src/' + file + '.js', import.meta.url), 'utf8'), context);
 const P = context.TonalPad;
 /** Arrays made inside the script context are compared by value. */
 const plain = value => JSON.parse(JSON.stringify(value));
@@ -363,4 +363,31 @@ test('a MIDI port mutes the built-in sound and gives it back only if it took it'
   m = new P.MidiMute();
   m.port(true, true); m.user();
   assert.equal(m.port(false, true), undefined);
+});
+
+test('screen text: language choice and complete Korean and German tables', () => {
+  const L = P.i18n;
+  assert.equal(L.pick('?lang=de', 'ko', ['en-US']), 'de', 'the page address wins');
+  assert.equal(L.pick('', 'ko', ['de-DE']), 'ko', 'then the saved choice');
+  assert.equal(L.pick('', null, ['fr-FR', 'de-AT']), 'de', 'then the browser languages');
+  assert.equal(L.pick('?lang=fr', null, ['ja']), 'en');
+  for (const lang of ['ko', 'de']) {
+    const other = lang === 'ko' ? 'de' : 'ko';
+    assert.deepEqual(Object.keys(L.TEXT[lang]).filter(k => !(k in L.TEXT[other])), [], lang + ' text missing in ' + other);
+    assert.deepEqual(Object.keys(L.HTML[lang]).sort(), Object.keys(L.HTML[other]).sort());
+  }
+  const page = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  const keys = [...page.matchAll(/data-i18n="(\w+)"/g)].map(m => m[1]);
+  assert.deepEqual(keys.filter(k => !(k in L.HTML.ko)), [], 'every tagged block has a translation');
+  assert.equal(L.t('ko', '{0} steps', 3), '스텝 3개');
+  assert.equal(L.t('de', 'Sending to {0}, channel {1}.', 'IAC', 2), 'Sende an IAC, Kanal 2.');
+  assert.equal(L.t('ko', 'Unknown words'), 'Unknown words', 'untranslated text stays English');
+  // Pad titles are built from parts in keyboard.js.
+  assert.equal(L.title('ko', 'Degree 5 — the top note while held'), '5도 — 누르고 있는 동안 맨 위 음');
+  assert.equal(L.title('de', 'Relation P — hold with a chord (either order), or tap to keep it on (Shift+P)'),
+    'Parallele P – mit einem Akkord halten (beliebige Reihenfolge) oder tippen, damit es bleibt (Shift+P)');
+  assert.equal(L.title('ko', 'Bass: third (,) — hold with a chord (either order), or tap to keep it on'),
+    '베이스: 3음 (,) — 코드와 함께 누름(순서 무관) 또는 탭하면 유지');
+  assert.equal(L.title('de', 'Tonic, major (Shift+T)'), 'Tonika, Dur (Shift+T)');
+  assert.equal(L.title('ko', 'Accent (> Shift) — hold while striking, or tap to latch'), '악센트 (> Shift) — 치는 동안 누름 또는 탭하면 유지');
 });
