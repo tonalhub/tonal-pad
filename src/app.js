@@ -13,7 +13,7 @@
     arp: false, arpPattern: 'up', arpRate: 8, tempo: 100, length: 1, mode: 'chords', stepMode: false,
   };
   const midi = new P.MidiOut(), synth = new P.Synth();
-  let synthOn = true, soundWanted = true, sustain = false;
+  let synthOn = true, sustain = false;
   /**
    * Space is the sustain pedal, as in the editor's pad. MIDI out gets CC64 and its note-offs as played,
    * so a DAW records the pedal; the built-in synth holds released notes until the pedal lifts.
@@ -51,21 +51,19 @@
   const router = new P.NoteRouter(outputs);
   const drumSynth = new P.DrumSynth(synth);
   /** Sound on / off sets the built-in sound only; MIDI out keeps its notes. */
-  function syncSound() {
-    const next = soundWanted;
-    if (next !== synthOn) {
-      if (!next) { for (const n of [...router.count.keys(), ...ringing]) synth.noteOff(n, 0.03); ringing.clear(); }
-      synthOn = next;
-      if (next) for (const n of router.count.keys()) synth.noteOn(n);
+  function setSound(on) {
+    if (on !== synthOn) {
+      if (!on) { for (const n of [...router.count.keys(), ...ringing]) synth.noteOff(n, 0.03); ringing.clear(); }
+      synthOn = on;
+      if (on) for (const n of router.count.keys()) synth.noteOn(n);
     }
     const box = document.getElementById('synth');
-    if (box) box.checked = soundWanted;
+    if (box) box.checked = on;
     for (const b of document.querySelectorAll('[data-sound]')) {
-      b.setAttribute('aria-pressed', String(soundWanted));
-      b.textContent = soundWanted ? 'Sound on' : 'Sound off';
+      b.setAttribute('aria-pressed', String(on));
+      b.textContent = on ? 'Sound on' : 'Sound off';
     }
   }
-  function setSound(on) { soundWanted = on; syncSound(); }
 
   /** The chord heard last, so smart voicing can move the next one smoothly. */
   let lastChord, lastSmart;
@@ -167,7 +165,7 @@
 
   // --- Drums ------------------------------------------------------------------
   // The editor's twelve pads: 1–9 the kit, then − (lower / ghost), + (alternate strike) and > (accent).
-  // Hold a modifier while striking, or tap a modifier pad alone to latch it.
+  // Hold a modifier while striking, or tap it alone (pad or key) to latch it; tap again to release.
   let drumGesture = [];
   const drumsHeld = new Set();
   const drumMods = new Map(); // id → { modifier, used, latchable, shifted }
@@ -227,6 +225,7 @@
     if (mode === state.mode) return;
     releaseAll();
     state.mode = mode;
+    if (mode === 'drums' && synth.ctx) synth.drums.load(synth.ctx);
     $('played').textContent = '–';
     for (const id of ['played-notes', 'played-roman', 'played-chord']) $(id).textContent = '';
     renderStatus(); renderSteps();
@@ -401,7 +400,7 @@
       event.preventDefault();
       if (event.repeat) return;
       start();
-      if (hit.modifier) { pressed.set(event.code, 'mod:' + hit.modifier); modDown(event.code, hit.modifier, false, hit.shifted); }
+      if (hit.modifier) { pressed.set(event.code, 'mod:' + hit.modifier); modDown(event.code, hit.modifier, true, hit.shifted); }
       else { pressed.set(event.code, 'drum:' + hit.drum.digit); drumDown(event.code, hit.drum, hit.accent); }
       renderLit();
       return;
@@ -495,6 +494,7 @@
         button.setAttribute('aria-label', pad.title);
         button.dataset.signature = P.keySignature(key);
         if (pad.code) button.dataset.code = pad.code;
+        if (pad.cap) button.dataset.cap = pad.cap;
         button.addEventListener('pointerdown', event => {
           event.preventDefault();
           start();
@@ -573,10 +573,14 @@
     renderDrumPads();
   }
   /** Each pad shows what it plays now, with − / + / > applied, as the editor does. */
+  let drumLook = '';
   function renderDrumPads() {
     const mods = drumModifiers();
     const shiftAccent = shiftHeld && ![...drumMods.values()].some(m => m.shifted);
     if (shiftAccent) mods.accent = true;
+    const look = mods.alteration + '|' + mods.accent + '|' + drumLatch.alteration + '|' + drumLatch.accent;
+    if (look === drumLook) return;
+    drumLook = look;
     for (const button of document.querySelectorAll('#drum-pads .pad[data-digit]')) {
       const strike = P.drumStrike(P.DRUM_KIT[button.dataset.digit - 1], mods.alteration, mods.accent);
       button.querySelector('b').textContent = button.dataset.digit + strike.text;
@@ -589,6 +593,7 @@
       button.setAttribute('aria-pressed', String(id === '>' ? drumLatch.accent || shiftAccent : drumLatch.alteration === id));
     }
   }
+  let capsByCode, litCodes = new Set();
   function renderLit() {
     const lit = new Set(pressed.values());
     if (instrument.pathShift) lit.add('path:' + instrument.pathShift);
@@ -596,19 +601,22 @@
     if (instrument.seventhShift) lit.add('seventh:' + instrument.seventhShift);
     if (state.arp) lit.add('arpeggiator:');
     if (pedal.latched) lit.add('pedal:');
-    for (const b of padButtons) b.classList.toggle('active', lit.has(b.dataset.signature));
     const codes = new Set(pressed.keys());
-    // A selector that stays on (p g v ' ") keeps its key lit on the keyboard picture too.
-    for (const b of padButtons) if (b.dataset.code && /^(path|seventh):/.test(b.dataset.signature) && b.classList.contains('active')) codes.add(b.dataset.code.startsWith('PadQ') ? 'Quote' : b.dataset.code);
-    for (const cap of document.querySelectorAll('.cap[data-code]')) cap.classList.toggle('active', codes.has(cap.dataset.code));
-  }
-  function flashKey(code) {
-    for (const cap of document.querySelectorAll('.cap[data-code="' + code + '"]')) {
-      cap.classList.add('active');
-      setTimeout(() => cap.classList.remove('active'), 150);
+    for (const b of padButtons) {
+      const on = lit.has(b.dataset.signature);
+      b.classList.toggle('active', on);
+      // A selector that stays on (p g v ' ") keeps its key lit on the keyboard picture too.
+      if (on && b.dataset.cap) codes.add(b.dataset.cap);
     }
+    if (!capsByCode) {
+      capsByCode = new Map();
+      for (const cap of document.querySelectorAll('.cap[data-code]')) capsByCode.set(cap.dataset.code, [...(capsByCode.get(cap.dataset.code) || []), cap]);
+    }
+    for (const code of new Set([...litCodes, ...codes])) {
+      if (litCodes.has(code) !== codes.has(code)) for (const cap of capsByCode.get(code) || []) cap.classList.toggle('active', codes.has(code));
+    }
+    litCodes = codes;
   }
-
   // --- Rendering -------------------------------------------------------------
   function renderStatus() {
     const scale = P.SCALES.find(s => s.id === state.scale);
@@ -676,7 +684,10 @@
   function start() {
     if (synth.running || starting) return;
     starting = true;
-    synth.start().catch(() => {}).finally(() => { starting = false; });
+    synth.start().then(() => {
+      // Piano first; the drum kit follows a little later, or at once when Drums is open.
+      if (state.mode === 'drums') synth.drums.load(synth.ctx); else setTimeout(() => synth.drums.load(synth.ctx), 3000);
+    }).catch(() => {}).finally(() => { starting = false; });
   }
   for (const type of ['pointerup', 'touchend', 'keydown']) document.addEventListener(type, () => start(), { capture: true, passive: true });
   const notice = text => { $('notice').textContent = text; };
@@ -719,8 +730,8 @@
     on('velocity', 'input', e => { midi.velocity = Number(e.target.value); $('velocity-value').textContent = e.target.value; });
     on('synth', 'change', e => { start(); setSound(e.target.checked); });
     on('tone', 'change', e => { synth.tone = e.target.value; });
-    for (const b of document.querySelectorAll('[data-sound]')) b.addEventListener('click', () => { start(); setSound(!soundWanted); });
-    syncSound();
+    for (const b of document.querySelectorAll('[data-sound]')) b.addEventListener('click', () => { start(); setSound(!synthOn); });
+    setSound(synthOn);
     on('connect', 'click', async () => {
       start();
       try {
@@ -733,7 +744,7 @@
       router.release(midi);
       midi.select(e.target.value);
       // With a MIDI port chosen, the DAW usually makes the sound: mute the built-in synth.
-      if (midi.ready && soundWanted) setSound(false);
+      if (midi.ready && synthOn) setSound(false);
       renderMidi();
       notice(midi.ready ? 'Sending to ' + e.target.selectedOptions[0].textContent + ', channel ' + (midi.channel + 1) + '.' : 'MIDI out is off.');
     });

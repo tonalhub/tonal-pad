@@ -32,7 +32,6 @@
     panic() { this.send([0xb0 | this.channel, 123, 0]); this.send([0xb0 | this.channel, 120, 0]); }
   }
 
-  /** A soft triangle-and-sine voice for each note: enough to hear the harmony without a DAW. */
   /**
    * Recorded notes from MuseScore General (MIT, see samples/LICENSE.md), fetched once after the
    * first gesture. Until a file has arrived the synthesized sound plays instead.
@@ -68,7 +67,7 @@
       const Ctx = root.AudioContext || root.webkitAudioContext;
       if (!Ctx) throw new Error('This browser cannot play sound.');
       this.ctx = this.ctx || new Ctx();
-      this.piano.load(this.ctx); this.drums.load(this.ctx);
+      this.piano.load(this.ctx); // the drum kit loads from the app, after the piano
       if (this.ctx.state === 'running') return;
       // iOS lets sound start only inside a touch; a silent sample there unlocks it.
       const silent = this.ctx.createBufferSource();
@@ -83,7 +82,7 @@
       if (!this.bus) {
         const limiter = this.ctx.createDynamicsCompressor();
         limiter.threshold.value = -10; limiter.ratio.value = 6;
-        this.bus = this.ctx.createGain(); this.bus.gain.value = 1;
+        this.bus = this.ctx.createGain();
         this.bus.connect(limiter); limiter.connect(this.ctx.destination);
       }
       return this.bus;
@@ -107,11 +106,7 @@
       a.start(t); b.start(t);
       return { gain, oscillators: [a, b] };
     }
-    /**
-     * A piano-like tone made here with Web Audio (no samples): slightly stretched partials that
-     * die away on their own, higher ones sooner, a brightness that closes as the note rings,
-     * and a short hammer knock. Low notes ring longer than high ones, as on a piano.
-     */
+    /** The piano sample nearest the note, retuned; the made piano until a sample is near enough. */
     pianoVoice(note) {
       const root = this.piano.nearest(note);
       if (root !== undefined && Math.abs(root - note) <= 6) {
@@ -124,7 +119,11 @@
       }
       return this.madePiano(note);
     }
-    /** Until the piano samples arrive: a piano-like tone made with Web Audio. */
+    /**
+     * Until the piano samples arrive: a piano-like tone made with Web Audio. Slightly stretched
+     * partials die away on their own, higher ones sooner, a brightness closes as the note rings,
+     * and a short hammer knock starts it. Low notes ring longer than high ones, as on a piano.
+     */
     madePiano(note) {
       const ctx = this.ctx, t = ctx.currentTime, f = 440 * Math.pow(2, (note - 69) / 12);
       const ring = Math.min(9, Math.max(1.2, 7 * Math.sqrt(130 / f)));
@@ -201,5 +200,5 @@
     panic() { this.count.clear(); for (const out of this.outputs()) out.panic(); }
   }
 
-  Object.assign(root.TonalPad, { MidiOut, Synth, NoteRouter, SampleBank });
+  Object.assign(root.TonalPad, { MidiOut, Synth, NoteRouter });
 })(typeof window !== 'undefined' ? window : globalThis);

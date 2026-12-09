@@ -141,7 +141,7 @@
       }
       src.buffer = buffer;
       gain.gain.value = 1.05 * Math.pow(Math.max(1, velocity) / 127, 2.2);
-      src.connect(gain); gain.connect(this.synth.out || ctx.destination); src.start(t);
+      src.connect(gain); gain.connect(this.synth.out); src.start(t);
       if (midi === 46) this.openHat = { src, gain };
     }
     /** A General MIDI drum note at a MIDI velocity. */

@@ -34,16 +34,16 @@ The Roman numeral and chord symbol are shown beside the function, so you can rea
 - **Mini controller**: a small window with just the display and the pads (and the recorder after **Step record**), to keep beside your DAW.
 - **Four themes**: Studio (dark), Paper, Mint and Pink, remembered in your browser.
 - **Smart voice leading**: each chord moves to the four-voice position nearest the one before.
-- **Reset with `r`**: the **Reset** pad (where Arp was; Arp now sits left of ♭) puts octave, ♭ / ♯, scale and color back to the start and turns off a latched `p` `g` `v` `'` `"`.
+- **Reset with `r`**: the **Reset** pad puts octave, ♭ / ♯, scale and color back to the start and turns off a latched `p` `g` `v` `'` `"`.
 - **Piano and drum samples**: the built-in sound is a recorded grand piano and General MIDI drum kit from the MIT-licensed MuseScore General SoundFont (2.8 MB, fetched after your first key or tap; a synthesized tone plays until they arrive). Choose **Synth** under Output for a held tone.
 - **Space is the sustain pedal**: as in the editor's pad, hold `Space` and released notes ring on until it lifts; tap it with nothing held to keep the pedal on, and tap again to lift it. MIDI out sends the pedal as CC64 with its note-offs, so a DAW records it as played. **Sound on / off** sets the built-in sound only.
 - **Play first, record when you want**: the pads just play. Press **Step record** in the Steps panel and each chord, note or drum hit becomes a step; set its length, add rests, then open it in TonalScript or save a MIDI file.
-- No install, no account, no build step, no network requests: one HTML page and a few small scripts.
+- No install, no account, no build step, nothing sent anywhere: one HTML page, a few small scripts and the sound samples beside them.
 - Works in any key: numbers are degrees, so the same fingers play in C, E♭ or F♯ minor.
 - The top row does it all: `1`–`7` degrees, `8` `9` octave, `0` arpeggio, `-` `=` flat and sharp.
 - Any keyboard, US, UK or German: the number row and the two keys right of `0` work by position; every
-  other key by the character printed on it (`:` is `Shift`+`.` on a German keyboard). A figure that a layout
-  has only on the number row also works from the US position: on a German keyboard `Shift`+`Ä` gives `"`,
+  other key by the character printed on it (`;` and `:` are `Shift`+`,` and `Shift`+`.` on a German keyboard). A
+  figure that a layout has only on the number row also works from the US position: on a German keyboard `Shift`+`Ä` gives `"`,
   the `-` key `/` and `Shift`+`-` `\`, and the `#` key is ♯; on a UK keyboard `Shift`+`'` gives `"` and `#` is ♯. **Keys at a glance** draws both guides: US (also Korean keyboards, which share the US keys) and German QWERTZ; it picks German for a German browser or keyboard and remembers your choice.
 - Real harmony, not chord presets: German function theory (`T S D`), relations (`Tp`, `DD`), sevenths, inversions,
   diminished chords, suspensions and drop voicings, the same way TonalScript writes them.
@@ -194,8 +194,9 @@ tambourine. Choose **Chords** to go back.
 | `7` `c` Crash Cymbal 1 | `8` `r` Ride Cymbal 1 | `9` `o` Open Hi-Hat |
 | `−` Lower / ghost | `+` Alternate strike | `>` Accent |
 
-- Hold a modifier while striking, or tap its pad to latch it. On the keyboard, hold `-` (or `B`) for −,
-  `=` (or `+`, `#`) for +, and `Shift` for an accent. Shift held only to type `+` or `_` does not accent;
+- Hold a modifier while striking, or tap it alone (its pad or its key) to latch it; tap again to release. On the
+  keyboard, `-` (or `B`) is −, `=` (or `+`, `#`) is + — on a German keyboard the printed `-` and `+` keys as
+  well as `ß` and `´` — and `Shift` is an accent. Shift held only to type `+` or `_` does not accent;
   Shift+3 stays an accented closed hi-hat. Each pad shows what it will play.
 - − gives a ghost snare `s̶`, a low kick `k̶` (Acoustic Bass Drum) and a pedal hi-hat `x̶`.
   + gives a cross-stick `s̸` and a ride bell `r̸`. An accent is written in uppercase (`S`).
