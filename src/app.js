@@ -311,6 +311,7 @@
     if (!on && playing()) stopPlay();
     state.stepMode = on;
     renderStatus();
+    renderSteps();
     if (on && !document.body.classList.contains('mini')) document.querySelector('.display').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
   function setVoicing(value) { state.voicing = value; lastChord = undefined; apply(instrument.refresh()); renderStatus(); renderSteps(); }
