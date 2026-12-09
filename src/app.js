@@ -9,7 +9,7 @@
 
   // --- State -----------------------------------------------------------------
   const state = {
-    key: P.readKey('C'), scale: 'Ion', colorLevel: 0, voicing: 'close',
+    key: P.readKey('C'), scale: 'Ion', colorLevel: 0, voicing: 'smart',
     arp: false, arpPattern: 'up', arpRate: 8, tempo: 100, length: 1, mode: 'chords', stepMode: false,
   };
   const midi = new P.MidiOut(), synth = new P.Synth();
@@ -85,6 +85,8 @@
     },
     spell: (atom, octave, shift) => P.movedChordText(P.chordPitches(atom, state.key, octave), shift, state.key),
   });
+  // Smart voice leading and smart octave start on: chords move smoothly and melodies never jump.
+  instrument.autoOctave = true;
 
   // --- Sounds, gestures and steps ---------------------------------------------
   /** id → { notes, atom } for every held sound. */
