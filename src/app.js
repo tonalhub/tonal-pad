@@ -166,13 +166,14 @@
   // --- Drums ------------------------------------------------------------------
   // The editor's twelve pads: 1–9 the kit, then − (lower / ghost), + (alternate strike) and > (accent).
   // Hold a modifier while striking, or tap it alone (pad or key) to latch it; tap again to release.
+  // Shift is the keyboard's > (accent) the same way.
   let drumGesture = [];
   const drumsHeld = new Set();
-  const drumMods = new Map(); // id → { modifier, used, latchable, shifted }
+  const drumMods = new Map(); // id → { modifier, used, latchable, shifted, typing }
   const drumLatch = { alteration: '', accent: false };
-  let shiftHeld = false; // Shift accents the next drum hit; the pads show it while held
   function drumModifiers() {
-    const held = [...drumMods.values()];
+    // Shift held only to type a modifier (Shift+= for +, Shift+. for >) is not an accent of its own.
+    const held = [...drumMods.values()].filter(m => !m.typing);
     const alteration = held.map(m => m.modifier).filter(m => m !== '>').pop() || drumLatch.alteration;
     return { alteration, accent: drumLatch.accent || held.some(m => m.modifier === '>') };
   }
@@ -394,12 +395,14 @@
     // Enter on a focused button presses that button.
     if (event.code === 'Enter' && event.target && event.target.tagName === 'BUTTON') return;
     if (state.mode === 'drums') {
-      if (event.key === 'Shift') { if (!shiftHeld) { shiftHeld = true; renderDrumPads(); } return; }
+      if (event.key === 'Shift') { if (!drumMods.has('Shift')) modDown('Shift', '>', true); return; }
       const hit = P.drumKey(event);
       if (!hit) return;
       event.preventDefault();
       if (event.repeat) return;
       start();
+      const shift = drumMods.get('Shift');
+      if (shift) { shift.used = true; if (hit.modifier) shift.typing = true; }
       if (hit.modifier) { pressed.set(event.code, 'mod:' + hit.modifier); modDown(event.code, hit.modifier, true, hit.shifted); }
       else { pressed.set(event.code, 'drum:' + hit.drum.digit); drumDown(event.code, hit.drum, hit.accent); }
       renderLit();
@@ -415,7 +418,7 @@
     renderLit();
   });
   document.addEventListener('keyup', event => {
-    if (event.key === 'Shift' && shiftHeld) { shiftHeld = false; renderDrumPads(); }
+    if (event.key === 'Shift' && drumMods.has('Shift')) modUp('Shift');
     if (event.code === 'Space' && pedal.holders.has('Space')) {
       // Released on a focused button, Space must not click it.
       event.preventDefault();
@@ -429,7 +432,7 @@
     apply(instrument.up(event.code));
     renderLit();
   });
-  const releaseAll = () => { if (shiftHeld) { shiftHeld = false; renderDrumPads(); } pedalFingers.clear(); pedal.holders.clear(); pedal.latched = false; setSustain(false); pressed.clear(); drumsHeld.clear(); drumMods.clear(); commitDrums(); apply(instrument.releaseAll()); renderLit(); };
+  const releaseAll = () => { pedalFingers.clear(); pedal.holders.clear(); pedal.latched = false; setSustain(false); pressed.clear(); drumsHeld.clear(); drumMods.clear(); renderDrumPads(); commitDrums(); apply(instrument.releaseAll()); renderLit(); };
   root.addEventListener('blur', releaseAll);
   document.addEventListener('visibilitychange', () => { if (document.hidden) releaseAll(); });
 
@@ -495,6 +498,7 @@
         button.dataset.signature = P.keySignature(key);
         if (pad.code) button.dataset.code = pad.code;
         if (pad.cap) button.dataset.cap = pad.cap;
+        if (pad.capDe) button.dataset.capDe = pad.capDe;
         button.addEventListener('pointerdown', event => {
           event.preventDefault();
           start();
@@ -576,8 +580,6 @@
   let drumLook = '';
   function renderDrumPads() {
     const mods = drumModifiers();
-    const shiftAccent = shiftHeld && ![...drumMods.values()].some(m => m.shifted);
-    if (shiftAccent) mods.accent = true;
     const look = mods.alteration + '|' + mods.accent + '|' + drumLatch.alteration + '|' + drumLatch.accent;
     if (look === drumLook) return;
     drumLook = look;
@@ -590,7 +592,7 @@
     }
     for (const button of document.querySelectorAll('#drum-pads .pad[data-modifier]')) {
       const id = button.dataset.modifier;
-      button.setAttribute('aria-pressed', String(id === '>' ? drumLatch.accent || shiftAccent : drumLatch.alteration === id));
+      button.setAttribute('aria-pressed', String(id === '>' ? mods.accent : drumLatch.alteration === id));
     }
   }
   let capsByCode, litCodes = new Set();
@@ -599,14 +601,15 @@
     if (instrument.pathShift) lit.add('path:' + instrument.pathShift);
     if (instrument.pathV) lit.add('path:' + instrument.pathV);
     if (instrument.seventhShift) lit.add('seventh:' + instrument.seventhShift);
+    if (instrument.figureShift) lit.add('figure:' + instrument.figureShift);
     if (state.arp) lit.add('arpeggiator:');
     if (pedal.latched) lit.add('pedal:');
-    const codes = new Set(pressed.keys());
+    const codes = new Set(pressed.keys()), de = document.body.classList.contains('kb-de');
     for (const b of padButtons) {
       const on = lit.has(b.dataset.signature);
       b.classList.toggle('active', on);
-      // A selector that stays on (p g v ' ") keeps its key lit on the keyboard picture too.
-      if (on && b.dataset.cap) codes.add(b.dataset.cap);
+      // A selector that stays on (p g v ' " and the bass figures) keeps its key lit on the keyboard picture too.
+      if (on && b.dataset.cap) codes.add(de && b.dataset.capDe || b.dataset.cap);
     }
     if (!capsByCode) {
       capsByCode = new Map();
@@ -795,6 +798,7 @@
     document.body.classList.toggle('kb-de', name === 'de');
     for (const b of document.querySelectorAll('[data-kb]')) b.setAttribute('aria-pressed', String(b.dataset.kb === name));
     if (remember) try { localStorage.setItem('tonal-pad-keyboard', name); } catch { /* storage may be off */ }
+    renderLit();
   }
   function initKeyboard() {
     let saved;

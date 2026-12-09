@@ -2,17 +2,17 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%23171819%22/%3E%3Crect x=%226%22 y=%226%22 width=%229%22 height=%229%22 rx=%222%22 fill=%22%23ffb547%22/%3E%3Crect x=%2217%22 y=%226%22 width=%229%22 height=%229%22 rx=%222%22 fill=%22%23555%22/%3E%3Crect x=%226%22 y=%2217%22 width=%229%22 height=%229%22 rx=%222%22 fill=%22%23555%22/%3E%3Crect x=%2217%22 y=%2217%22 width=%229%22 height=%229%22 rx=%222%22 fill=%22%23555%22/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%23171819%22/%3E%3Crect x=%226%22 y=%226%22 width=%229%22 height=%229%22 rx=%222%22 fill=%22%23f2f2f3%22/%3E%3Crect x=%2217%22 y=%226%22 width=%229%22 height=%229%22 rx=%222%22 fill=%22%23555%22/%3E%3Crect x=%226%22 y=%2217%22 width=%229%22 height=%229%22 rx=%222%22 fill=%22%23555%22/%3E%3Crect x=%2217%22 y=%2217%22 width=%229%22 height=%229%22 rx=%222%22 fill=%22%23555%22/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tonal Pad — your keyboard is a MIDI instrument</title>
 <meta name="description" content="Play scale degrees and harmonic functions on your computer keyboard. Hear chords with Roman numeral analysis, send them to any MIDI port from the browser, step-record a progression and save it as a MIDI file or a TonalScript score.">
-<script>document.documentElement.dataset.theme=(()=>{try{const t=localStorage.getItem('tonal-pad-theme');if(t==='mono')return 'mint';if(['studio','paper','mint','pink'].includes(t))return t}catch{}return matchMedia('(prefers-color-scheme: light)').matches?'paper':'studio'})()</script>
+<script>document.documentElement.dataset.theme=(()=>{try{const t=localStorage.getItem('tonal-pad-theme');if(t==='mono')return 'mint';if(['studio','paper','mint','pink','hub'].includes(t))return t}catch{}return matchMedia('(prefers-color-scheme: light)').matches?'paper':'studio'})()</script>
 <style>
 :root,[data-theme=studio]{
-  --bg:#121315;--panel:#1a1b1f;--panel-2:#202226;--ink:#ececee;--muted:#9a9ca3;--line:#2c2e34;
-  --degree:#2b2d33;--degree-ink:#f4f4f5;--func:#202226;--func-ink:#ffcf85;--mod:#1c1d21;--mod-ink:#b9bcc4;--bass:#1c1d21;--bass-ink:#7fd1c2;
-  --pad-line:transparent;--func-mark:#ffb547;--rec:#ff5a4f;--on:#ffb547;--on-ink:#1d1405;--link:#ffb547;
-  --lcd:#0b0c0e;--lcd-ink:#f4f4f5;--lcd-dim:#8b8e96;--lcd-line:#2a2c31;--accent:#ffb547;--ok:#7ee2ad;
+  --bg:#0c0c0d;--panel:#151516;--panel-2:#1c1c1e;--ink:#ededee;--muted:#98989d;--line:#2a2a2d;
+  --degree:#28282b;--degree-ink:#f5f5f6;--func:#1c1c1e;--func-ink:#c9c9ce;--mod:#18181a;--mod-ink:#b8b8bd;--bass:#18181a;--bass-ink:#d4d4d8;
+  --pad-line:transparent;--func-mark:#f2f2f3;--rec:#ff6b6b;--on:#f2f2f3;--on-ink:#0c0c0d;--link:#f2f2f3;
+  --lcd:#080809;--lcd-ink:#f5f5f6;--lcd-dim:#8a8a90;--lcd-line:#262629;--accent:#f2f2f3;--ok:#7ee2ad;
   --func-font:ui-monospace,SFMono-Regular,Menlo,monospace;--radius:14px;color-scheme:dark}
 [data-theme=paper]{
   --bg:#f6f3ee;--panel:#fffdf9;--panel-2:#f3efe8;--ink:#1f1d1a;--muted:#7a7268;--line:#e4ded3;
@@ -28,6 +28,11 @@
   --lcd:#e9f3ec;--lcd-ink:#0d1f14;--lcd-dim:#5e7466;--lcd-line:#cfe2d5;--ok:#0f8a4a;
   --func-font:ui-monospace,SFMono-Regular,Menlo,monospace;color-scheme:light}
 [data-theme=mint]{--on:#3ddc84;--on-ink:#06331b;--accent:#0f8a4a}
+[data-theme=hub]{
+  --bg:#000;--panel:#141414;--panel-2:#1b1b1b;--ink:#fff;--muted:#9b9b9b;--line:#2a2a2a;
+  --degree:#262626;--degree-ink:#fff;--func:#1b1b1b;--func-ink:#ffa31a;--mod:#141414;--mod-ink:#c6c6c6;--bass:#141414;--bass-ink:#c6c6c6;
+  --pad-line:transparent;--func-mark:#ff9000;--rec:#ff5a4f;--on:#ff9000;--on-ink:#000;--link:#ffa31a;
+  --lcd:#000;--lcd-ink:#fff;--lcd-dim:#8a8a8a;--lcd-line:#262626;--accent:#ff9000;--ok:#7ee2ad;color-scheme:dark}
 [data-theme=pink]{--on:#f472a0;--on-ink:#fff;--accent:#d63d74;--lcd:#fcebf1;--lcd-ink:#2a1820;--lcd-dim:#86646f;--lcd-line:#f3d3df}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -200,7 +205,7 @@ body.mini .top .theme{display:none}
 <main>
 <header class="top">
   <span class="brand">Tonal Pad</span>
-  <div class="theme seg" role="group" aria-label="Theme"><button type="button" data-theme-choice="studio">Studio</button><button type="button" data-theme-choice="paper">Paper</button><button type="button" data-theme-choice="mint">Mint</button><button type="button" data-theme-choice="pink">Pink</button></div>
+  <div class="theme seg" role="group" aria-label="Theme"><button type="button" data-theme-choice="studio">Studio</button><button type="button" data-theme-choice="paper">Paper</button><button type="button" data-theme-choice="mint">Mint</button><button type="button" data-theme-choice="pink">Pink</button><button type="button" data-theme-choice="hub">Hub</button></div>
   <div class="mode seg" role="group" aria-label="Pad"><button type="button" data-mode="chords" title="Chord pads">Chords</button><button type="button" data-mode="drums" title="Drum pads: number keys 1–9 or drum letters">Drums</button></div>
   <button type="button" data-sound aria-pressed="true" title="Built-in sound on / off. Hold Space for the sustain pedal">Sound on</button>
   <button type="button" class="mini-step" data-step-mode aria-pressed="false" title="Record what you play as steps">Step record</button>
@@ -593,13 +598,13 @@ body.mini .top .theme{display:none}
     <table>
       <tr><th>Do this</th><th>You get</th></tr>
       <tr><td><kbd>5</kbd> + <kbd>Shift</kbd>+<kbd>T</kbd></td><td>Hold 5, then T: a C major chord with G on top, written <code>5T</code>.</td></tr>
-      <tr><td><kbd>Shift</kbd>+<kbd>D</kbd> then <kbd>'</kbd></td><td>Hold D and add the seventh: G7, <code>D'</code>, V⁷. Press <kbd>,</kbd> too for the third in the bass: <code>D',</code>, V⁶₅.</td></tr>
+      <tr><td><kbd>Shift</kbd>+<kbd>D</kbd> then <kbd>'</kbd></td><td>Hold D and add the seventh: G7, <code>D'</code>, V⁷. Press <kbd>,</kbd> too for the third in the bass: <code>D',</code>, V⁶₅. Like the seventh, a bass figure (<kbd>.</kbd> <kbd>,</kbd> <kbd>:</kbd> <kbd>;</kbd> <kbd>/</kbd> <kbd>\</kbd>) lasts while held with a chord, or tap it alone to keep it on for every chord until you tap it again.</td></tr>
       <tr><td><kbd>p</kbd> then <kbd>Shift</kbd>+<kbd>T</kbd></td><td>The relative minor, A minor in C (<code>Tp</code>, vi). The relation stays until you press it again.</td></tr>
       <tr><td><kbd>Shift</kbd>+<kbd>D</kbd> + <b>D</b> pad</td><td>Hold D on the keyboard and tap the on-screen D pad: the dominant of the dominant (<code>DD</code>).</td></tr>
       <tr><td><kbd>Shift</kbd>+<kbd>V</kbd> then <kbd>Shift</kbd>+<kbd>D</kbd></td><td>The diminished seventh on the leading tone (<code>Dvv</code>, vii°⁷).</td></tr>
       <tr><td><kbd>-</kbd> / <kbd>=</kbd></td><td>Flat / sharp, a semitone down / up: hold to shift, tap with nothing held to stay there. <kbd>b</kbd> also lowers. On every keyboard layout these are the two keys right of <kbd>0</kbd>; <kbd>Shift</kbd>+<kbd>3</kbd> stays degree 3.</td></tr>
       <tr><td>Any keyboard</td><td>The number row and the two keys right of <kbd>0</kbd> work by position; every other key by the character printed on it. A figure that your layout has only on the number row also works from its US position: on a German keyboard <kbd>Shift</kbd>+<kbd>Ä</kbd> gives <kbd>"</kbd>, the <kbd>-</kbd> key <kbd>/</kbd> and <kbd>Shift</kbd>+<kbd>-</kbd> <kbd>\</kbd>, and the <kbd>#</kbd> key is ♯; on a UK keyboard <kbd>Shift</kbd>+<kbd>'</kbd> gives <kbd>"</kbd> and <kbd>#</kbd> is ♯.</td></tr>
-      <tr><td><kbd>r</kbd></td><td>Reset: octave, ♭ / ♯, scale and color back to the start, and the <kbd>p</kbd> <kbd>g</kbd> <kbd>v</kbd> <kbd>'</kbd> <kbd>"</kbd> selectors off. The arpeggiator and the sustain pedal stay as they are.</td></tr>
+      <tr><td><kbd>r</kbd></td><td>Reset: octave, ♭ / ♯, scale and color back to the start, and the <kbd>p</kbd> <kbd>g</kbd> <kbd>v</kbd> <kbd>'</kbd> <kbd>"</kbd> selectors and bass figures off. The arpeggiator and the sustain pedal stay as they are.</td></tr>
       <tr><td><kbd>Space</kbd></td><td>Sustain pedal, like <kbd>-</kbd> / <kbd>=</kbd>: hold it over notes to sustain while held, or tap it with nothing held to keep it on (tap again for off). Released notes ring on until the pedal lifts. MIDI out sends the pedal as CC64, so a DAW records it.</td></tr>
     </table>
     <p><b>Voicing.</b> <i>Close</i> plays each chord in close position under its top note, as the TonalScript editor does.
@@ -618,13 +623,13 @@ body.mini .top .theme{display:none}
   playback and export.
 </footer>
 </main>
-<script src="src/harmony.js?v=26"></script>
-<script src="src/analysis.js?v=26"></script>
-<script src="src/voicing.js?v=26"></script>
-<script src="src/recorder.js?v=26"></script>
-<script src="src/keyboard.js?v=26"></script>
-<script src="src/sound.js?v=26"></script>
-<script src="src/drums.js?v=26"></script>
-<script src="src/app.js?v=26"></script>
+<script src="src/harmony.js?v=28"></script>
+<script src="src/analysis.js?v=28"></script>
+<script src="src/voicing.js?v=28"></script>
+<script src="src/recorder.js?v=28"></script>
+<script src="src/keyboard.js?v=28"></script>
+<script src="src/sound.js?v=28"></script>
+<script src="src/drums.js?v=28"></script>
+<script src="src/app.js?v=28"></script>
 </body>
 </html>

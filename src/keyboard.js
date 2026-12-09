@@ -118,10 +118,10 @@
 
   const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
   const continues = (path, next) => !/^[TSDtsd]$/.test(next) || (path === next && (next === 'D' || next === 'S'));
-  function harmonyText(h, color = '', relation, diminished, seventh = '') {
+  function harmonyText(h, color = '', relation, diminished, seventh = '', figure = '') {
     const path = chordPath(h.letter, h.minor, h.extensions) + (relation || '') + (diminished === 'V' ? 'vv' : diminished || '');
     // vv already names the seventh.
-    return H.validPath(path) ? path + color + (diminished === 'V' ? '' : seventh) + h.figure : undefined;
+    return H.validPath(path) ? path + color + (diminished === 'V' ? '' : seventh) + figure : undefined;
   }
 
   class KeyboardInstrument {
@@ -135,12 +135,13 @@
       this.scaleAlters = [0, 0, 0, 0, 0, 0, 0];
       this.octaveKeys = new Set(); this.selectorKeys = new Map(); this.modifiers = new Map();
       this.held = new Map(); this.letters = new Set(); this.order = 0;
-      this.relation = undefined; this.diminished = undefined; this.seventh = '';
+      this.relation = undefined; this.diminished = undefined; this.seventh = ''; this.figure = '';
       this.target = undefined; this.flipped = undefined; this.anchor = undefined;
     }
     get pathShift() { return this.relation; }
     get pathV() { return this.diminished; }
     get seventhShift() { return this.seventh; }
+    get figureShift() { return this.figure; }
     sum(kind) { let v = 0; for (const m of this.modifiers.values()) if (m.kind === kind) v += m.amount; return v; }
     get octave() { return clamp(this.baseOctave + this.sum('octave'), -3, 3); }
     get alter() { return clamp(this.baseAlter + this.sum('accidental'), -2, 2); }
@@ -156,10 +157,10 @@
       return this.retuneAll();
     }
     setScale(alters) { this.scaleAlters = alters; return this.retuneAll(); }
-    /** Back to the start: octave 0, no ♭/♯, no relation, diminished or seventh left on. */
+    /** Back to the start: octave 0, no ♭/♯, no relation, diminished, seventh or bass figure left on. */
     reset() {
       const moved = this.setOctave(0);
-      this.baseAlter = 0; this.relation = undefined; this.diminished = undefined; this.seventh = '';
+      this.baseAlter = 0; this.relation = undefined; this.diminished = undefined; this.seventh = ''; this.figure = '';
       return [...moved, ...this.retuneAll()];
     }
     setColor(mark) { this.color = mark; return this.retuneAll(); }
@@ -174,13 +175,16 @@
         clamp(this.scaleAlters[h.degree - 1] + this.alter - shift, -2, 2));
       if (!h.harmony) return { atom: soprano, notes: [this.context.pitch(soprano)] };
       // The color where the chord allows it, otherwise the plain chord.
+      // Likewise a bass figure the chord cannot take is left out.
       for (const color of this.color ? [this.color, ''] : ['']) {
-        const fn = harmonyText(h.harmony, color, this.relation, this.diminished, this.seventh);
-        if (!fn) return;
-        const atom = soprano + fn, notes = this.context.chord(atom, soprano ? 0 : this.octave);
-        if (!notes.length) continue;
-        if (!shift) return { atom, notes };
-        return { atom: this.context.spell ? this.context.spell(atom, soprano ? 0 : this.octave, shift) : atom, notes: notes.map(n => n + shift) };
+        for (const figure of this.figure ? [this.figure, ''] : ['']) {
+          const fn = harmonyText(h.harmony, color, this.relation, this.diminished, this.seventh, figure);
+          if (!fn) return;
+          const atom = soprano + fn, notes = this.context.chord(atom, soprano ? 0 : this.octave);
+          if (!notes.length) continue;
+          if (!shift) return { atom, notes };
+          return { atom: this.context.spell ? this.context.spell(atom, soprano ? 0 : this.octave, shift) : atom, notes: notes.map(n => n + shift) };
+        }
       }
     }
     retuneAll(force = false) {
@@ -208,14 +212,15 @@
     use() { for (const m of [...this.modifiers.values(), ...this.selectorKeys.values()]) m.used = true; }
 
     down(code, key) {
-      if (key.kind === 'path' || key.kind === 'seventh') {
+      if (key.kind === 'path' || key.kind === 'seventh' || key.kind === 'figure') {
         if (this.selectorKeys.has(code)) return [];
         // Held with a chord (either order: Tp or pT) a selector lasts while held; tapped alone it stays on.
         const hold = { used: !this.idle };
         this.selectorKeys.set(code, hold);
-        if (key.kind === 'seventh') {
-          this.seventh = this.seventh === key.mark ? '' : key.mark;
-          Object.assign(hold, { field: 'seventh', value: this.seventh });
+        if (key.kind === 'seventh' || key.kind === 'figure') {
+          const field = key.kind;
+          this[field] = this[field] === key.mark ? '' : key.mark;
+          Object.assign(hold, { field, value: this[field] });
           return this.retuneAll();
         }
         if (key.letter === 'v' || key.letter === 'V') {
@@ -273,7 +278,7 @@
             if (actions.length) return actions;
           }
         }
-        const harmony = { letter: key.letter, minor: key.minor, extensions: [], figure: '', key: code };
+        const harmony = { letter: key.letter, minor: key.minor, extensions: [], key: code };
         const letterChord = [...this.held].find(([, x]) => x.degree === undefined);
         // A chord held by its letter takes the new function; otherwise the latest held degree does.
         const sopranos = letterChord ? [] : [...this.held].filter(([, x]) => x.degree !== undefined).sort((a, b) => b[1].order - a[1].order);
@@ -297,11 +302,6 @@
         if (actions.length) this.flipped = { code, id };
         return actions;
       }
-      if (key.kind === 'figure') {
-        const id = this.chordTarget(), h = id ? this.held.get(id) : undefined;
-        if (!h) return [];
-        return this.change(id, { ...h.harmony, figure: h.harmony.figure === key.mark ? '' : key.mark });
-      }
       return [];
     }
 
@@ -310,7 +310,7 @@
       if (hold) {
         this.selectorKeys.delete(code);
         // Used in a chord: it ends with the key; the sounding chord keeps its name until released.
-        if (hold.used && hold.field && hold.value && this[hold.field] === hold.value) this[hold.field] = hold.field === 'seventh' ? '' : undefined;
+        if (hold.used && hold.field && hold.value && this[hold.field] === hold.value) this[hold.field] = hold.field === 'seventh' || hold.field === 'figure' ? '' : undefined;
         return [];
       }
       if (this.octaveKeys.delete(code)) return [];
@@ -371,7 +371,8 @@
     [['t', 'Tonic, minor'], ['s', 'Subdominant, minor'], ['d', 'Dominant, minor'], ['n', 'Semitone up, minor'],
       ['p', 'Relation p' + HOLD_OR_TAP], ['g', 'Relation g' + HOLD_OR_TAP], ['v', 'Diminished' + HOLD_OR_TAP]]
       .map(([l, t], i) => ({ code: 'Key' + l.toUpperCase(), cap: i > 3 ? 'Key' + l.toUpperCase() : undefined, key: l, label: l, title: t + ' (' + l + ')', tone: 'func' })),
-    [...['.', ',', ':', ';', '/', '\\'].map((f, i) => ({ code: 'PadFig' + i, key: f, label: f, title: 'Bass: ' + ['root', 'third', 'fifth', 'seventh', 'second', 'fourth'][i] + ' (' + f + ')' })),
+    [...['.', ',', ':', ';', '/', '\\'].map((f, i) => ({ code: 'PadFig' + i, key: f, label: f, title: 'Bass: ' + ['root', 'third', 'fifth', 'seventh', 'second', 'fourth'][i] + ' (' + f + ')' + HOLD_OR_TAP,
+      cap: ['Period', 'Comma', 'Semicolon', 'Semicolon', 'Slash', 'Backslash'][i], capDe: ['Period', 'Comma', 'Period', 'Comma', 'Slash', 'Slash'][i] })),
       { code: 'PadQ', cap: 'Quote', key: "'", label: "'", title: "Minor seventh (')" + HOLD_OR_TAP }, { code: 'PadQQ', cap: 'Quote', key: '"', label: '"', title: 'Major seventh (")' + HOLD_OR_TAP }]
       .map(k => ({ ...k, tone: 'func' })),
     [{ code: 'Digit8', key: '8', label: '8 ↓', title: 'Octave down (8)' }, { code: 'Digit9', key: '9', label: '9 ↑', title: 'Octave up (9)' },

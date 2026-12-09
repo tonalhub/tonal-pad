@@ -32,9 +32,9 @@ The Roman numeral and chord symbol are shown beside the function, so you can rea
 
 - **Drum pad** ([appendix](#appendix-drum-pad)): choose **Drums** at the top for the TonalScript editor's twelve drum pads on `1`–`9`.
 - **Mini controller**: a small window with just the display and the pads (and the recorder after **Step record**), to keep beside your DAW.
-- **Four themes**: Studio (dark), Paper, Mint and Pink, remembered in your browser.
+- **Five themes**: Studio (dark), Paper, Mint, Pink and Hub (dark with amber, the original look), remembered in your browser.
 - **Smart voice leading**: each chord moves to the four-voice position nearest the one before.
-- **Reset with `r`**: the **Reset** pad puts octave, ♭ / ♯, scale and color back to the start and turns off a latched `p` `g` `v` `'` `"`.
+- **Reset with `r`**: the **Reset** pad puts octave, ♭ / ♯, scale and color back to the start and turns off a latched `p` `g` `v` `'` `"` or bass figure.
 - **Piano and drum samples**: the built-in sound is a recorded grand piano and General MIDI drum kit from the MIT-licensed MuseScore General SoundFont (2.8 MB, fetched after your first key or tap; a synthesized tone plays until they arrive). Choose **Synth** under Output for a held tone.
 - **Space is the sustain pedal**: as in the editor's pad, hold `Space` and released notes ring on until it lifts; tap it with nothing held to keep the pedal on, and tap again to lift it. MIDI out sends the pedal as CC64 with its note-offs, so a DAW records it as played. **Sound on / off** sets the built-in sound only.
 - **Play first, record when you want**: the pads just play. Press **Step record** in the Steps panel and each chord, note or drum hit becomes a step; set its length, add rests, then open it in TonalScript or save a MIDI file.
@@ -63,8 +63,8 @@ it make sound, then play:
 | `Shift`+`T` with `p`, in either order | A minor, the relative of C | `Tp` |
 | hold `Shift`+`T`, press `,` | C major with E in the bass | `T,` |
 
-`p` `g` `v` `'` `"` work while held with a chord, in either order (`Tp` = `pT`); tap one alone and it stays on
-until you tap it again.
+`p` `g` `v` `'` `"` and the bass figures `.` `,` `:` `;` `/` `\` work while held with a chord, in either order
+(`Tp` = `pT`, `,T` = `T,`); tap one alone and it stays on for every chord until you tap it again.
 
 **Hear a demo** plays a short progression with its Roman numerals. **Keys at a glance** on the page shows
 every key on a keyboard map. The full language is in the [TonalScript grammar](../grammar/GRAMMAR.md), and [the AI prompt](../ai/AI_PROMPT.md) lets an assistant write it for you.
@@ -196,7 +196,7 @@ tambourine. Choose **Chords** to go back.
 
 - Hold a modifier while striking, or tap it alone (its pad or its key) to latch it; tap again to release. On the
   keyboard, `-` (or `B`) is −, `=` (or `+`, `#`) is + — on a German keyboard the printed `-` and `+` keys as
-  well as `ß` and `´` — and `Shift` is an accent. Shift held only to type `+` or `_` does not accent;
+  well as `ß` and `´` — and `Shift` is an accent, held or tapped the same way as `>`. Shift held only to type `+` or `_` does not accent;
   Shift+3 stays an accented closed hi-hat. Each pad shows what it will play.
 - − gives a ghost snare `s̶`, a low kick `k̶` (Acoustic Bass Drum) and a pedal hi-hat `x̶`.
   + gives a cross-stick `s̸` and a ride bell `r̸`. An accent is written in uppercase (`S`).

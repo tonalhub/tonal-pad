@@ -255,6 +255,35 @@ test('note names follow the written spelling', () => {
   assert.equal(P.noteNames('sN', C, P.chordNotes('sN', C)).join(' '), 'G♭4 B♭4 D♭5');
 });
 
+test('bass figures hold with a chord or latch when tapped alone, like sevenths', () => {
+  const k = newInstrument(), T = () => key('KeyT', { shiftKey: true }), D = () => key('KeyD', { shiftKey: true });
+  const comma = () => key('Comma', { key: ',' });
+  // T then , : only while held
+  k.down('KeyT', T());
+  assert.equal(k.down('Comma', comma())[0].atom, 'T,');
+  k.up('Comma'); k.up('KeyT');
+  assert.equal(k.down('KeyT', T())[0].atom, 'T', ', held with a chord does not stay on');
+  k.up('KeyT');
+  // , then T: either order
+  k.down('Comma', comma());
+  assert.equal(k.down('KeyT', T())[0].atom, 'T,');
+  k.up('KeyT'); k.up('Comma');
+  // tapped alone: every chord until tapped again
+  k.down('Comma', comma()); k.up('Comma');
+  assert.equal(k.figureShift, ',');
+  assert.equal(k.down('KeyT', T())[0].atom, 'T,'); k.up('KeyT');
+  assert.equal(k.down('KeyD', D())[0].atom, 'D,'); k.up('KeyD');
+  k.down('Comma', comma()); k.up('Comma');
+  assert.equal(k.down('KeyT', T())[0].atom, 'T'); k.up('KeyT');
+  // a latched figure and a latched seventh combine; reset clears the figure
+  k.down('Quote', key('Quote', { key: "'" })); k.up('Quote');
+  k.down('Comma', comma()); k.up('Comma');
+  assert.equal(k.down('KeyD', D())[0].atom, "D',"); k.up('KeyD');
+  k.reset();
+  assert.equal(k.figureShift, '');
+  assert.equal(k.down('KeyT', T())[0].atom, 'T');
+});
+
 test('r resets octave, accidental and latched selectors', () => {
   assert.deepEqual({ ...key('KeyR') }, { kind: 'reset' });
   assert.deepEqual({ ...key('KeyR', { shiftKey: true }) }, { kind: 'reset' });
