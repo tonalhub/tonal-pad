@@ -6,7 +6,7 @@ import { runInNewContext } from 'node:vm';
 
 // Load the browser scripts the way the page does: one shared global.
 const context = {};
-for (const file of ['harmony', 'analysis', 'voicing', 'recorder', 'keyboard', 'drums']) runInNewContext(readFileSync(new URL('../src/' + file + '.js', import.meta.url), 'utf8'), context);
+for (const file of ['harmony', 'analysis', 'voicing', 'recorder', 'keyboard', 'drums', 'sound']) runInNewContext(readFileSync(new URL('../src/' + file + '.js', import.meta.url), 'utf8'), context);
 const P = context.TonalPad;
 /** Arrays made inside the script context are compared by value. */
 const plain = value => JSON.parse(JSON.stringify(value));
@@ -341,4 +341,26 @@ test('one rule for US, UK and German keyboards', () => {
   assert.deepEqual(ev('KeyT', 'ㅅ'), { kind: 'function', letter: 'T', minor: true });
   assert.deepEqual(ev('KeyT', 'ㅆ', S), { kind: 'function', letter: 'T', minor: false });
   assert.deepEqual(ev('KeyY', 'z'), {}, 'German Z (US Y position) does nothing');
+});
+
+test('a MIDI port mutes the built-in sound and gives it back only if it took it', () => {
+  // Choose a port, then Off: the sound comes back.
+  let m = new P.MidiMute();
+  assert.equal(m.port(true, true), false);
+  assert.equal(m.port(true, false), undefined, 'another port keeps it muted');
+  assert.equal(m.port(false, false), true);
+  assert.equal(m.port(false, true), undefined);
+  // Choose a port, then the device disappears (the same call with no port).
+  m = new P.MidiMute();
+  m.port(true, true);
+  assert.equal(m.port(false, false), true);
+  // The player turned the sound off before choosing a port: Off leaves it off.
+  m = new P.MidiMute();
+  m.user();
+  assert.equal(m.port(true, false), undefined);
+  assert.equal(m.port(false, false), undefined);
+  // The player turned it back on while the port was open: Off keeps their choice.
+  m = new P.MidiMute();
+  m.port(true, true); m.user();
+  assert.equal(m.port(false, true), undefined);
 });

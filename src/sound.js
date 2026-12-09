@@ -200,5 +200,22 @@
     panic() { this.count.clear(); for (const out of this.outputs()) out.panic(); }
   }
 
-  Object.assign(root.TonalPad, { MidiOut, Synth, NoteRouter });
+  /**
+   * Choosing a MIDI port mutes the built-in sound, since the DAW usually plays it. Turning the port off, or
+   * losing it, brings the sound back, but only when the port muted it: a sound the player turned off stays off.
+   */
+  class MidiMute {
+    constructor() { this.muted = false; }
+    /** A port was chosen (ready) or cleared. Returns the sound to set, or undefined to leave it. */
+    port(ready, soundOn) {
+      if (ready) { if (soundOn) { this.muted = true; return false; } return undefined; }
+      if (!this.muted) return undefined;
+      this.muted = false;
+      return true;
+    }
+    /** The player switched the sound: from now on it is their choice. */
+    user() { this.muted = false; }
+  }
+
+  Object.assign(root.TonalPad, { MidiOut, Synth, NoteRouter, MidiMute });
 })(typeof window !== 'undefined' ? window : globalThis);

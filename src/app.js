@@ -49,6 +49,7 @@
   }
   const outputs = () => [...(synthOn ? [pedalSynth] : []), ...(midi.ready ? [midi] : [])];
   const router = new P.NoteRouter(outputs);
+  const midiMute = new P.MidiMute();
   const drumSynth = new P.DrumSynth(synth);
   /** Sound on / off sets the built-in sound only; MIDI out keeps its notes. */
   function setSound(on) {
@@ -742,9 +743,9 @@
     on('arp-rate', 'change', e => { state.arpRate = Number(e.target.value); });
     on('tempo', 'change', e => { state.tempo = Math.max(30, Math.min(240, Number(e.target.value) || 100)); e.target.value = state.tempo; renderSteps(); });
     on('velocity', 'input', e => { midi.velocity = Number(e.target.value); $('velocity-value').textContent = e.target.value; });
-    on('synth', 'change', e => { start(); setSound(e.target.checked); });
+    on('synth', 'change', e => { start(); midiMute.user(); setSound(e.target.checked); });
     on('tone', 'change', e => { synth.tone = e.target.value; });
-    for (const b of document.querySelectorAll('[data-sound]')) b.addEventListener('click', () => { start(); setSound(!synthOn); });
+    for (const b of document.querySelectorAll('[data-sound]')) b.addEventListener('click', () => { start(); midiMute.user(); setSound(!synthOn); });
     setSound(synthOn);
     on('connect', 'click', async () => {
       start();
@@ -757,8 +758,7 @@
     on('output', 'change', e => {
       router.release(midi);
       midi.select(e.target.value);
-      // With a MIDI port chosen, the DAW usually makes the sound: mute the built-in synth.
-      if (midi.ready && synthOn) setSound(false);
+      followPort();
       renderMidi();
       notice(midi.ready ? 'Sending to ' + e.target.selectedOptions[0].textContent + ', channel ' + (midi.channel + 1) + '.' : 'MIDI out is off.');
     });
@@ -820,12 +820,17 @@
       navigator.keyboard.getLayoutMap().then(map => { if (map.get('KeyY') === 'z') setKeyboard('de', false); }).catch(() => {});
     }
   }
+  /** A chosen port mutes the built-in sound; Off or a lost port brings it back if the port muted it. */
+  function followPort() {
+    const sound = midiMute.port(midi.ready, synthOn);
+    if (sound !== undefined) setSound(sound);
+  }
   function fillPorts(ports) {
     const select = $('output'), current = select.value;
     select.replaceChildren(new Option('Off', ''), ...ports.map(p => new Option(p.name, p.id)));
     select.value = ports.some(p => p.id === current) ? current : '';
     select.disabled = false;
-    if (current && !ports.some(p => p.id === current)) { midi.select(''); notice('The MIDI output was disconnected.'); }
+    if (current && !ports.some(p => p.id === current)) { midi.select(''); followPort(); notice('The MIDI output was disconnected.'); }
     renderMidi();
   }
   function renderMidi() {
