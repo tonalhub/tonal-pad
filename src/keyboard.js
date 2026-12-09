@@ -62,6 +62,7 @@
   function letterKey(letter, upper) {
     if (letter === 'B') return { kind: 'accidental', delta: -1 };
     if (letter === 'R') return { kind: 'reset' };
+    if (letter === 'O') return { kind: 'autoOctave' };
     if ('TSDN'.includes(letter)) return { kind: 'function', letter, minor: !upper };
     if (letter === 'P' || letter === 'G') return { kind: 'path', letter: upper ? letter : letter.toLowerCase() };
     if (letter === 'V') return { kind: 'path', letter: upper ? 'V' : 'v' };

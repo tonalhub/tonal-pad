@@ -287,7 +287,7 @@ body.mini .top .theme{display:none}
       <select id="voicing"><option value="close">Close</option><option value="smart">Smart voice leading</option><option value="power">Power chord</option></select></label></div>
     <div class="row"><span class="field"><span class="label">Octave</span>
       <button id="octave-down" type="button" aria-label="Octave down">−</button><span id="octave" class="value">0</span><button id="octave-up" type="button" aria-label="Octave up">+</button></span>
-      <label class="field"><input id="auto-octave" type="checkbox"> Auto</label></div>
+      <label class="field"><input id="auto-octave" type="checkbox"> Auto <kbd>o</kbd></label></div>
     <div class="row"><span class="field"><span class="label">Color</span>
       <button id="color-down" type="button" aria-label="Chord color down">▾</button><span id="color" class="value"></span><button id="color-up" type="button" aria-label="Chord color up">▴</button></span></div>
     <div class="row"><label class="field"><span class="label">Arpeggio</span><input id="arp" type="checkbox"></label>
@@ -336,7 +336,7 @@ body.mini .top .theme{display:none}
         <div class="cap blank"><b>Z</b></div>
         <div class="cap blank"><b>U</b></div>
         <div class="cap blank"><b>I</b></div>
-        <div class="cap blank"><b>O</b></div>
+        <div class="cap k-mod" data-code="KeyO"><b>O</b><small>smart octave</small></div>
         <div class="cap k-func" data-code="KeyP"><b>P</b><small>relative</small></div>
         <div class="cap blank"><b>Ü</b></div>
         <div class="cap blank"><b>+</b></div>
@@ -406,7 +406,7 @@ body.mini .top .theme{display:none}
         <div class="cap blank"><b>Q</b></div><div class="cap blank"><b>W</b></div><div class="cap blank"><b>E</b></div>
         <div class="cap k-mod" data-code="KeyR"><b>R</b><small>reset</small></div>
         <div class="cap k-func" data-code="KeyT"><b>T</b><small>tonic</small></div>
-        <div class="cap blank"><b>Y</b></div><div class="cap blank"><b>U</b></div><div class="cap blank"><b>I</b></div><div class="cap blank"><b>O</b></div>
+        <div class="cap blank"><b>Y</b></div><div class="cap blank"><b>U</b></div><div class="cap blank"><b>I</b></div><div class="cap k-mod" data-code="KeyO"><b>O</b><small>smart octave</small></div>
         <div class="cap k-func" data-code="KeyP"><b>P</b><small>relative</small></div>
         <div class="cap blank"><b>[</b><small></small></div>
         <div class="cap blank"><b>]</b><small></small></div>
@@ -604,6 +604,7 @@ body.mini .top .theme{display:none}
       <tr><td><kbd>Shift</kbd>+<kbd>V</kbd> then <kbd>Shift</kbd>+<kbd>D</kbd></td><td>The diminished seventh on the leading tone (<code>Dvv</code>, vii°⁷).</td></tr>
       <tr><td><kbd>-</kbd> / <kbd>=</kbd></td><td>Flat / sharp, a semitone down / up: hold to shift, tap with nothing held to stay there. <kbd>b</kbd> also lowers. On every keyboard layout these are the two keys right of <kbd>0</kbd>; <kbd>Shift</kbd>+<kbd>3</kbd> stays degree 3.</td></tr>
       <tr><td>Any keyboard</td><td>The number row and the two keys right of <kbd>0</kbd> work by position; every other key by the character printed on it. A figure that your layout has only on the number row also works from its US position: on a German keyboard <kbd>Shift</kbd>+<kbd>Ä</kbd> gives <kbd>"</kbd>, the <kbd>-</kbd> key <kbd>/</kbd> and <kbd>Shift</kbd>+<kbd>-</kbd> <kbd>\</kbd>, and the <kbd>#</kbd> key is ♯; on a UK keyboard <kbd>Shift</kbd>+<kbd>'</kbd> gives <kbd>"</kbd> and <kbd>#</kbd> is ♯.</td></tr>
+      <tr><td><kbd>o</kbd></td><td>Smart octave on / off: each degree sounds in the octave nearest the note before, so a melody never jumps. The Octave chip shows <b>auto</b> while it is on.</td></tr>
       <tr><td><kbd>r</kbd></td><td>Reset: octave, ♭ / ♯, scale and color back to the start, and the <kbd>p</kbd> <kbd>g</kbd> <kbd>v</kbd> <kbd>'</kbd> <kbd>"</kbd> selectors and bass figures off. The arpeggiator and the sustain pedal stay as they are.</td></tr>
       <tr><td><kbd>Space</kbd></td><td>Sustain pedal, like <kbd>-</kbd> / <kbd>=</kbd>: hold it over notes to sustain while held, or tap it with nothing held to keep it on (tap again for off). Released notes ring on until the pedal lifts. MIDI out sends the pedal as CC64, so a DAW records it.</td></tr>
     </table>
@@ -623,13 +624,13 @@ body.mini .top .theme{display:none}
   playback and export.
 </footer>
 </main>
-<script src="src/harmony.js?v=28"></script>
-<script src="src/analysis.js?v=28"></script>
-<script src="src/voicing.js?v=28"></script>
-<script src="src/recorder.js?v=28"></script>
-<script src="src/keyboard.js?v=28"></script>
-<script src="src/sound.js?v=28"></script>
-<script src="src/drums.js?v=28"></script>
-<script src="src/app.js?v=28"></script>
+<script src="src/harmony.js?v=29"></script>
+<script src="src/analysis.js?v=29"></script>
+<script src="src/voicing.js?v=29"></script>
+<script src="src/recorder.js?v=29"></script>
+<script src="src/keyboard.js?v=29"></script>
+<script src="src/sound.js?v=29"></script>
+<script src="src/drums.js?v=29"></script>
+<script src="src/app.js?v=29"></script>
 </body>
 </html>

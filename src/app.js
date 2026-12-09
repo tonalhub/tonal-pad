@@ -373,12 +373,19 @@
   }
   function setVoicing(value) { state.voicing = value; lastChord = undefined; apply(instrument.refresh()); renderStatus(); renderSteps(); }
   /** Keys that change a mode rather than play. Returns true when handled. */
+  /** Smart octave (o): each degree in the octave nearest the note before. */
+  function setAutoOctave(on) {
+    instrument.autoOctave = on;
+    $('auto-octave').checked = on;
+    renderStatus(); renderLit();
+  }
   function modeKey(key) {
     if (key.kind === 'scale') { setScale(P.stepScale(state.scale, key.step)); return true; }
     if (key.kind === 'scaleMode') { setScale(P.toggleScaleMode(state.scale)); return true; }
     if (key.kind === 'color') { setColor(state.colorLevel + key.step); return true; }
     if (key.kind === 'arpeggiator') { setArp(!state.arp); return true; }
     if (key.kind === 'reset') { resetPlay(); return true; }
+    if (key.kind === 'autoOctave') { setAutoOctave(!instrument.autoOctave); return true; }
     return false;
   }
   // --- Input: computer keyboard ---------------------------------------------
@@ -604,7 +611,9 @@
     if (instrument.figureShift) lit.add('figure:' + instrument.figureShift);
     if (state.arp) lit.add('arpeggiator:');
     if (pedal.latched) lit.add('pedal:');
+    if (instrument.autoOctave) lit.add('autoOctave:');
     const codes = new Set(pressed.keys()), de = document.body.classList.contains('kb-de');
+    if (instrument.autoOctave && state.mode === 'chords') codes.add('KeyO');
     for (const b of padButtons) {
       const on = lit.has(b.dataset.signature);
       b.classList.toggle('active', on);
@@ -633,7 +642,7 @@
     $('voicing').value = state.voicing;
     $('chip-key').textContent = state.key.name;
     $('chip-scale').textContent = scale.name.replace(/ \(.*\)/, '');
-    $('chip-octave').textContent = 'Oct ' + octave;
+    $('chip-octave').textContent = 'Oct ' + octave + (instrument.autoOctave ? ' auto' : '');
     $('chip-voicing').textContent = { close: 'Close', smart: 'Smart', power: 'Power' }[state.voicing];
     $('chip-color').textContent = P.CHORD_COLORS.find(c => c.level === state.colorLevel).name;
     $('chip-color').hidden = state.colorLevel === 0;
@@ -725,7 +734,7 @@
     on('color-down', 'click', () => setColor(state.colorLevel - 1));
     on('color-up', 'click', () => setColor(state.colorLevel + 1));
     on('voicing', 'change', e => setVoicing(e.target.value));
-    on('auto-octave', 'change', e => { instrument.autoOctave = e.target.checked; });
+    on('auto-octave', 'change', e => setAutoOctave(e.target.checked));
     on('arp', 'change', e => { start(); setArp(e.target.checked); renderLit(); });
     on('arp-pattern', 'change', e => { state.arpPattern = e.target.value; });
     on('arp-rate', 'change', e => { state.arpRate = Number(e.target.value); });

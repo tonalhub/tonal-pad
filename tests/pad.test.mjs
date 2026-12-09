@@ -284,6 +284,11 @@ test('bass figures hold with a chord or latch when tapped alone, like sevenths',
   assert.equal(k.down('KeyT', T())[0].atom, 'T');
 });
 
+test('o toggles smart octave in both cases', () => {
+  assert.deepEqual({ ...key('KeyO') }, { kind: 'autoOctave' });
+  assert.deepEqual({ ...key('KeyO', { shiftKey: true }) }, { kind: 'autoOctave' });
+});
+
 test('r resets octave, accidental and latched selectors', () => {
   assert.deepEqual({ ...key('KeyR') }, { kind: 'reset' });
   assert.deepEqual({ ...key('KeyR', { shiftKey: true }) }, { kind: 'reset' });
