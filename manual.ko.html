@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%23171819%22/%3E%3Crect x=%226%22 y=%226%22 width=%229%22 height=%229%22 rx=%222%22 fill=%22%23f2f2f3%22/%3E%3Crect x=%2217%22 y=%226%22 width=%229%22 height=%229%22 rx=%222%22 fill=%22%23555%22/%3E%3Crect x=%226%22 y=%2217%22 width=%229%22 height=%229%22 rx=%222%22 fill=%22%23555%22/%3E%3Crect x=%2217%22 y=%2217%22 width=%229%22 height=%229%22 rx=%222%22 fill=%22%23555%22/%3E%3C/svg%3E">
+<link rel="alternate" hreflang="en" href="manual.html">
+<link rel="alternate" hreflang="ko" href="manual.ko.html">
+<link rel="alternate" hreflang="de" href="manual.de.html">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>토널 패드 매뉴얼 — 키의 원리</title>
+<meta name="description" content="독일 기능화성학을 컴퓨터 키보드로 옮긴 토널 패드의 설계 원리, 12개 근음의 모든 화음, 전위, 12음계, 톤네츠 화성 지도.">
+<script>document.documentElement.dataset.theme=(()=>{try{const t=localStorage.getItem('tonal-pad-theme');if(t==='mono')return 'mint';if(['studio','paper','mint','pink','hub'].includes(t))return t}catch{}return matchMedia('(prefers-color-scheme: light)').matches?'paper':'studio'})()</script>
+<style>
+:root,[data-theme=studio]{
+  --bg:#0c0c0d;--panel:#151516;--panel-2:#1c1c1e;--ink:#ededee;--muted:#98989d;--line:#2a2a2d;
+  --degree:#28282b;--degree-ink:#f5f5f6;--func:#1c1c1e;--func-ink:#c9c9ce;--mod:#18181a;--mod-ink:#b8b8bd;--bass:#18181a;--bass-ink:#d4d4d8;
+  --pad-line:transparent;--func-mark:#f2f2f3;--rec:#ff6b6b;--on:#f2f2f3;--on-ink:#0c0c0d;--link:#f2f2f3;
+  --lcd:#080809;--lcd-ink:#f5f5f6;--lcd-dim:#8a8a90;--lcd-line:#262629;--accent:#f2f2f3;--ok:#7ee2ad;
+  --func-font:ui-monospace,SFMono-Regular,Menlo,monospace;--radius:14px;color-scheme:dark}
+[data-theme=paper] .row-3 .pad,[data-theme=mint] .row-3 .pad,[data-theme=pink] .row-3 .pad{border-style:dashed}
+[data-theme=paper],[data-theme=mint],[data-theme=pink]{
+  --bg:#fafafa;--panel:#fff;--panel-2:#f5f5f5;--ink:#111;--muted:#6b6b6b;--line:#e3e3e3;
+  --degree:#f0f0f0;--degree-ink:#111;--func:#fff;--func-ink:#111;--mod:#fff;--mod-ink:#555;--bass:#fafafa;--bass-ink:#555;
+  --pad-line:#d6d6d6;--func-mark:transparent;--rec:#111;--link:#111;
+  --lcd:#e9f3ec;--lcd-ink:#0d1f14;--lcd-dim:#5e7466;--lcd-line:#cfe2d5;--ok:#0f8a4a;
+  --func-font:ui-monospace,SFMono-Regular,Menlo,monospace;color-scheme:light}
+[data-theme=paper]{--on:#3d3fb8;--on-ink:#fff;--accent:#3d3fb8;--link:#3d3fb8;--lcd:#eef0fb;--lcd-ink:#15163a;--lcd-dim:#666a8f;--lcd-line:#d9dcf3}
+[data-theme=mint]{--on:#3ddc84;--on-ink:#06331b;--accent:#0f8a4a}
+[data-theme=hub]{
+  --bg:#000;--panel:#141414;--panel-2:#1b1b1b;--ink:#fff;--muted:#9b9b9b;--line:#2a2a2a;
+  --degree:#262626;--degree-ink:#fff;--func:#1b1b1b;--func-ink:#ffa31a;--mod:#141414;--mod-ink:#c6c6c6;--bass:#141414;--bass-ink:#c6c6c6;
+  --pad-line:transparent;--func-mark:#ff9000;--rec:#ff5a4f;--on:#ff9000;--on-ink:#000;--link:#ffa31a;
+  --lcd:#000;--lcd-ink:#fff;--lcd-dim:#8a8a8a;--lcd-line:#262626;--accent:#ff9000;--ok:#7ee2ad;color-scheme:dark}
+[data-theme=pink]{--on:#f472a0;--on-ink:#fff;--accent:#d63d74;--lcd:#fcebf1;--lcd-ink:#2a1820;--lcd-dim:#86646f;--lcd-line:#f3d3df}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:52rem;margin:0 auto;padding:1.2rem 1rem 4rem}
+a{color:var(--link)}
+.top{display:flex;gap:.8rem;align-items:center;justify-content:space-between;margin:.4rem 0 1.4rem}
+.brand{font-weight:700}
+.top .open{text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:.3rem .9rem;color:var(--ink)}
+.top{flex-wrap:wrap}.top>*{white-space:nowrap}
+.langs{display:flex;gap:.2rem;margin-left:auto}
+html[lang=ko] body{word-break:keep-all}
+.langs a{text-decoration:none;color:var(--muted);font-size:.85rem;padding:.2rem .5rem;border-radius:999px}
+.langs a[aria-current]{color:var(--on-ink);background:var(--on)}
+nav.toc{display:flex;flex-wrap:wrap;gap:.4rem;margin:1rem 0 0}
+nav.toc a{font-size:.85rem;text-decoration:none;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:.15rem .7rem}
+h1{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.1;letter-spacing:-.02em;margin:.2rem 0 .8rem}
+h2{font-size:1.25rem;margin:2.6rem 0 .6rem;scroll-margin-top:1rem}
+.lead{color:var(--muted);font-size:1.05rem}
+code,kbd{font-family:var(--func-font);font-size:.92em}
+kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:0 .35rem;background:var(--panel);white-space:nowrap}
+code{color:var(--func-ink);font-weight:700}
+table{border-collapse:collapse;width:100%;margin:.2rem 0;font-size:.95rem}
+th,td{text-align:left;padding:.45rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child>*{border-bottom:0}
+thead th{color:var(--muted);font-weight:600;font-size:.85rem}
+tbody th{white-space:nowrap}
+.ch{font-weight:600}.ro{color:var(--muted)}
+.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);padding:.2rem .6rem;margin:.8rem 0}
+.note{border-left:3px solid var(--accent);padding:.2rem .9rem;color:var(--muted);margin:1rem 0}
+.tonnetz{width:100%;height:auto;display:block;margin:.6rem 0}
+.tonnetz polygon{stroke:var(--line);stroke-width:2}
+.tonnetz .maj polygon{fill:var(--panel-2)}
+.tonnetz .min polygon{fill:var(--panel)}
+.tonnetz text{text-anchor:middle;fill:var(--ink);font:600 15px system-ui,sans-serif}
+.tonnetz .fn{font-family:var(--func-font);font-weight:700;fill:var(--func-ink)}
+.tonnetz .q{font-size:12px;fill:var(--muted);font-weight:500}
+.tonnetz .node circle{fill:var(--bg);stroke:var(--accent);stroke-width:2}
+.tonnetz .node text{font-size:14px}
+footer{margin-top:3rem;color:var(--muted);font-size:.85rem}
+@media (max-width:560px){th,td{padding:.4rem .35rem}.langs{order:3;width:100%;margin-left:-.5rem}}
+</style>
+</head>
+<body>
+<main>
+<header class="top"><span class="brand">Tonal Pad · 매뉴얼</span><nav class="langs" aria-label="언어"><a href="manual.html" hreflang="en" lang="en">English</a><a href="manual.ko.html" hreflang="ko" lang="ko" aria-current="page">한국어</a><a href="manual.de.html" hreflang="de" lang="de">Deutsch</a></nav><a class="open" href="./">패드 열기</a></header>
+
+<h1>키의 원리</h1>
+<p class="lead">독일 기능화성학(<i>Funktionstheorie</i>)은 모든 화음을 조성 안에서 하는 역할로 부르며, 그 이름에 필요한 글자는 몇 개뿐입니다. 토널 패드는 이 글자를 컴퓨터 키보드에 배치했습니다. 이 매뉴얼은 키의 원리, 12개 근음 위의 모든 화음을 치는 방법, 그리고 그 바탕에 있는 화성 지도를 설명합니다.</p>
+<nav class="toc" aria-label="목차"><a href="#shapes">주요 기능</a><a href="#strokes">관계 기호</a><a href="#layers">화음의 층</a><a href="#gesture">누르기 · 켜 두기</a><a href="#roots">12개 근음</a><a href="#inversions">전위</a><a href="#scales">12음계</a><a href="#tonnetz">톤네츠</a></nav>
+
+<h2 id="shapes">1. 세 가지 주요 기능: T, S, D</h2>
+<p>모든 조성에는 세 가지 주요 기능이 있습니다. <b>토닉</b> <kbd>T</kbd>(으뜸, 안정), <b>서브도미넌트</b> <kbd>S</kbd>(버금딸림, 벗어남), <b>도미넌트</b> <kbd>D</kbd>(딸림, 으뜸으로 돌아가려는 긴장)입니다. C장조에서는 C, F, G입니다. 패드의 다른 모든 화음은 이 세 가지에서 나옵니다.</p>
+<p><b>대소문자 = 장조·단조.</b> 리만 표기처럼 대문자는 장화음, 소문자는 단화음입니다. <kbd>Shift</kbd>+<kbd>T</kbd>는 <code>T</code>(C), <kbd>t</kbd>만 누르면 <code>t</code>(Cm)입니다. 모든 글자에 같은 규칙이 적용되므로 키보드의 Shift 키가 장·단을 정합니다.</p>
+
+<h2 id="strokes">2. 관계 기호: 글자 하나 더하기</h2>
+<p>기능에 글자 하나를 더하면 관련 화음이 됩니다.</p>
+<div class="wrap"><table>
+<thead><tr><th>키</th><th>이름</th><th>기능</th><th>C장조 예</th></tr></thead>
+<tbody>
+<tr><th><kbd>p</kbd> <kbd>P</kbd></th><td><i>Parallele</i><br>평행 화음</td><td>같은 음계 안에서 단3도 떨어진 관계 화음</td><td><code>Tp</code> Am, <code>Sp</code> Dm, <code>tP</code> E♭</td></tr>
+<tr><th><kbd>g</kbd> <kbd>G</kbd></th><td><i>Gegenklang</i><br>반대 관계 화음</td><td>반대 방향으로 장3도 떨어진 화음</td><td><code>Tg</code> Em, <code>TG</code> E, <code>tG</code> A♭</td></tr>
+<tr><th><kbd>n</kbd> <kbd>N</kbd></th><td><i>Neapolitaner</i><br>나폴리 화음</td><td>반음 위의 화음</td><td><code>N</code> D♭, <code>SN</code> G♭</td></tr>
+<tr><th><kbd>v</kbd> <kbd>V</kbd></th><td><i>verkürzt</i><br>근음 생략</td><td>근음을 뺀 기능, 곧 3음 위의 감3화음입니다. <kbd>V</kbd>는 감7화음 전체를 냅니다.</td><td><code>Dv</code> B°, <code>Dvv</code> B°⁷</td></tr>
+</tbody></table></div>
+<p><b>겹글자</b>는 기능에 기능을 적용합니다. <code>DD</code>는 도미넌트의 도미넌트(C에서 D장화음), <code>SS</code>는 서브도미넌트의 서브도미넌트(B♭)입니다. 키보드에서는 첫 글자를 누른 채 다음 글자를 누릅니다. <kbd>Shift</kbd>+<kbd>S</kbd>를 누른 채 <kbd>Shift</kbd>+<kbd>N</kbd>을 누르면 <code>SN</code>입니다. <code>DD</code>처럼 같은 글자를 겹칠 때는 <kbd>Shift</kbd>+<kbd>D</kbd>를 누른 채 화면의 <b>D</b> 패드를 누릅니다.</p>
+
+<h2 id="layers">3. 화음의 세 층</h2>
+<p>토널 패드의 화음은 세 가지를 TonalScript 표기 순서대로 정합니다. 최고음, 기능, 베이스입니다. 각각 키보드의 줄이 따로 있습니다.</p>
+<div class="wrap"><table>
+<thead><tr><th>층</th><th>키</th><th>예</th></tr></thead>
+<tbody>
+<tr><th>최고음</th><td>숫자 줄 <kbd>1</kbd>–<kbd>7</kbd></td><td><code>5D</code>: D가 맨 위에 오는 G장화음</td></tr>
+<tr><th>기능</th><td>글자 줄: <kbd>T</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>N</kbd>과 <kbd>p</kbd> <kbd>g</kbd> <kbd>v</kbd></td><td><code>Tp</code>, <code>DD</code>, <code>Dvv</code></td></tr>
+<tr><th>7음</th><td><kbd>'</kbd> 단7도, <kbd>"</kbd> 장7도</td><td><code>D'</code> G7, <code>T"</code> Cmaj7</td></tr>
+<tr><th>베이스</th><td><kbd>.</kbd> 근음, <kbd>,</kbd> 3음, <kbd>:</kbd> 5음, <kbd>;</kbd> 7음, <kbd>/</kbd> 2도, <kbd>\</kbd> 4도</td><td><code>D',</code> G7/B, V⁶₅</td></tr>
+</tbody></table></div>
+<p>완성된 화음은 한 단어처럼 읽습니다. <code>5D',</code>는 D가 맨 위, B가 베이스인 G7, 곧 V⁶₅입니다. <kbd>5</kbd>를 누른 채 <kbd>Shift</kbd>+<kbd>D</kbd>를 누르고 <kbd>'</kbd>와 <kbd>,</kbd>를 더합니다.</p>
+
+<h2 id="gesture">4. 하나의 동작: 누르고 있기, 또는 눌러서 켜 두기</h2>
+<p>화음을 바꾸는 키는 모두 같은 규칙을 따릅니다. 화음과 함께 누르면(순서는 상관없음) 누르고 있는 동안만 적용됩니다. 단독으로 한 번 누르면 다시 누를 때까지 모든 화음에 계속 적용됩니다. 대상은 <kbd>p</kbd> <kbd>g</kbd> <kbd>v</kbd>, 7음, 베이스 기호, <kbd>-</kbd> / <kbd>=</kbd>(플랫 / 샵), <kbd>Space</kbd> 서스테인 페달, 드럼 패드의 <kbd>-</kbd> <kbd>+</kbd> <kbd>&gt;</kbd>와 <kbd>Shift</kbd>입니다. <kbd>r</kbd>을 누르면 모두 해제됩니다.</p>
+<p><b>모든 키보드에 하나의 규칙.</b> 숫자 줄과 <kbd>0</kbd> 오른쪽의 두 키(플랫, 샵)는 위치로 읽으므로 자판이 달라도 자리가 같습니다. 나머지 키는 키에 찍힌 문자로 읽습니다. 독일어 키보드에서는 <kbd>:</kbd>를 <kbd>Shift</kbd>+<kbd>.</kbd>로 입력하며, 이때도 5음 베이스가 됩니다. 한국어 키보드는 미국식 배열과 같습니다.</p>
+
+<h2 id="roots">5. 12개 근음</h2>
+<p>12개 근음 위의 장3화음·단3화음·감3화음은 모두 글자 1~3개로 칠 수 있습니다. 아래 표는 C장조 기준입니다. 다른 조에서는 같은 글자가 같은 기능을 그 조로 옮겨서 냅니다.</p>
+<div class="wrap"><table>
+<thead><tr><th>근음</th><th>장화음</th><th>단화음</th><th>감화음</th></tr></thead>
+<tbody>
+<tr><th>C</th><td><code>T</code> <span class="ch">C</span> <span class="ro">I</span></td><td><code>t</code> <span class="ch">Cm</span> <span class="ro">i</span></td><td><code>tv</code> <span class="ch">C°</span> <span class="ro">i°</span></td></tr>
+<tr><th>C♯ / D♭</th><td><code>N</code> <span class="ch">D♭</span> <span class="ro">♭II</span></td><td><code>n</code> <span class="ch">D♭m</span> <span class="ro">♭ii</span></td><td><code>nv</code> <span class="ch">D♭°</span> <span class="ro">♭ii°</span></td></tr>
+<tr><th>D</th><td><code>DD</code> <span class="ch">D</span> <span class="ro">II</span></td><td><code>Sp</code> <span class="ch">Dm</span> <span class="ro">ii</span></td><td><code>SSv</code> <span class="ch">D°</span> <span class="ro">ii°</span></td></tr>
+<tr><th>E♭</th><td><code>tP</code> <span class="ch">E♭</span> <span class="ro">♭III</span></td><td><code>tp</code> <span class="ch">E♭m</span> <span class="ro">♭iii</span></td><td><code>tpv</code> <span class="ch">E♭°</span> <span class="ro">♭iii°</span></td></tr>
+<tr><th>E</th><td><code>TG</code> <span class="ch">E</span> <span class="ro">III</span></td><td><code>Tg</code> <span class="ch">Em</span> <span class="ro">iii</span></td><td><code>Tv</code> <span class="ch">E°</span> <span class="ro">iii°</span></td></tr>
+<tr><th>F</th><td><code>S</code> <span class="ch">F</span> <span class="ro">IV</span></td><td><code>s</code> <span class="ch">Fm</span> <span class="ro">iv</span></td><td><code>sv</code> <span class="ch">F°</span> <span class="ro">iv°</span></td></tr>
+<tr><th>F♯ / G♭</th><td><code>SN</code> <span class="ch">G♭</span> <span class="ro">♭V</span></td><td><code>Sn</code> <span class="ch">G♭m</span> <span class="ro">♭v</span></td><td><code>Snv</code> <span class="ch">G♭°</span> <span class="ro">♭v°</span></td></tr>
+<tr><th>G</th><td><code>D</code> <span class="ch">G</span> <span class="ro">V</span></td><td><code>d</code> <span class="ch">Gm</span> <span class="ro">v</span></td><td><code>dv</code> <span class="ch">G°</span> <span class="ro">v°</span></td></tr>
+<tr><th>A♭</th><td><code>tG</code> <span class="ch">A♭</span> <span class="ro">♭VI</span></td><td><code>tg</code> <span class="ch">A♭m</span> <span class="ro">♭vi</span></td><td><code>tgv</code> <span class="ch">A♭°</span> <span class="ro">♭vi°</span></td></tr>
+<tr><th>A</th><td><code>TP</code> <span class="ch">A</span> <span class="ro">VI</span></td><td><code>Tp</code> <span class="ch">Am</span> <span class="ro">vi</span></td><td><code>Sv</code> <span class="ch">A°</span> <span class="ro">vi°</span></td></tr>
+<tr><th>B♭</th><td><code>SS</code> <span class="ch">B♭</span> <span class="ro">♭VII</span></td><td><code>dp</code> <span class="ch">B♭m</span> <span class="ro">♭vii</span></td><td><code>dpv</code> <span class="ch">B♭°</span> <span class="ro">♭vii°</span></td></tr>
+<tr><th>B</th><td><code>DG</code> <span class="ch">B</span> <span class="ro">VII</span></td><td><code>Dg</code> <span class="ch">Bm</span> <span class="ro">vii</span></td><td><code>Dv</code> <span class="ch">B°</span> <span class="ro">vii°</span></td></tr>
+</tbody></table></div>
+<p class="note">※ 각 줄은 경로로 읽습니다. <code>tP</code>는 토닉 단화음의 평행 장화음(E♭), <code>tG</code>는 그 반대 관계 화음(A♭), <code>SN</code>은 서브도미넌트의 나폴리 화음(G♭)입니다. 어느 화음이든 <kbd>'</kbd>를 더하면 7화음, 베이스 기호를 더하면 전위가 됩니다. 각 항목은 패드 엔진이 찾은 가장 짧은 경로이며, 다른 경로로도 같은 화음에 도달합니다.</p>
+
+<h2 id="inversions">6. 전위</h2>
+<p>베이스 기호는 가장 낮은 화음 구성음을 정합니다. 7음을 더하면 고전 화성의 네 가지 7화음 전위가 됩니다. <kbd>/</kbd>와 <kbd>\</kbd>는 3화음 아래에 2도 또는 4도 음을 둡니다. C장조의 <code>T</code> 기준입니다.</p>
+<div class="wrap"><table>
+<thead><tr><th>키</th><th>화음</th><th>코드 이름</th><th>로마 숫자</th><th>구성음(낮은 음부터)</th></tr></thead>
+<tbody>
+<tr><td><code>T.</code></td><td>3화음, 근음 베이스</td><td class="ch">C</td><td class="ro">I</td><td>C4 E4 G4</td></tr>
+<tr><td><code>T,</code></td><td>3화음, 3음 베이스</td><td class="ch">C/E</td><td class="ro">I⁶</td><td>E3 C4 G4</td></tr>
+<tr><td><code>T:</code></td><td>3화음, 5음 베이스</td><td class="ch">C/G</td><td class="ro">I⁶₄</td><td>G3 C4 E4</td></tr>
+<tr><td><code>T/</code></td><td>3화음, 아래에 2도 음</td><td class="ch">C/D</td><td class="ro">I₄⁷</td><td>D3 C4 E4 G4</td></tr>
+<tr><td><code>T\</code></td><td>3화음, 아래에 4도 음</td><td class="ch">C/F</td><td class="ro">I₂⁷</td><td>F3 C4 E4 G4</td></tr>
+<tr><td><code>T'.</code></td><td>단7화음, 근음 베이스</td><td class="ch">C7</td><td class="ro">I⁷</td><td>C4 E4 G4 B♭4</td></tr>
+<tr><td><code>T',</code></td><td>단7화음, 3음 베이스</td><td class="ch">C7/E</td><td class="ro">I⁶₅</td><td>E3 C4 G4 B♭4</td></tr>
+<tr><td><code>T':</code></td><td>단7화음, 5음 베이스</td><td class="ch">C7/G</td><td class="ro">I⁴₃</td><td>G3 C4 E4 B♭4</td></tr>
+<tr><td><code>T';</code></td><td>단7화음, 7음 베이스</td><td class="ch">C7/B♭</td><td class="ro">I⁴₂</td><td>B♭3 C4 E4 G4</td></tr>
+<tr><td><code>T"</code></td><td>장7화음, 근음 베이스</td><td class="ch">Cmaj7</td><td class="ro">Iᐞ⁷</td><td>C4 E4 G4 B4</td></tr>
+<tr><td><code>T",</code></td><td>장7화음, 3음 베이스</td><td class="ch">Cmaj7/E</td><td class="ro">Iᐞ⁶₅</td><td>E3 C4 G4 B4</td></tr>
+<tr><td><code>T":</code></td><td>장7화음, 5음 베이스</td><td class="ch">Cmaj7/G</td><td class="ro">Iᐞ⁴₃</td><td>G3 C4 E4 B4</td></tr>
+<tr><td><code>T";</code></td><td>장7화음, 7음 베이스</td><td class="ch">Cmaj7/B</td><td class="ro">Iᐞ⁴₂</td><td>B3 C4 E4 G4</td></tr>
+</tbody></table></div>
+
+<h2 id="scales">7. 12음계</h2>
+<p><kbd>←</kbd> <kbd>→</kbd>로 12개 음계를 차례로 고릅니다. <kbd>1</kbd>–<kbd>7</kbd>은 언제나 선택한 음계로 연주됩니다. 숫자는 같은 으뜸음 장조의 음계 도수이며, 변화음을 그대로 적습니다.</p>
+<div class="wrap"><table>
+<thead><tr><th>번호</th><th>음계</th><th>음계 도수</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>이오니안(장음계)</td><td><code>1 2 3 4 5 6 7</code></td></tr>
+<tr><td>2</td><td>도리안</td><td><code>1 2 3♭ 4 5 6 7♭</code></td></tr>
+<tr><td>3</td><td>프리지안</td><td><code>1 2♭ 3♭ 4 5 6♭ 7♭</code></td></tr>
+<tr><td>4</td><td>리디안</td><td><code>1 2 3 4♯ 5 6 7</code></td></tr>
+<tr><td>5</td><td>믹솔리디안</td><td><code>1 2 3 4 5 6 7♭</code></td></tr>
+<tr><td>6</td><td>에올리안(자연단음계)</td><td><code>1 2 3♭ 4 5 6♭ 7♭</code></td></tr>
+<tr><td>7</td><td>로크리안</td><td><code>1 2♭ 3♭ 4 5♭ 6♭ 7♭</code></td></tr>
+<tr><td>8</td><td>화성단음계</td><td><code>1 2 3♭ 4 5 6♭ 7</code></td></tr>
+<tr><td>9</td><td>가락단음계</td><td><code>1 2 3♭ 4 5 6 7</code></td></tr>
+<tr><td>10</td><td>프리지안 도미넌트</td><td><code>1 2♭ 3 4 5 6♭ 7♭</code></td></tr>
+<tr><td>11</td><td>에올리안 도미넌트</td><td><code>1 2 3 4 5 6♭ 7♭</code></td></tr>
+<tr><td>12</td><td>리디안 도미넌트</td><td><code>1 2 3 4♯ 5 6 7♭</code></td></tr>
+</tbody></table></div>
+<p><kbd>↑</kbd> <kbd>↓</kbd>는 화음의 색을 바꿉니다. 기본 화음 위로 Sus4 · Sus2 · Aug, 아래로 Drop 2 · Drop 3입니다. <kbd>8</kbd> <kbd>9</kbd>는 옥타브를 옮기고, <kbd>o</kbd>는 스마트 옥타브(직전 음에 가장 가까운 옥타브로 각 도수를 연주)를 켜며, <kbd>0</kbd>은 아르페지에이터를 시작합니다.</p>
+
+<h2 id="tonnetz">8. 톤네츠: 기능이 놓인 자리</h2>
+<p>지금까지의 내용은 모두 하나의 지도 위에 있습니다. 오른쪽으로 한 칸은 완전5도, 오른쪽 위로 한 칸은 장3도가 되도록 음을 배치합니다. 그러면 모든 삼각형이 3화음이 됩니다. 위를 향한 삼각형은 장화음, 아래를 향한 삼각형은 단화음입니다. 이웃한 삼각형은 두 음을 공유하므로, 옆 삼각형으로 옮기면 음 하나만 바뀝니다.</p>
+<svg class="tonnetz" viewBox="180 46 620 396" role="img" aria-label="C장조 톤네츠: 5도와 장3도 격자 위의 기능 삼각형"><g class="tri maj"><polygon points="280,300 350,188 420,300"/><text x="350" y="259" class="fn">S</text><text x="350" y="277" class="q">F</text></g><g class="tri maj"><polygon points="420,300 490,188 560,300"/><text x="490" y="259" class="fn">T</text><text x="490" y="277" class="q">C</text></g><g class="tri maj"><polygon points="560,300 630,188 700,300"/><text x="630" y="259" class="fn">D</text><text x="630" y="277" class="q">G</text></g><g class="tri min"><polygon points="280,300 350,412 420,300"/><text x="350" y="333" class="fn">s</text><text x="350" y="351" class="q">Fm</text></g><g class="tri min"><polygon points="420,300 490,412 560,300"/><text x="490" y="333" class="fn">t</text><text x="490" y="351" class="q">Cm</text></g><g class="tri min"><polygon points="560,300 630,412 700,300"/><text x="630" y="333" class="fn">d</text><text x="630" y="351" class="q">Gm</text></g><g class="tri maj"><polygon points="210,188 280,76 350,188"/><text x="280" y="147" class="fn">SP</text><text x="280" y="165" class="q">D</text></g><g class="tri min"><polygon points="210,188 280,300 350,188"/><text x="280" y="221" class="fn">Sp</text><text x="280" y="239" class="q">Dm</text></g><g class="tri maj"><polygon points="350,188 420,76 490,188"/><text x="420" y="147" class="fn">TP</text><text x="420" y="165" class="q">A</text></g><g class="tri min"><polygon points="350,188 420,300 490,188"/><text x="420" y="221" class="fn">Tp</text><text x="420" y="239" class="q">Am</text></g><g class="tri maj"><polygon points="490,188 560,76 630,188"/><text x="560" y="147" class="fn">DP</text><text x="560" y="165" class="q">E</text></g><g class="tri min"><polygon points="490,188 560,300 630,188"/><text x="560" y="221" class="fn">Dp</text><text x="560" y="239" class="q">Em</text></g><g class="tri maj"><polygon points="630,188 700,76 770,188"/><text x="700" y="147" class="fn">DG</text><text x="700" y="165" class="q">B</text></g><g class="tri min"><polygon points="630,188 700,300 770,188"/><text x="700" y="221" class="fn">Dg</text><text x="700" y="239" class="q">Bm</text></g><g class="tri maj"><polygon points="350,412 420,300 490,412"/><text x="420" y="371" class="fn">sP</text><text x="420" y="389" class="q">A♭</text></g><g class="tri maj"><polygon points="490,412 560,300 630,412"/><text x="560" y="371" class="fn">tP</text><text x="560" y="389" class="q">E♭</text></g><g class="tri maj"><polygon points="630,412 700,300 770,412"/><text x="700" y="371" class="fn">dP</text><text x="700" y="389" class="q">B♭</text></g><g class="tri maj"><polygon points="210,412 280,300 350,412"/><text x="280" y="371" class="fn">sG</text><text x="280" y="389" class="q">D♭</text></g><g class="node"><circle cx="210" cy="188" r="19"/><text x="210" y="193">D</text></g><g class="node"><circle cx="280" cy="76" r="19"/><text x="280" y="81">F♯</text></g><g class="node"><circle cx="210" cy="412" r="19"/><text x="210" y="417">D♭</text></g><g class="node"><circle cx="280" cy="300" r="19"/><text x="280" y="305">F</text></g><g class="node"><circle cx="350" cy="188" r="19"/><text x="350" y="193">A</text></g><g class="node"><circle cx="420" cy="76" r="19"/><text x="420" y="81">C♯</text></g><g class="node"><circle cx="350" cy="412" r="19"/><text x="350" y="417">A♭</text></g><g class="node"><circle cx="420" cy="300" r="19"/><text x="420" y="305">C</text></g><g class="node"><circle cx="490" cy="188" r="19"/><text x="490" y="193">E</text></g><g class="node"><circle cx="560" cy="76" r="19"/><text x="560" y="81">G♯</text></g><g class="node"><circle cx="490" cy="412" r="19"/><text x="490" y="417">E♭</text></g><g class="node"><circle cx="560" cy="300" r="19"/><text x="560" y="305">G</text></g><g class="node"><circle cx="630" cy="188" r="19"/><text x="630" y="193">B</text></g><g class="node"><circle cx="700" cy="76" r="19"/><text x="700" y="81">D♯</text></g><g class="node"><circle cx="630" cy="412" r="19"/><text x="630" y="417">B♭</text></g><g class="node"><circle cx="700" cy="300" r="19"/><text x="700" y="305">D</text></g><g class="node"><circle cx="770" cy="188" r="19"/><text x="770" y="193">F♯</text></g><g class="node"><circle cx="770" cy="412" r="19"/><text x="770" y="417">F</text></g></svg>
+<p>각 기능 글자는 이 지도 위의 이동이며, 좌표 <code>(x, y, z)</code>로 나타냅니다. <i>x</i>는 완전5도, <i>y</i>는 장3도, <i>z</i>는 반음의 개수입니다. 어떤 음의 음높이 종류(피치 클래스)는 으뜸음에서 <code>(7x + 4y + z) mod 12</code>입니다.</p>
+<div class="wrap"><table>
+<thead><tr><th>글자</th><th>이동</th><th>C에서</th></tr></thead>
+<tbody>
+<tr><td><code>D</code></td><td>오른쪽으로 5도 한 칸, (1, 0, 0)</td><td>C → G</td></tr>
+<tr><td><code>S</code></td><td>왼쪽으로 5도 한 칸, (−1, 0, 0)</td><td>C → F</td></tr>
+<tr><td><code>P</code> / <code>p</code></td><td>평행 화음으로: 장화음에서 (−1, 1, 0), 단화음에서 (1, −1, 0)</td><td>C → Am, Cm → E♭</td></tr>
+<tr><td><code>G</code> / <code>g</code></td><td>반대 관계 화음으로: 장화음에서 (0, 1, 0), 단화음에서 (0, −1, 0)</td><td>C → Em, Cm → A♭</td></tr>
+<tr><td><code>N</code> / <code>n</code></td><td>반음만큼 평면 밖으로, (0, 0, 1)</td><td>C → D♭</td></tr>
+</tbody></table></div>
+<p class="note">※ 따라서 <code>DD</code>는 오른쪽으로 두 칸, <code>Tp</code>는 왼쪽 위로 한 칸, <code>SN</code>은 왼쪽으로 한 칸 간 뒤 반음만큼 평면을 벗어납니다. 키는 곧 지도의 방향입니다. 음이름 표기는 피치 클래스가 아니라 글자를 따릅니다. 5도는 음이름 4단계, 장3도는 2단계, 반음은 1단계입니다. 그래서 <code>SN</code>은 G♭이고, <code>DN'</code>의 증6도는 F♯로 유지됩니다.</p>
+
+<footer>토널 패드는 오픈 소스(MIT)입니다. 화음 글자는 <a href="https://github.com/tonalscript/tonalscript-open/blob/main/grammar/GRAMMAR.md">TonalScript 문법</a>을 따릅니다. 연주한 내용은 <a href="https://app.tonalscript.com">TonalScript 편집기</a>에서 악보로 열 수 있습니다.</footer>
+</main>
+</body>
+</html>

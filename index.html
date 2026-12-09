@@ -14,19 +14,14 @@
   --pad-line:transparent;--func-mark:#f2f2f3;--rec:#ff6b6b;--on:#f2f2f3;--on-ink:#0c0c0d;--link:#f2f2f3;
   --lcd:#080809;--lcd-ink:#f5f5f6;--lcd-dim:#8a8a90;--lcd-line:#262629;--accent:#f2f2f3;--ok:#7ee2ad;
   --func-font:ui-monospace,SFMono-Regular,Menlo,monospace;--radius:14px;color-scheme:dark}
-[data-theme=paper]{
-  --bg:#f6f3ee;--panel:#fffdf9;--panel-2:#f3efe8;--ink:#1f1d1a;--muted:#7a7268;--line:#e4ded3;
-  --degree:#fffdf9;--degree-ink:#1f1d1a;--func:#efeae2;--func-ink:#1f1d1a;--mod:#ebe5db;--mod-ink:#4a453f;--bass:#e8e2d8;--bass-ink:#4a453f;
-  --pad-line:#ddd6ca;--func-mark:transparent;--rec:#c8463b;--on:#3d3fb8;--on-ink:#fff;--link:#3d3fb8;
-  --lcd:#fffdf9;--lcd-ink:#1f1d1a;--lcd-dim:#8a8278;--lcd-line:#e4ded3;--accent:#3d3fb8;--ok:#2f7d4f;
-  --func-font:Georgia,"Times New Roman",serif;color-scheme:light}
-[data-theme=mint] .row-3 .pad,[data-theme=pink] .row-3 .pad{border-style:dashed}
-[data-theme=mint],[data-theme=pink]{
+[data-theme=paper] .row-3 .pad,[data-theme=mint] .row-3 .pad,[data-theme=pink] .row-3 .pad{border-style:dashed}
+[data-theme=paper],[data-theme=mint],[data-theme=pink]{
   --bg:#fafafa;--panel:#fff;--panel-2:#f5f5f5;--ink:#111;--muted:#6b6b6b;--line:#e3e3e3;
   --degree:#f0f0f0;--degree-ink:#111;--func:#fff;--func-ink:#111;--mod:#fff;--mod-ink:#555;--bass:#fafafa;--bass-ink:#555;
   --pad-line:#d6d6d6;--func-mark:transparent;--rec:#111;--link:#111;
   --lcd:#e9f3ec;--lcd-ink:#0d1f14;--lcd-dim:#5e7466;--lcd-line:#cfe2d5;--ok:#0f8a4a;
   --func-font:ui-monospace,SFMono-Regular,Menlo,monospace;color-scheme:light}
+[data-theme=paper]{--on:#3d3fb8;--on-ink:#fff;--accent:#3d3fb8;--link:#3d3fb8;--lcd:#eef0fb;--lcd-ink:#15163a;--lcd-dim:#666a8f;--lcd-line:#d9dcf3}
 [data-theme=mint]{--on:#3ddc84;--on-ink:#06331b;--accent:#0f8a4a}
 [data-theme=hub]{
   --bg:#000;--panel:#141414;--panel-2:#1b1b1b;--ink:#fff;--muted:#9b9b9b;--line:#2a2a2a;
@@ -196,7 +191,8 @@ body.mini .transport button{padding:.3rem .5rem;font-size:.85rem}
 body.mini .pad{min-height:2.4rem;font-size:.9rem}
 body.mini .pad.degree{min-height:3.1rem;font-size:1.2rem}
 #mini-full{display:none}
-body.mini .top .theme{display:none}
+body.mini .top .theme,body.mini .manual-link{display:none}
+.manual-link{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:.35rem .9rem}
 @media (max-width:560px){#mini-open{display:none}}
 @media (max-width:560px){.pad.drum{min-height:4.2rem}.top .mode{order:3}.pad{min-height:2.7rem;font-size:.92rem}.pad.degree{min-height:3.5rem}.pad.mod{font-size:.75rem}.display .roman{font-size:2rem}.display .token{font-size:1.6rem}}
 </style>
@@ -210,6 +206,7 @@ body.mini .top .theme{display:none}
   <button type="button" data-sound aria-pressed="true" title="Built-in sound on / off. Hold Space for the sustain pedal">Sound on</button>
   <button type="button" class="mini-step" data-step-mode aria-pressed="false" title="Record what you play as steps">Step record</button>
   <span id="chip-midi" class="chip">MIDI off</span>
+  <a class="manual-link" href="manual.html" title="How the keys work: principles, every chord on the twelve roots, inversions, scales and the Tonnetz">Manual</a>
   <button id="mini-open" type="button" title="Open a small controller window to keep beside your DAW">Mini window</button>
   <button id="mini-full" type="button" title="Open the full page with settings and help">Full page</button>
 </header>
