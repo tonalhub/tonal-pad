@@ -30,6 +30,7 @@
   --lcd:#000;--lcd-ink:#fff;--lcd-dim:#8a8a8a;--lcd-line:#262626;--accent:#ff9000;--ok:#7ee2ad;color-scheme:dark}
 [data-theme=pink]{--on:#f472a0;--on-ink:#fff;--accent:#d63d74;--lcd:#fcebf1;--lcd-ink:#2a1820;--lcd-dim:#86646f;--lcd-line:#f3d3df}
 *{box-sizing:border-box}
+:root{--pad-h:3rem}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 main{max-width:64rem;margin:0 auto;padding:1.2rem 1rem 3rem}
 a{color:var(--link)}
@@ -84,17 +85,19 @@ kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;paddi
 .pad-row{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:.4rem}
 .pad-row.row-0,.pad-row.row-1,.pad-row.row-2{grid-template-columns:repeat(7,minmax(0,1fr))}
 .pad-row.row-4{grid-template-columns:repeat(6,minmax(0,1fr))}
-.pad-row.row-5{grid-template-columns:1fr 1fr 2.6fr 1fr 1fr 1fr}
-.pad-stack{display:grid;grid-template-rows:1fr 1fr;gap:.2rem;min-width:0}
-.pad-stack .pad{min-height:0;font-size:.8rem;line-height:1.1}
-@media (max-width:560px){.pad-row.row-5{grid-template-columns:repeat(3,minmax(0,1fr))}.row-5 .pad{white-space:nowrap}}
-.pad{min-height:3rem;border-radius:11px;font-weight:600;font-size:1.05rem;touch-action:none;user-select:none;-webkit-user-select:none;transition:background .05s,transform .05s;border-color:var(--pad-line)}
+/* The bottom row keeps the height of the rows above it; Color ▴ ▾ split that height. */
+.pad-row.row-5{grid-template-columns:1fr 1.2fr 3fr .8fr 1fr .8fr;grid-auto-rows:var(--pad-h)}
+.row-5 .pad{white-space:nowrap;padding-inline:.3rem}
+.pad-stack{display:grid;grid-template-rows:1fr 1fr;gap:.2rem;min-width:0;min-height:0}
+.pad-stack .pad{min-height:0;padding-block:0;font-size:.72rem;line-height:1}
+@media (max-width:560px){.pad-row.row-5{grid-template-columns:.9fr 1.35fr 1.6fr .75fr 1fr .75fr}.row-5 .pad{font-size:.7rem;padding-inline:.15rem}.row-5 .pad-stack .pad{font-size:.62rem}}
+.pad{min-height:var(--pad-h);line-height:1.15;border-radius:11px;font-weight:600;font-size:1.05rem;touch-action:none;user-select:none;-webkit-user-select:none;transition:background .05s,transform .05s;border-color:var(--pad-line)}
 .pad.degree{background:var(--degree);color:var(--degree-ink);min-height:4.4rem;font-size:1.5rem}
 .pad.func{background:var(--func);color:var(--func-ink);font-family:var(--func-font)}
 .row-1 .pad.func:nth-child(-n+4),.row-2 .pad.func:nth-child(-n+4){box-shadow:inset 0 2px 0 var(--func-mark)}
 .row-3 .pad.func{background:var(--bass);color:var(--bass-ink)}
 .pad.mod{background:var(--mod);color:var(--mod-ink);font-size:.9rem}
-.pad.mod.accidental{font-size:1.45rem;font-family:"Segoe UI Symbol","Apple Symbols",system-ui,sans-serif}
+.pad.mod.accidental{font-size:1.45rem;line-height:1;font-family:"Segoe UI Symbol","Apple Symbols",system-ui,sans-serif}
 #pads .pad.active{background:var(--on);color:var(--on-ink);transform:scale(.97)}
 
 /* Drum pads: the editor's twelve pads, 1 2 3 / 4 5 6 / 7 8 9 / − + > */
@@ -141,7 +144,7 @@ textarea{width:100%;min-height:5.5rem;border:1px solid var(--line);border-radius
 .keymap{overflow-x:auto}
 body:not(.kb-de) .keymap[data-layout=de],body.kb-de .keymap[data-layout=us]{display:none!important}
 .kb-layout{margin:0 0 .6rem}
-.kb{display:grid;gap:.28rem;min-width:44rem}
+.kb{display:grid;grid-auto-rows:1fr;gap:.28rem;min-width:60rem}
 .kb-row{display:flex;gap:.28rem}
 .cap{flex:1 1 0;min-width:0;min-height:3.05rem;border:1px solid var(--line);border-bottom-width:3px;border-radius:8px;background:var(--panel-2);padding:.2rem .3rem;display:flex;flex-direction:column;justify-content:space-between}
 .cap b{font-size:.9rem}
@@ -188,13 +191,15 @@ body.mini .display .token{font-size:1.45rem;height:1.6rem}
 body.mini .display .roman{font-size:1.8rem;height:1.9rem}
 body.mini .transport{margin:.45rem 0;gap:.3rem}
 body.mini .transport button{padding:.3rem .5rem;font-size:.85rem}
-body.mini .pad{min-height:2.4rem;font-size:.9rem}
+body.mini{--pad-h:2.4rem}
+body.mini .pad{font-size:.9rem}
+body.mini .row-5 .pad{font-size:.8rem}
 body.mini .pad.degree{min-height:3.1rem;font-size:1.2rem}
 #mini-full{display:none}
 body.mini .top .theme,body.mini .manual-link{display:none}
 .manual-link{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:.35rem .9rem}
 @media (max-width:560px){#mini-open{display:none}}
-@media (max-width:560px){.pad.drum{min-height:4.2rem}.top .mode{order:3}.pad{min-height:2.7rem;font-size:.92rem}.pad.degree{min-height:3.5rem}.pad.mod{font-size:.75rem}.display .roman{font-size:2rem}.display .token{font-size:1.6rem}}
+@media (max-width:560px){.pad.drum{min-height:4.2rem}.top .mode{order:3}body{--pad-h:2.7rem}.pad{font-size:.92rem}.pad.degree{min-height:3.5rem}.pad.mod{font-size:.75rem}.display .roman{font-size:2rem}.display .token{font-size:1.6rem}}
 </style>
 </head>
 <body>
@@ -356,7 +361,7 @@ body.mini .top .theme,body.mini .manual-link{display:none}
         <div class="cap blank w15"><b></b></div>
       </div>
       <div class="kb-row">
-        <div class="cap  w15"><b>Shift</b><small>major: T S D N P G</small></div>
+        <div class="cap  w15"><b>Shift</b><small>major: T&nbsp;S&nbsp;D&nbsp;N&nbsp;P&nbsp;G</small></div>
         <div class="cap blank"><b>&lt;</b></div>
         <div class="cap blank"><b>Y</b></div>
         <div class="cap blank"><b>X</b></div>
@@ -422,7 +427,7 @@ body.mini .top .theme,body.mini .manual-link{display:none}
         <div class="cap blank w22"><b>Enter</b><small></small></div>
       </div>
       <div class="kb-row">
-        <div class="cap w22"><b>Shift</b><small>major: T S D N P G</small></div>
+        <div class="cap w22"><b>Shift</b><small>major: T&nbsp;S&nbsp;D&nbsp;N&nbsp;P&nbsp;G</small></div>
         <div class="cap blank"><b>Z</b></div><div class="cap blank"><b>X</b></div><div class="cap blank"><b>C</b></div>
         <div class="cap k-func" data-code="KeyV"><b>V</b><small>dim · ⇧ dim7</small></div>
         <div class="cap" data-code="KeyB"><b>B</b><small>♭ (as -)</small></div>
