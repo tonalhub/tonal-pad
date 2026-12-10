@@ -14,9 +14,9 @@ or open them in the [TonalScript editor](https://app.tonalscript.com) as a score
 
 ## Chords by German function theory
 
-The [manual](https://tonalscript.github.io/tonalscript-open/tonal-pad/manual.html) explains the principles behind the keys: every chord on the twelve roots, inversions,
-the twelve scales and the Tonnetz harmony map, in English, [Korean](https://tonalscript.github.io/tonalscript-open/tonal-pad/manual.ko.html)
-and [German](https://tonalscript.github.io/tonalscript-open/tonal-pad/manual.de.html).
+The [manual](https://tonalhub.github.io/tonal-pad/manual.html) explains the principles behind the keys: every chord on the twelve roots, inversions,
+the twelve scales and the Tonnetz harmony map, in English, [Korean](https://tonalhub.github.io/tonal-pad/manual.ko.html)
+and [German](https://tonalhub.github.io/tonal-pad/manual.de.html).
 The pad itself speaks English, Korean and German: it follows your browser's language, the language menu at the top
 changes it, and `?lang=ko` or `?lang=de` in the address picks one (the homepage passes its own language this way).
 
@@ -57,7 +57,7 @@ The Roman numeral and chord symbol are shown beside the function, so you can rea
 
 ## Try it
 
-Open `index.html` in Chrome or Edge, or use the hosted page. Click once on the page so the browser lets
+Open `index.html` in Chrome or Edge, or use the [hosted page](https://tonalhub.github.io/tonal-pad/). Click once on the page so the browser lets
 it make sound, then play:
 
 | You press | You hear | Written as |
@@ -74,7 +74,7 @@ it make sound, then play:
 (`Tp` = `pT`, `,T` = `T,`); tap one alone and it stays on for every chord until you tap it again.
 
 **Hear a demo** plays a short progression with its Roman numerals. **Keys at a glance** on the page shows
-every key on a keyboard map. The full language is in the [TonalScript grammar](../grammar/GRAMMAR.md), and [the AI prompt](../ai/AI_PROMPT.md) lets an assistant write it for you.
+every key on a keyboard map. The full language is in the [TonalScript grammar](https://github.com/tonalhub/tonalscript/blob/main/grammar/GRAMMAR.md), and [the AI prompt](https://github.com/tonalhub/tonalscript/blob/main/ai/AI_PROMPT.md) lets an assistant write it for you.
 
 ## Send it to your DAW
 
