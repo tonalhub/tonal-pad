@@ -45,7 +45,7 @@
       'Play the steps': '스텝 재생', 'Stop': '정지', 'Save MIDI': 'MIDI 저장', 'Save the steps as a MIDI file for your DAW': '스텝을 DAW용 MIDI 파일로 저장',
       'Pads': '패드', 'Drum pads': '드럼 패드',
       // Bottom pads
-      'Reset': '초기화', 'Maj ⇄ min': '장 ⇄ 단', 'Sustain': '서스테인', '◂ Scale': '◂ 음계', 'Color ▴': '컬러 ▴', 'Color ▾': '컬러 ▾', 'Scale ▸': '음계 ▸',
+      'Reset': '초기화', 'Sustain': '서스테인', '◂ Scale': '◂ 음계', 'Color ▴': '컬러 ▴', 'Color ▾': '컬러 ▾', 'Scale ▸': '음계 ▸',
       'Lower / ghost': '낮게 / 고스트', 'Alternate strike': '대체 타격', 'Accent': '악센트',
       // Output panel
       'Output': '출력', 'Connect MIDI': 'MIDI 연결', 'All notes off': '모든 음 끄기', 'Stop every sounding note': '울리는 음을 모두 정지',
@@ -140,7 +140,7 @@
       'Remove the last step': 'Letzten Schritt entfernen', 'Play the steps to the sound and MIDI out': 'Schritte über Klang und MIDI-Ausgang abspielen',
       'Play the steps': 'Schritte abspielen', 'Stop': 'Stopp', 'Save MIDI': 'MIDI speichern', 'Save the steps as a MIDI file for your DAW': 'Schritte als MIDI-Datei für deine DAW speichern',
       'Pads': 'Pads', 'Drum pads': 'Drum-Pads',
-      'Reset': 'Reset', 'Maj ⇄ min': 'Dur ⇄ Moll', 'Sustain': 'Pedal', '◂ Scale': '◂ Skala', 'Color ▴': 'Farbe ▴', 'Color ▾': 'Farbe ▾', 'Scale ▸': 'Skala ▸',
+      'Reset': 'Reset', 'Sustain': 'Pedal', '◂ Scale': '◂ Skala', 'Color ▴': 'Farbe ▴', 'Color ▾': 'Farbe ▾', 'Scale ▸': 'Skala ▸',
       'Lower / ghost': 'Tiefer / Ghost', 'Alternate strike': 'Alternativer Schlag', 'Accent': 'Akzent',
       'Output': 'Ausgabe', 'Connect MIDI': 'MIDI verbinden', 'All notes off': 'Alle Noten aus', 'Stop every sounding note': 'Alle klingenden Noten stoppen',
       'Port': 'Port', 'Off': 'Aus', 'Velocity': 'Anschlag', 'Built-in sound': 'Eingebauter Klang', 'Tone': 'Klang', 'Piano': 'Klavier', 'Synth': 'Synth',

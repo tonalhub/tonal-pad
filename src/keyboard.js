@@ -376,14 +376,14 @@
       cap: ['Period', 'Comma', 'Semicolon', 'Semicolon', 'Slash', 'Backslash'][i], capDe: ['Period', 'Comma', 'Period', 'Comma', 'Slash', 'Slash'][i] })),
       { code: 'PadQ', cap: 'Quote', key: "'", label: "'", title: "Minor seventh (')" + HOLD_OR_TAP }, { code: 'PadQQ', cap: 'Quote', key: '"', label: '"', title: 'Major seventh (")' + HOLD_OR_TAP }]
       .map(k => ({ ...k, tone: 'func' })),
-    [{ code: 'Digit8', key: '8', label: '8 ↓', title: 'Octave down (8)' }, { code: 'Digit9', key: '9', label: '9 ↑', title: 'Octave up (9)' },
-      { code: 'Digit0', key: '0', label: 'Arp', title: 'Arpeggiator on / off (0)' },
+    [{ code: 'Digit0', key: '0', label: 'Arp', title: 'Arpeggiator on / off (0)' },
+      { code: 'KeyM', key: 'm', label: 'm', title: 'Hold: the sounding chord major ⇄ minor (m)' },
       { code: 'KeyB', key: 'b', label: '♭', title: 'Flat, semitone down (- or b): hold to shift, tap to stay' }, { code: 'PadSharp', key: '#', label: '♯', title: 'Sharp, semitone up (=): hold to shift, tap to stay' },
-      { code: 'KeyM', key: 'm', label: 'm', title: 'Hold: the sounding chord major ⇄ minor (m)' }].map(k => ({ ...k, tone: 'mod' })),
+      { code: 'Digit8', key: '8', label: '8 ↓', title: 'Octave down (8)' }, { code: 'Digit9', key: '9', label: '9 ↑', title: 'Octave up (9)' }].map(k => ({ ...k, tone: 'mod' })),
     // Like a Mac keyboard's bottom row: a wide Space (sustain) in the middle, the arrows on the right
     // with Color ▴ stacked over Color ▾ between ◂ Scale and Scale ▸.
     [{ code: 'KeyR', key: 'r', label: 'Reset', title: 'Reset octave, ♭ / ♯, scale, color and the p g v \' " selectors (r)' },
-      { code: 'KeyM', key: 'M', label: 'Maj ⇄ min', title: 'Degrees 1–7: major scale ⇄ minor scale (Shift+M)', shift: true },
+      { code: 'KeyM', key: 'M', label: 'M ⇄ m', title: 'Degrees 1–7: major scale ⇄ minor scale (Shift+M)', shift: true },
       { code: 'Space', key: ' ', label: 'Sustain', title: 'Sustain pedal (Space): hold to sustain, or tap with nothing held to keep it on', pedal: true },
       { code: 'ArrowLeft', key: 'ArrowLeft', label: '◂ Scale', title: 'Previous scale (←)' },
       { code: 'ArrowUp', key: 'ArrowUp', label: 'Color ▴', title: 'Chord color up: sus4, sus2, aug (↑)' }, { code: 'ArrowDown', key: 'ArrowDown', label: 'Color ▾', title: 'Chord color down: drop 2, drop 3 (↓)' },

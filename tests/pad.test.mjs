@@ -391,3 +391,8 @@ test('screen text: language choice and complete Korean and German tables', () =>
   assert.equal(L.title('de', 'Tonic, major (Shift+T)'), 'Tonika, Dur (Shift+T)');
   assert.equal(L.title('ko', 'Accent (> Shift) — hold while striking, or tap to latch'), '악센트 (> Shift) — 치는 동안 누름 또는 탭하면 유지');
 });
+
+test('the fifth pad row reads Arp, m, flat, sharp, octave down, octave up; the scale switch is M ⇄ m', () => {
+  assert.equal(JSON.stringify(P.PAD_ROWS[4].map(k => k.label)), JSON.stringify(['Arp', 'm', '♭', '♯', '8 ↓', '9 ↑']));
+  assert.equal(P.PAD_ROWS[5][1].label, 'M ⇄ m');
+});
