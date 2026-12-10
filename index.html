@@ -94,7 +94,9 @@ kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;paddi
 /* Narrower than one line can hold (small phones, the homepage's embedded pad): two slim rows as tall as the rows above,
    Reset · M ⇄ m · Sustain, then ◂ Scale · Color ▴ · Color ▾ · Scale ▸ with the Color pair side by side. */
 @media (max-width:360px){.pad-row.row-5{grid-template-columns:repeat(12,minmax(0,1fr))}.row-5 .pad-stack{display:contents}
-  .row-5 .pad,.row-5 .pad-stack .pad{grid-column:span 3;min-height:0;font-size:.72rem}.row-5>.pad:nth-child(-n+3){grid-column:span 4}}
+  .row-5 .pad,.row-5 .pad-stack .pad{grid-column:span 3;min-height:0;font-size:.72rem}.row-5>.pad:nth-child(-n+3){grid-column:span 4}
+  .row-4 .pad{padding-inline:.15rem}.field{min-width:0}.field input[type=range]{min-width:0;flex:1 1 4rem;width:auto}
+  body.mini main #out-panel .row{display:flex;margin-right:0}}
 .pad{min-height:var(--pad-h);line-height:1.15;border-radius:11px;font-weight:600;font-size:1.05rem;touch-action:none;user-select:none;-webkit-user-select:none;transition:background .05s,transform .05s;border-color:var(--pad-line)}
 .pad.degree{background:var(--degree);color:var(--degree-ink);min-height:4.4rem;font-size:1.5rem}
 .pad.func{background:var(--func);color:var(--func-ink);font-family:var(--func-font)}
@@ -128,7 +130,7 @@ body.mini .mini-step{display:inline-flex}
 body.drums .display,body.drums .transport,body.drums #drum-hint{max-width:40rem;margin-left:auto;margin-right:auto}
 
 /* Panels */
-.rack{display:grid;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));gap:.8rem;margin-top:.9rem}
+.rack{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(18rem,100%),1fr));gap:.8rem;margin-top:.9rem}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:.85rem 1rem}
 .panel h2{margin:0 0 .6rem;font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
 .row{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .7rem;margin:.35rem 0}
@@ -632,14 +634,14 @@ html:lang(ko) body{word-break:keep-all}
   playback and export.
 </footer>
 </main>
-<script src="src/harmony.js?v=32"></script>
-<script src="src/analysis.js?v=32"></script>
-<script src="src/voicing.js?v=32"></script>
-<script src="src/recorder.js?v=32"></script>
-<script src="src/keyboard.js?v=32"></script>
-<script src="src/sound.js?v=32"></script>
-<script src="src/drums.js?v=32"></script>
-<script src="src/i18n.js?v=32"></script>
-<script src="src/app.js?v=32"></script>
+<script src="src/harmony.js?v=33"></script>
+<script src="src/analysis.js?v=33"></script>
+<script src="src/voicing.js?v=33"></script>
+<script src="src/recorder.js?v=33"></script>
+<script src="src/keyboard.js?v=33"></script>
+<script src="src/sound.js?v=33"></script>
+<script src="src/drums.js?v=33"></script>
+<script src="src/i18n.js?v=33"></script>
+<script src="src/app.js?v=33"></script>
 </body>
 </html>
