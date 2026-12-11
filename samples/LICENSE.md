@@ -1,13 +1,13 @@
-# Tonal Pad sample attribution
+# TonalPad sample attribution
 
 The piano and General MIDI drum samples in this folder are rendered adaptations of **MuseScore General 0.2.0**, distributed under the **MIT license**. Commercial use, modification and redistribution are permitted with the copyright and permission notices preserved. The upstream notices and acknowledgements are retained below; the original instrument-by-instrument credits are in [SAMPLE_SOURCES.csv](SAMPLE_SOURCES.csv).
 
 - Source: the official [MuseScore_General.sf3](https://ftp.osuosl.org/pub/musescore/soundfont/MuseScore_General/MuseScore_General.sf3), SHA-256 `5b85b6c2c61d10b2b91cddd41efcce7b25cd31c8271d511c73afafbef20b6fa3`, with its [upstream license](https://ftp.osuosl.org/pub/musescore/soundfont/MuseScore_General/MuseScore_General_License.md).
-- Only rendered audio is included. The SoundFont itself, the offline renderer and any MuseScore program code are not part of Tonal Pad.
+- Only rendered audio is included. The SoundFont itself, the offline renderer and any MuseScore program code are not part of TonalPad.
 
 ## Piano: `piano/`
 
-Bank 0, program 0 (Grand Piano). The upstream source identifies the piano as **Splendid Grand for AKAI S5000**, a close-miked Steinway Model D, with AKAI samples edited by **S. Christian Collins**; the upstream sample-source list states that the original AKAI samples are public domain. 16 root notes were rendered at velocity 90, keeping stereo, the original attack and the natural decay, and encoded as 44.1 kHz AAC. Tonal Pad plays TonalScript's soft render of these files: the upper partials and the hammer attack are eased with filters and the result re-encoded; no other recording was used. Details and output hashes: [piano/provenance-manifest.json](piano/provenance-manifest.json).
+Bank 0, program 0 (Grand Piano). The upstream source identifies the piano as **Splendid Grand for AKAI S5000**, a close-miked Steinway Model D, with AKAI samples edited by **S. Christian Collins**; the upstream sample-source list states that the original AKAI samples are public domain. 16 root notes were rendered at velocity 90, keeping stereo, the original attack and the natural decay, and encoded as 44.1 kHz AAC. TonalPad plays TonalScript's soft render of these files: the upper partials and the hammer attack are eased with filters and the result re-encoded; no other recording was used. Details and output hashes: [piano/provenance-manifest.json](piano/provenance-manifest.json).
 
 ## Drums: `drums/`
 

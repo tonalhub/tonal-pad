@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 /*
- * Tonal Pad: step recording.
+ * TonalPad: step recording.
  * Every step is a chord, notes played together, or a rest, with a length in quarter notes.
  * Steps become TonalScript text with rhythm marks, and a Standard MIDI File.
  */
@@ -92,7 +92,7 @@
   const chunk = (id, data) => [...text(id), (data.length >>> 24) & 255, (data.length >>> 16) & 255, (data.length >>> 8) & 255, data.length & 255, ...data];
 
   /** A type-1 Standard MIDI File: a tempo track, the pad notes and, when recorded, a drum track on channel 10. */
-  function midiFile(steps, { tempo = 100, channel = 0, velocity = 96, name = 'Tonal Pad', drums = [] } = {}) {
+  function midiFile(steps, { tempo = 100, channel = 0, velocity = 96, name = 'TonalPad', drums = [] } = {}) {
     const ppq = 480, perQuarter = Math.round(60000000 / tempo);
     const meta = [0, 0xff, 0x03, ...vlq(name.length), ...text(name),
       0, 0xff, 0x51, 3, (perQuarter >> 16) & 255, (perQuarter >> 8) & 255, perQuarter & 255,

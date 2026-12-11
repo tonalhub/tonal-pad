@@ -1,11 +1,11 @@
-# Tonal Pad
+# TonalPad
 
 **Your computer keyboard is a MIDI instrument.**
 
-![Tonal Pad: the chord display with a Roman numeral above the pads](images/tonal-pad-paper.png)
+![TonalPad: the chord display with a Roman numeral above the pads](images/tonal-pad-paper.png)
 
 Press `1`–`7` for scale degrees. Hold a degree and press `Shift`+`T`, `S` or `D`, and you hear the tonic,
-subdominant or dominant chord under it. Tonal Pad sends every note to any MIDI port straight from the
+subdominant or dominant chord under it. TonalPad sends every note to any MIDI port straight from the
 browser, so your DAW, synth or notation program can play it, with nothing to install.
 
 Every chord shows its **Roman numeral** and chord symbol as you play (I, V⁶₅, vii°⁷), and every step is
@@ -20,7 +20,7 @@ and [German](https://tonalhub.github.io/tonal-pad/manual.de.html).
 The pad itself speaks English, Korean and German: it follows your browser's language, the language menu at the top
 changes it, and `?lang=ko` or `?lang=de` in the address picks one (the homepage passes its own language this way).
 
-Tonal Pad plays chords the way German *Funktionstheorie* (Riemann's function theory, taught in German-speaking
+TonalPad plays chords the way German *Funktionstheorie* (Riemann's function theory, taught in German-speaking
 music schools) names them: by what a chord does in the key, not by its root letter. You choose a function,
 and the pad builds the chord in whatever key you are in.
 
@@ -86,10 +86,10 @@ You need a MIDI port to send to:
 
 - **A hardware synth or interface**: it appears in the list once it is connected.
 - **macOS**: open *Audio MIDI Setup* → *Window* → *Show MIDI Studio*, double-click **IAC Driver** and tick
-  *Device is online*. Choose "IAC Driver Bus 1" in Tonal Pad and in your DAW (Logic, GarageBand, Ableton
+  *Device is online*. Choose "IAC Driver Bus 1" in TonalPad and in your DAW (Logic, GarageBand, Ableton
   Live, …).
 - **Windows**: install a virtual MIDI cable such as [loopMIDI](https://www.tobias-erichsen.de/software/loopmidi.html),
-  create a port, and choose it in Tonal Pad and in your DAW.
+  create a port, and choose it in TonalPad and in your DAW.
 - **Linux**: ALSA virtual MIDI ports (`snd-virmidi`) or any software synth that exposes an input port.
 
 **All notes off** sends *All Notes Off* and *All Sound Off* on the current channel if anything hangs.
@@ -120,7 +120,7 @@ recorder then appears above the pads, and everything you press together and rele
 length chosen in the recorder. Steps become TonalScript with rhythm, a bar line after every four beats:
 
 ```tonalscript
-# Tonal Pad sketch
+# TonalPad sketch
 <tempo=100> <4/4> <1=C>
 <1> 5T- 6Tp D_, 5_ | 3T--- |
 ```
@@ -214,7 +214,7 @@ tambourine. Choose **Chords** to go back.
 - **Save MIDI** adds a drum track, and the TonalScript text gets a `<d>` drum row under the chords:
 
 ```tonalscript
-# Tonal Pad sketch
+# TonalPad sketch
 <tempo=100> <4/4> <1=C>
 <1> T- S- | D- T- |
 <drum>
@@ -227,5 +227,5 @@ A drum hit does not ring on, so a step that runs over a bar line keeps its hit a
 
 The code is released under the [MIT License](LICENSE). The piano and drum samples in `samples/` are rendered from MuseScore General 0.2.0, also MIT; its credits and notices are kept in [samples/LICENSE.md](samples/LICENSE.md).
 
-"TonalScript" and "Tonal Pad" are names of the TonalScript project. The MIT License covers the code;
+"TonalScript" and "TonalPad" are names of the TonalScript project. The MIT License covers the code;
 it does not grant the right to use these names or logos for another product.

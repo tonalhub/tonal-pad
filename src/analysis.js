@@ -1,5 +1,5 @@
 /*
- * Tonal Pad: chord symbol and Roman numeral of a sounding chord.
+ * TonalPad: chord symbol and Roman numeral of a sounding chord.
  * The labels follow TonalScript's automatic analysis: the chord's quality and the
  * interval of the bass above the root give the figure (I⁶, V⁶₅, vii°⁷ …).
  * Major-seventh chords carry a small triangle (Iᐞ⁷); dominant sevenths do not (V⁷).

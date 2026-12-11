@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Tonal Pad — a compact functional-harmony engine for the pad.
+// TonalPad — a compact functional-harmony engine for the pad.
 //
 // Turns a chord token such as T, 5D', 19Tp, or Dvv into sounding MIDI notes in a key.
 // Grammar (TonalScript functional notation, the subset the pad can play):

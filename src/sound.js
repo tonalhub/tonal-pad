@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Tonal Pad — sound out: Web MIDI to any port, and a small built-in synth as a fallback.
+// TonalPad — sound out: Web MIDI to any port, and a small built-in synth as a fallback.
 (function (root) {
   'use strict';
 

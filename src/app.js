@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Tonal Pad — wiring: keys and pads in; sound, MIDI, labels, step recording and text out.
+// TonalPad — wiring: keys and pads in; sound, MIDI, labels, step recording and text out.
 (function (root) {
   'use strict';
   const P = root.TonalPad;
@@ -679,7 +679,7 @@
     $('chip-drums').hidden = !drums;
   }
   function scriptText() {
-    const head = '# Tonal Pad sketch\n<tempo=' + state.tempo + '> <4/4> <1=' + (stepsStart || state.key.name) + '>'
+    const head = '# TonalPad sketch\n<tempo=' + state.tempo + '> <4/4> <1=' + (stepsStart || state.key.name) + '>'
       + (state.voicing === 'smart' ? ' <voicing=full>' : '');
     const pads = steps.some(s => !s.tag) ? '\n<1> ' + P.stepsText(steps) : '';
     const drums = drumSteps.length ? '\n<drum>\n<d> ' + P.drumStepsText(drumSteps) : '';
@@ -870,7 +870,7 @@
 
   function init() {
     document.body.classList.toggle('mini', mini);
-    if (mini) document.title = 'Tonal Pad mini';
+    if (mini) document.title = 'TonalPad mini';
     for (let c = 1; c <= 16; c++) $('channel').append(new Option(String(c), String(c)));
     if (!P.MidiOut.supported) {
       $('connect').disabled = true;

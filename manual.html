@@ -7,8 +7,8 @@
 <link rel="alternate" hreflang="ko" href="manual.ko.html">
 <link rel="alternate" hreflang="de" href="manual.de.html">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tonal Pad manual — how the keys work</title>
-<meta name="description" content="How Tonal Pad turns German function theory into a computer keyboard: the design principles, every chord on the twelve roots, inversions, twelve scales and the Tonnetz harmony map.">
+<title>TonalPad manual — how the keys work</title>
+<meta name="description" content="How TonalPad turns German function theory into a computer keyboard: the design principles, every chord on the twelve roots, inversions, twelve scales and the Tonnetz harmony map.">
 <script>document.documentElement.dataset.theme=(()=>{try{const t=localStorage.getItem('tonal-pad-theme');if(t==='mono')return 'mint';if(['studio','paper','mint','pink','hub'].includes(t))return t}catch{}return matchMedia('(prefers-color-scheme: light)').matches?'paper':'studio'})()</script>
 <style>
 :root,[data-theme=studio]{
@@ -75,10 +75,10 @@ footer{margin-top:3rem;color:var(--muted);font-size:.85rem}
 </head>
 <body>
 <main>
-<header class="top"><span class="brand">Tonal Pad · Manual</span><nav class="langs" aria-label="Language"><a href="manual.html" hreflang="en" lang="en" aria-current="page">English</a><a href="manual.ko.html" hreflang="ko" lang="ko">한국어</a><a href="manual.de.html" hreflang="de" lang="de">Deutsch</a></nav><a class="open" href="./">Open the pad</a></header>
+<header class="top"><span class="brand">TonalPad · Manual</span><nav class="langs" aria-label="Language"><a href="manual.html" hreflang="en" lang="en" aria-current="page">English</a><a href="manual.ko.html" hreflang="ko" lang="ko">한국어</a><a href="manual.de.html" hreflang="de" lang="de">Deutsch</a></nav><a class="open" href="./">Open the pad</a></header>
 
 <h1>How the keys work</h1>
-<p class="lead">German function theory (<i>Funktionstheorie</i>) names every chord by what it does in a key, and those names need only a handful of letters. Tonal Pad puts those letters on the computer keyboard. This manual explains the principles behind the keys, how to reach any chord on the twelve roots, and the harmony map underneath.</p>
+<p class="lead">German function theory (<i>Funktionstheorie</i>) names every chord by what it does in a key, and those names need only a handful of letters. TonalPad puts those letters on the computer keyboard. This manual explains the principles behind the keys, how to reach any chord on the twelve roots, and the harmony map underneath.</p>
 <nav class="toc" aria-label="Contents"><a href="#shapes">Main functions</a><a href="#strokes">Relations</a><a href="#layers">Chord layers</a><a href="#gesture">Hold or tap</a><a href="#roots">12 roots</a><a href="#inversions">Inversions</a><a href="#scales">12 scales</a><a href="#tonnetz">Tonnetz</a></nav>
 
 <h2 id="shapes">1. Three main functions: T, S, D</h2>
@@ -98,7 +98,7 @@ footer{margin-top:3rem;color:var(--muted);font-size:.85rem}
 <p><b>Doubled letters</b> apply a function to a function: <code>DD</code> is the dominant of the dominant (D major in C), <code>SS</code> the subdominant of the subdominant (B♭). On the keyboard, hold the first letter and press the next: <kbd>Shift</kbd>+<kbd>S</kbd> then <kbd>Shift</kbd>+<kbd>N</kbd> gives <code>SN</code>. For a doubled letter such as <code>DD</code>, hold <kbd>Shift</kbd>+<kbd>D</kbd> and tap the on-screen <b>D</b> pad.</p>
 
 <h2 id="layers">3. A chord in three layers</h2>
-<p>A Tonal Pad chord makes three decisions, in the order TonalScript writes them: the top note, the function and the bass. Each has its own row of keys.</p>
+<p>A TonalPad chord makes three decisions, in the order TonalScript writes them: the top note, the function and the bass. Each has its own row of keys.</p>
 <div class="wrap"><table>
 <thead><tr><th>Layer</th><th>Keys</th><th>Example</th></tr></thead>
 <tbody>
@@ -188,7 +188,7 @@ footer{margin-top:3rem;color:var(--muted);font-size:.85rem}
 </tbody></table></div>
 <p class="note">So <code>DD</code> is two steps right, <code>Tp</code> one step up-left, and <code>SN</code> one step left and one semitone off the plane. The keys are the map's directions. Spelling follows the letters, not just the pitch class: a fifth is four letter steps, a major third two and a semitone one, which is why <code>SN</code> is G♭ and <code>DN'</code> keeps its augmented sixth as F♯.</p>
 
-<footer>Tonal Pad is open source (MIT). The chord letters follow the <a href="https://github.com/tonalhub/tonalscript/blob/main/grammar/GRAMMAR.md">TonalScript grammar</a>; open what you play in the <a href="https://app.tonalscript.com">TonalScript editor</a> as a score.</footer>
+<footer>TonalPad is open source (MIT). The chord letters follow the <a href="https://github.com/tonalhub/tonalscript/blob/main/grammar/GRAMMAR.md">TonalScript grammar</a>; open what you play in the <a href="https://app.tonalscript.com">TonalScript editor</a> as a score.</footer>
 </main>
 </body>
 </html>

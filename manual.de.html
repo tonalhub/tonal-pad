@@ -7,8 +7,8 @@
 <link rel="alternate" hreflang="ko" href="manual.ko.html">
 <link rel="alternate" hreflang="de" href="manual.de.html">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tonal Pad Handbuch — wie die Tasten funktionieren</title>
-<meta name="description" content="Wie Tonal Pad die deutsche Funktionstheorie auf die Computertastatur bringt: Gestaltungsprinzipien, jeder Akkord auf den zwölf Grundtönen, Umkehrungen, zwölf Skalen und das Tonnetz.">
+<title>TonalPad Handbuch — wie die Tasten funktionieren</title>
+<meta name="description" content="Wie TonalPad die deutsche Funktionstheorie auf die Computertastatur bringt: Gestaltungsprinzipien, jeder Akkord auf den zwölf Grundtönen, Umkehrungen, zwölf Skalen und das Tonnetz.">
 <script>document.documentElement.dataset.theme=(()=>{try{const t=localStorage.getItem('tonal-pad-theme');if(t==='mono')return 'mint';if(['studio','paper','mint','pink','hub'].includes(t))return t}catch{}return matchMedia('(prefers-color-scheme: light)').matches?'paper':'studio'})()</script>
 <style>
 :root,[data-theme=studio]{
@@ -75,10 +75,10 @@ footer{margin-top:3rem;color:var(--muted);font-size:.85rem}
 </head>
 <body>
 <main>
-<header class="top"><span class="brand">Tonal Pad · Handbuch</span><nav class="langs" aria-label="Sprache"><a href="manual.html" hreflang="en" lang="en">English</a><a href="manual.ko.html" hreflang="ko" lang="ko">한국어</a><a href="manual.de.html" hreflang="de" lang="de" aria-current="page">Deutsch</a></nav><a class="open" href="./">Zum Pad</a></header>
+<header class="top"><span class="brand">TonalPad · Handbuch</span><nav class="langs" aria-label="Sprache"><a href="manual.html" hreflang="en" lang="en">English</a><a href="manual.ko.html" hreflang="ko" lang="ko">한국어</a><a href="manual.de.html" hreflang="de" lang="de" aria-current="page">Deutsch</a></nav><a class="open" href="./">Zum Pad</a></header>
 
 <h1>Wie die Tasten funktionieren</h1>
-<p class="lead">Die deutsche Funktionstheorie benennt jeden Akkord nach seiner Rolle in der Tonart, und dafür genügen wenige Buchstaben. Tonal Pad legt diese Buchstaben auf die Computertastatur. Dieses Handbuch erklärt die Prinzipien hinter den Tasten, wie man jeden Akkord auf den zwölf Grundtönen erreicht und welche Harmoniekarte darunterliegt.</p>
+<p class="lead">Die deutsche Funktionstheorie benennt jeden Akkord nach seiner Rolle in der Tonart, und dafür genügen wenige Buchstaben. TonalPad legt diese Buchstaben auf die Computertastatur. Dieses Handbuch erklärt die Prinzipien hinter den Tasten, wie man jeden Akkord auf den zwölf Grundtönen erreicht und welche Harmoniekarte darunterliegt.</p>
 <nav class="toc" aria-label="Inhalt"><a href="#shapes">Hauptfunktionen</a><a href="#strokes">Beziehungen</a><a href="#layers">Akkordschichten</a><a href="#gesture">Halten oder tippen</a><a href="#roots">12 Grundtöne</a><a href="#inversions">Umkehrungen</a><a href="#scales">12 Skalen</a><a href="#tonnetz">Tonnetz</a></nav>
 
 <h2 id="shapes">1. Drei Hauptfunktionen: T, S, D</h2>
@@ -98,7 +98,7 @@ footer{margin-top:3rem;color:var(--muted);font-size:.85rem}
 <p><b>Doppelbuchstaben</b> wenden eine Funktion auf eine Funktion an: <code>DD</code> ist die Doppeldominante (D-Dur in C), <code>SS</code> die Subdominante der Subdominante (B♭). Auf der Tastatur hält man den ersten Buchstaben und drückt den nächsten: <kbd>Shift</kbd>+<kbd>S</kbd>, dann <kbd>Shift</kbd>+<kbd>N</kbd> ergibt <code>SN</code>. Für einen doppelten Buchstaben wie <code>DD</code> hält man <kbd>Shift</kbd>+<kbd>D</kbd> und tippt das <b>D</b>-Pad auf dem Bildschirm.</p>
 
 <h2 id="layers">3. Ein Akkord in drei Schichten</h2>
-<p>Ein Akkord im Tonal Pad trifft drei Entscheidungen in der Reihenfolge, in der TonalScript sie schreibt: oberster Ton, Funktion und Bass. Jede hat ihre eigene Tastenreihe.</p>
+<p>Ein Akkord im TonalPad trifft drei Entscheidungen in der Reihenfolge, in der TonalScript sie schreibt: oberster Ton, Funktion und Bass. Jede hat ihre eigene Tastenreihe.</p>
 <div class="wrap"><table>
 <thead><tr><th>Schicht</th><th>Tasten</th><th>Beispiel</th></tr></thead>
 <tbody>
@@ -188,7 +188,7 @@ footer{margin-top:3rem;color:var(--muted);font-size:.85rem}
 </tbody></table></div>
 <p class="note">So ist <code>DD</code> zwei Schritte nach rechts, <code>Tp</code> ein Schritt nach links oben und <code>SN</code> ein Schritt nach links und ein Halbton aus der Ebene heraus. Die Tasten sind die Richtungen der Karte. Die Schreibweise folgt den Buchstaben, nicht nur der Tonklasse: Eine Quinte sind vier Stammtonschritte, eine große Terz zwei und ein Halbton einer. Darum ist <code>SN</code> G♭, und <code>DN'</code> behält seine übermäßige Sexte als F♯.</p>
 
-<footer>Tonal Pad ist Open Source (MIT). Die Akkordbuchstaben folgen der <a href="https://github.com/tonalhub/tonalscript/blob/main/grammar/GRAMMAR.md">TonalScript-Grammatik</a>; was du spielst, kannst du im <a href="https://app.tonalscript.com">TonalScript-Editor</a> als Partitur öffnen.</footer>
+<footer>TonalPad ist Open Source (MIT). Die Akkordbuchstaben folgen der <a href="https://github.com/tonalhub/tonalscript/blob/main/grammar/GRAMMAR.md">TonalScript-Grammatik</a>; was du spielst, kannst du im <a href="https://app.tonalscript.com">TonalScript-Editor</a> als Partitur öffnen.</footer>
 </main>
 </body>
 </html>

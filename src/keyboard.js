@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Tonal Pad — the computer keyboard as a master keyboard.
+// TonalPad — the computer keyboard as a master keyboard.
 //
 // Pure state: key presses and releases in, sound actions out (note on, retune of a held
 // sound, note off), so the same logic drives the built-in synth, MIDI out and the text log.

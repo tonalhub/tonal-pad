@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 /*
- * Tonal Pad: smart voicing for live playing.
+ * TonalPad: smart voicing for live playing.
  * Each new chord takes the four-voice position closest to the chord before it:
  * the bass on the root (or the figure's bass), three upper voices that keep common
  * tones and move by small steps. A held top note stays on top. Parallel fifths and

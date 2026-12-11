@@ -236,7 +236,7 @@
       hvoicing: '<b>보이싱.</b> <i>밀집</i>은 TonalScript 에디터처럼 각 코드를 맨 위 음 아래 밀집 배치로 연주합니다. 기본값인 <i>스마트 보이스 리딩</i>은 각 코드를 직전 코드에 가장 가까운 4성부 배치로 옮깁니다. 베이스는 근음 또는 고른 베이스, 누르고 있는 맨 위 음은 맨 위에 둡니다. <i>파워 코드</i>는 근음, 5음, 옥타브를 연주합니다.',
       hmini: '<b>미니 컨트롤러.</b> 미니 창에는 표시부, 녹음기, 패드만 있어 DAW 옆에 둘 수 있습니다. 패드는 언제든 마우스로 누를 수 있고, 컴퓨터 키는 미니 창에 포커스가 있을 때 연주됩니다.',
       hminor: '숫자는 장조와 단조 모두 조의 으뜸음에서 시작하는 장음계의 도수입니다. A단조의 자연단음계 3음은 <code>3b</code>입니다. <kbd>←</kbd> <kbd>→</kbd>로 단음계를 고르면 숫자만으로 연주할 수 있습니다.',
-      footer: 'Tonal Pad는 MIT 라이선스의 오픈 소스입니다. 음악을 위한 텍스트 언어 <a href="https://tonalscript.com">TonalScript</a>로 적으며, 스텝은 <a href="https://app.tonalscript.com">TonalScript 에디터</a>에서 열어 악보, 재생, 내보내기에 쓸 수 있습니다.',
+      footer: 'TonalPad는 MIT 라이선스의 오픈 소스입니다. 음악을 위한 텍스트 언어 <a href="https://tonalscript.com">TonalScript</a>로 적으며, 스텝은 <a href="https://app.tonalscript.com">TonalScript 에디터</a>에서 열어 악보, 재생, 내보내기에 쓸 수 있습니다.',
     },
     de: {
       lead: '<kbd>1</kbd>–<kbd>7</kbd> spielen Tonleiterstufen, <kbd>T</kbd> <kbd>S</kbd> <kbd>D</kbd> Akkorde nach ihrer harmonischen Funktion, wie in der <i>Funktionstheorie</i>. Jeder Akkord zeigt beim Spielen seine römische Stufe. Schick alles direkt aus Chrome an deine DAW, nimm eine Akkordfolge Schritt für Schritt auf und speichere sie als MIDI-Datei oder öffne sie als Noten. Wähl oben <b>Schlagzeug</b>, und die Zifferntasten werden zum Drum-Pad.',
@@ -263,7 +263,7 @@
       hvoicing: '<b>Voicing.</b> <i>Eng</i> spielt jeden Akkord in enger Lage unter seinem obersten Ton, wie der TonalScript-Editor. <i>Smarte Stimmführung</i>, die Voreinstellung, setzt jeden Akkord in die vierstimmige Lage, die dem vorigen am nächsten liegt: der Bass auf dem Grundton oder dem gewählten Bass, ein gehaltener oberster Ton oben. <i>Powerchord</i> spielt Grundton, Quinte und Oktave.',
       hmini: '<b>Mini-Controller.</b> Das Mini-Fenster zeigt nur Anzeige, Aufnahme und Pads und ist klein genug für den Platz neben deiner DAW. Die Pads kannst du jederzeit mit der Maus klicken; die Computertasten spielen, solange das Mini-Fenster den Fokus hat.',
       hminor: 'Zahlen sind Stufen der Dur-Tonleiter auf dem Grundton der Tonart, in Dur wie in Moll: In a-Moll ist die Terz des natürlichen Moll <code>3b</code>. Wähl mit <kbd>←</kbd> <kbd>→</kbd> eine Moll-Skala, um sie mit einfachen Zahlen zu spielen.',
-      footer: 'Tonal Pad ist Open Source unter der MIT-Lizenz. Es schreibt <a href="https://tonalscript.com">TonalScript</a>, eine Textsprache für Musik – öffne deine Schritte im <a href="https://app.tonalscript.com">TonalScript-Editor</a> für Noten, Wiedergabe und Export.',
+      footer: 'TonalPad ist Open Source unter der MIT-Lizenz. Es schreibt <a href="https://tonalscript.com">TonalScript</a>, eine Textsprache für Musik – öffne deine Schritte im <a href="https://app.tonalscript.com">TonalScript-Editor</a> für Noten, Wiedergabe und Export.',
     },
   };
 

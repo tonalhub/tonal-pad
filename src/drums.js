@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Tonal Pad — the drum pad: the TonalScript editor's twelve drum pads, written as <d> drum script.
+// TonalPad — the drum pad: the TonalScript editor's twelve drum pads, written as <d> drum script.
 (function (root) {
   'use strict';
 
