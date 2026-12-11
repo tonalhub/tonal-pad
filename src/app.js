@@ -137,8 +137,12 @@
     const tie = P.soundingBracket(text, state.key, notes);
     addStep({ text, notes: [...notes], beats: state.length, tie });
   }
-  /** A rest of the current step length: the Rest button, or 0 while step recording. */
-  function addRest() { addStep({ text: '0', notes: [], beats: state.length }); }
+  /** A rest of the current step length: the Rest button, or 0 while step recording.
+   *  A chord or drum still held is written first, so the rest comes after it. */
+  function addRest() {
+    if (state.mode === 'drums') commitDrums(); else finishGesture();
+    addStep({ text: '0', notes: [], beats: state.length });
+  }
   function addStep(step) {
     if (state.mode === 'drums') { drumSteps.push(step); renderSteps(); return; }
     if (!steps.length) stepsStart = stepsKey = state.key.name;
