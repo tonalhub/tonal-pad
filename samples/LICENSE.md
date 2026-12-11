@@ -7,7 +7,7 @@ The piano and General MIDI drum samples in this folder are rendered adaptations 
 
 ## Piano: `piano/`
 
-Bank 0, program 0 (Grand Piano). The upstream source identifies the piano as **Splendid Grand for AKAI S5000**, a close-miked Steinway Model D, with AKAI samples edited by **S. Christian Collins**; the upstream sample-source list states that the original AKAI samples are public domain. 16 root notes were rendered at velocity 90, keeping stereo, the original attack and the natural decay, and encoded as 44.1 kHz AAC. Details and output hashes: [piano/provenance-manifest.json](piano/provenance-manifest.json).
+Bank 0, program 0 (Grand Piano). The upstream source identifies the piano as **Splendid Grand for AKAI S5000**, a close-miked Steinway Model D, with AKAI samples edited by **S. Christian Collins**; the upstream sample-source list states that the original AKAI samples are public domain. 16 root notes were rendered at velocity 90, keeping stereo, the original attack and the natural decay, and encoded as 44.1 kHz AAC. Tonal Pad plays TonalScript's soft render of these files: the upper partials and the hammer attack are eased with filters and the result re-encoded; no other recording was used. Details and output hashes: [piano/provenance-manifest.json](piano/provenance-manifest.json).
 
 ## Drums: `drums/`
 
