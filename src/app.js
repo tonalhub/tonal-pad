@@ -137,6 +137,8 @@
     const tie = P.soundingBracket(text, state.key, notes);
     addStep({ text, notes: [...notes], beats: state.length, tie });
   }
+  /** A rest of the current step length: the Rest button, or 0 while step recording. */
+  function addRest() { addStep({ text: '0', notes: [], beats: state.length }); }
   function addStep(step) {
     if (state.mode === 'drums') { drumSteps.push(step); renderSteps(); return; }
     if (!steps.length) stepsStart = stepsKey = state.key.name;
@@ -392,6 +394,7 @@
     if (key.kind === 'scaleMode') { setScale(P.toggleScaleMode(state.scale)); return true; }
     if (key.kind === 'color') { setColor(state.colorLevel + key.step); return true; }
     if (key.kind === 'arpeggiator') { setArp(!state.arp); return true; }
+    if (key.kind === 'rest') { if (recording()) addRest(); return true; }
     if (key.kind === 'reset') { resetPlay(); return true; }
     if (key.kind === 'autoOctave') { setAutoOctave(!instrument.autoOctave); return true; }
     return false;
@@ -411,6 +414,10 @@
     if (event.code === 'Enter' && event.target && event.target.tagName === 'BUTTON') return;
     if (state.mode === 'drums') {
       if (event.key === 'Shift') { if (!drumMods.has('Shift')) modDown('Shift', '>', true); return; }
+      // 0: a rest on the drum row too, while step recording.
+      if (/^(?:Digit|Numpad)0$/.test(event.code) && !event.ctrlKey && !event.metaKey && !event.altKey) {
+        event.preventDefault(); if (!event.repeat && recording()) addRest(); return;
+      }
       const hit = P.drumKey(event);
       if (!hit) return;
       event.preventDefault();
@@ -776,7 +783,7 @@
     for (const b of document.querySelectorAll('[data-save-midi]')) b.addEventListener('click', saveMidi);
     for (const b of document.querySelectorAll('[data-open-editor]')) b.addEventListener('click', openEditor);
     for (const b of document.querySelectorAll('[data-length]')) b.addEventListener('click', () => setLength(Number(b.dataset.length)));
-    on('rest', 'click', () => addStep({ text: '0', notes: [], beats: state.length }));
+    on('rest', 'click', addRest);
     on('undo', 'click', removeStep);
     on('clear', 'click', () => {
       if (hasSteps() && !root.confirm('Clear all recorded steps, pads and drums?')) return;

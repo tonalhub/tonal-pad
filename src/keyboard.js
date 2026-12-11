@@ -11,7 +11,7 @@
 //   DD and SS compound while the first letter is held.
 // - 8 / 9: octave down / up. - / = (the keys right of 0) or b: semitone down / up (hold to shift, tap to stay).
 // - ← →: one of twelve scales for the degrees. ↑ ↓: chord color. m held: major ⇄ minor.
-//   Shift+M: the degrees between a major and a minor scale. 0: arpeggiator.
+//   Shift+M: the degrees between a major and a minor scale. 0: a rest while step recording. A: arpeggiator.
 (function (root) {
   'use strict';
   const H = root.TonalPad;
@@ -62,6 +62,7 @@
   function letterKey(letter, upper) {
     if (letter === 'B') return { kind: 'accidental', delta: -1 };
     if (letter === 'R') return { kind: 'reset' };
+    if (letter === 'A') return { kind: 'arpeggiator' };
     if (letter === 'O') return { kind: 'autoOctave' };
     if ('TSDN'.includes(letter)) return { kind: 'function', letter, minor: !upper };
     if (letter === 'P' || letter === 'G') return { kind: 'path', letter: upper ? letter : letter.toLowerCase() };
@@ -93,7 +94,8 @@
       const n = Number(digit[1]);
       if (n >= 1 && n <= 7) return { kind: 'degree', degree: n };
       if (n === 8 || n === 9) return { kind: 'octave', direction: n === 8 ? -1 : 1 };
-      return { kind: 'arpeggiator' };
+      // 0 is a rest, as in the script: while step recording it adds a rest step.
+      return { kind: 'rest' };
     }
     // By character: letters keep their case as typed (Shift or Caps Lock gives the capital).
     if (typed && /[A-Za-z]/.test(typed)) return letterKey(typed.toUpperCase(), typed !== typed.toLowerCase());
@@ -376,7 +378,7 @@
       cap: ['Period', 'Comma', 'Semicolon', 'Semicolon', 'Slash', 'Backslash'][i], capDe: ['Period', 'Comma', 'Period', 'Comma', 'Slash', 'Slash'][i] })),
       { code: 'PadQ', cap: 'Quote', key: "'", label: "'", title: "Minor seventh (')" + HOLD_OR_TAP }, { code: 'PadQQ', cap: 'Quote', key: '"', label: '"', title: 'Major seventh (")' + HOLD_OR_TAP }]
       .map(k => ({ ...k, tone: 'func' })),
-    [{ code: 'Digit0', key: '0', label: 'Arp', title: 'Arpeggiator on / off (0)' },
+    [{ code: 'KeyA', key: 'a', label: 'Arp', title: 'Arpeggiator on / off (a)' },
       { code: 'KeyM', key: 'm', label: 'm', title: 'Hold: the sounding chord major ⇄ minor (m)' },
       { code: 'KeyB', key: 'b', label: '♭', title: 'Flat, semitone down (- or b): hold to shift, tap to stay' }, { code: 'PadSharp', key: '#', label: '♯', title: 'Sharp, semitone up (=): hold to shift, tap to stay' },
       { code: 'Digit8', key: '8', label: '8 ↓', title: 'Octave down (8)' }, { code: 'Digit9', key: '9', label: '9 ↑', title: 'Octave up (9)' }].map(k => ({ ...k, tone: 'mod' })),

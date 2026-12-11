@@ -73,7 +73,9 @@ test('key mapping follows key position and case', () => {
   assert.deepEqual({ ...key('Minus', { key: '-' }) }, { kind: 'accidental', delta: -1 });
   assert.deepEqual({ ...key('Equal', { key: '=' }) }, { kind: 'accidental', delta: 1 });
   assert.deepEqual({ ...key('Equal', { shiftKey: true, key: '+' }) }, { kind: 'accidental', delta: 1 }, 'by position, Shift or not');
-  assert.deepEqual({ ...key('Digit0') }, { kind: 'arpeggiator' });
+  assert.deepEqual({ ...key('Digit0') }, { kind: 'rest' }, '0 is a rest, as in the script');
+  assert.deepEqual({ ...key('KeyA', { key: 'a' }) }, { kind: 'arpeggiator' });
+  assert.deepEqual({ ...key('KeyA', { key: 'A', shiftKey: true }) }, { kind: 'arpeggiator' });
   assert.equal(key('KeyQ'), undefined);
   assert.equal(key('Digit5', { metaKey: true }), undefined, 'browser shortcuts stay free');
 });
@@ -395,4 +397,5 @@ test('screen text: language choice and complete Korean and German tables', () =>
 test('the fifth pad row reads Arp, m, flat, sharp, octave down, octave up; the scale switch is M ⇄ m', () => {
   assert.equal(JSON.stringify(P.PAD_ROWS[4].map(k => k.label)), JSON.stringify(['Arp', 'm', '♭', '♯', '8 ↓', '9 ↑']));
   assert.equal(P.PAD_ROWS[5][1].label, 'M ⇄ m');
+  assert.equal(P.PAD_ROWS[4][0].code, 'KeyA', 'the Arp pad stands for the A key');
 });

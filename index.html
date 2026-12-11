@@ -331,7 +331,7 @@ html:lang(ko) body{word-break:keep-all}
         <div class="cap k-degree" data-code="Digit7"><b>7</b><small>degree</small></div>
         <div class="cap " data-code="Digit8"><b>8</b><small>octave ↓</small></div>
         <div class="cap " data-code="Digit9"><b>9</b><small>octave ↑</small></div>
-        <div class="cap " data-code="Digit0"><b>0</b><small>arpeggio</small></div>
+        <div class="cap " data-code="Digit0"><b>0</b><small>rest</small></div>
         <div class="cap k-acc" data-code="Minus"><b>ß</b><small>♭ flat</small></div>
         <div class="cap k-acc" data-code="Equal"><b>´</b><small>♯ sharp</small></div>
         <div class="cap blank w18"><b>⌫</b></div>
@@ -354,7 +354,7 @@ html:lang(ko) body{word-break:keep-all}
       </div>
       <div class="kb-row">
         <div class="cap blank w18"><b>Caps</b></div>
-        <div class="cap blank"><b>A</b></div>
+        <div class="cap" data-code="KeyA"><b>A</b><small>arpeggio</small></div>
         <div class="cap k-func" data-code="KeyS"><b>S</b><small>sub&shy;dominant</small></div>
         <div class="cap k-func" data-code="KeyD"><b>D</b><small>dominant</small></div>
         <div class="cap blank"><b>F</b></div>
@@ -407,7 +407,7 @@ html:lang(ko) body{word-break:keep-all}
         <div class="cap k-degree" data-code="Digit7"><b>7</b><small>degree</small></div>
         <div class="cap" data-code="Digit8"><b>8</b><small>octave ↓</small></div>
         <div class="cap" data-code="Digit9"><b>9</b><small>octave ↑</small></div>
-        <div class="cap" data-code="Digit0"><b>0</b><small>arpeggio</small></div>
+        <div class="cap" data-code="Digit0"><b>0</b><small>rest</small></div>
         <div class="cap k-acc" data-code="Minus"><b>-</b><small>♭ flat</small></div><div class="cap k-acc" data-code="Equal"><b>=</b><small>♯ sharp</small></div>
         <div class="cap blank w18"><b>⌫</b><small></small></div>
       </div>
@@ -424,7 +424,7 @@ html:lang(ko) body{word-break:keep-all}
       </div>
       <div class="kb-row">
         <div class="cap blank w18"><b>Caps</b></div>
-        <div class="cap blank"><b>A</b></div>
+        <div class="cap" data-code="KeyA"><b>A</b><small>arpeggio</small></div>
         <div class="cap k-func" data-code="KeyS"><b>S</b><small>sub&shy;dominant</small></div>
         <div class="cap k-func" data-code="KeyD"><b>D</b><small>dominant</small></div>
         <div class="cap blank"><b>F</b></div>
@@ -614,6 +614,7 @@ html:lang(ko) body{word-break:keep-all}
       <tr><td data-i18n="k5"><kbd>Shift</kbd>+<kbd>V</kbd> then <kbd>Shift</kbd>+<kbd>D</kbd></td><td data-i18n="h5">The diminished seventh on the leading tone (<code>Dvv</code>, vii°⁷).</td></tr>
       <tr><td><kbd>-</kbd> / <kbd>=</kbd></td><td data-i18n="h6">Flat / sharp, a semitone down / up: hold to shift, tap with nothing held to stay there. <kbd>b</kbd> also lowers. On every keyboard layout these are the two keys right of <kbd>0</kbd>; <kbd>Shift</kbd>+<kbd>3</kbd> stays degree 3.</td></tr>
       <tr><td>Any keyboard</td><td data-i18n="h7">The number row and the two keys right of <kbd>0</kbd> work by position; every other key by the character printed on it. A figure that your layout has only on the number row also works from its US position: on a German keyboard <kbd>Shift</kbd>+<kbd>Ä</kbd> gives <kbd>"</kbd>, the <kbd>-</kbd> key <kbd>/</kbd> and <kbd>Shift</kbd>+<kbd>-</kbd> <kbd>\</kbd>, and the <kbd>#</kbd> key is ♯; on a UK keyboard <kbd>Shift</kbd>+<kbd>'</kbd> gives <kbd>"</kbd> and <kbd>#</kbd> is ♯.</td></tr>
+      <tr><td><kbd>0</kbd> / <kbd>a</kbd></td><td data-i18n="h11"><kbd>0</kbd> is a rest, as in the script: while step recording it adds a rest of the current step length, like the <b>Rest</b> button. <kbd>a</kbd> turns the arpeggiator on and off.</td></tr>
       <tr><td><kbd>o</kbd></td><td data-i18n="h8">Smart octave on / off: each degree sounds in the octave nearest the note before, so a melody never jumps. It starts on; the Octave chip shows <b>auto</b> while it is on.</td></tr>
       <tr><td><kbd>r</kbd></td><td data-i18n="h9">Reset: octave, ♭ / ♯, scale and color back to the start, and the <kbd>p</kbd> <kbd>g</kbd> <kbd>v</kbd> <kbd>'</kbd> <kbd>"</kbd> selectors and bass figures off. The arpeggiator and the sustain pedal stay as they are.</td></tr>
       <tr><td><kbd>Space</kbd></td><td data-i18n="h10">Sustain pedal, like <kbd>-</kbd> / <kbd>=</kbd>: hold it over notes to sustain while held, or tap it with nothing held to keep it on (tap again for off). Released notes ring on until the pedal lifts. MIDI out sends the pedal as CC64, so a DAW records it.</td></tr>
@@ -634,14 +635,14 @@ html:lang(ko) body{word-break:keep-all}
   playback and export.
 </footer>
 </main>
-<script src="src/harmony.js?v=33"></script>
-<script src="src/analysis.js?v=33"></script>
-<script src="src/voicing.js?v=33"></script>
-<script src="src/recorder.js?v=33"></script>
-<script src="src/keyboard.js?v=33"></script>
-<script src="src/sound.js?v=33"></script>
-<script src="src/drums.js?v=33"></script>
-<script src="src/i18n.js?v=33"></script>
-<script src="src/app.js?v=33"></script>
+<script src="src/harmony.js?v=34"></script>
+<script src="src/analysis.js?v=34"></script>
+<script src="src/voicing.js?v=34"></script>
+<script src="src/recorder.js?v=34"></script>
+<script src="src/keyboard.js?v=34"></script>
+<script src="src/sound.js?v=34"></script>
+<script src="src/drums.js?v=34"></script>
+<script src="src/i18n.js?v=34"></script>
+<script src="src/app.js?v=34"></script>
 </body>
 </html>
