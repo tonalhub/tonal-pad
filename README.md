@@ -215,10 +215,10 @@ tambourine. Choose **Chords** to go back.
 
 ```tonalscript
 # TonalPad sketch
-<tempo=120> <4/4> <1=C>
+<tempo=100> <4/4> <1=C>
 <1> T- S- | D- T- |
 <drum>
-<d> [kc]_ 0__ x_ k__ s_ 0__ [kx]_ 0__ x_ k__ o__ | 0_ [sx]__
+<d> [kx]_ x_ [Sx]_ x_ [kx]_ x_ [Sx]_ x_ | [kx]_ x_ [Sx]_ s̶_ [kc]_ s̸_ [Sr̸]_ x̶_ |
 ```
 
 A drum hit does not ring on, so a step that runs over a bar line keeps its hit and fills the rest with rests.
