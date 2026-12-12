@@ -365,19 +365,21 @@
     : 'mark' in k ? k.mark : 'delta' in k ? k.delta : 'direction' in k ? k.direction : 'step' in k ? k.step : '');
 
   const HOLD_OR_TAP = ' — hold with a chord (either order), or tap to keep it on';
-  /** The on-screen pads: the same keys as the computer keyboard, in the order a chord is written. */
+  /** The on-screen pads: the same keys as the computer keyboard, in the order a chord is written.
+   *  Three playing rows of eight (degrees + smart octave, major + ", minor + '), then six bass figures. */
   const PAD_ROWS = [
-    [1, 2, 3, 4, 5, 6, 7].map(n => ({ code: 'Digit' + n, key: String(n), label: String(n), title: 'Degree ' + n + ' — the top note while held', tone: 'degree' })),
+    [...[1, 2, 3, 4, 5, 6, 7].map(n => ({ code: 'Digit' + n, key: String(n), label: String(n), title: 'Degree ' + n + ' — the top note while held', tone: 'degree' })),
+      { code: 'KeyO', key: 'o', label: 'o', title: 'Smart octave on / off (o)', tone: 'mod' }],
     [['T', 'Tonic, major'], ['S', 'Subdominant, major'], ['D', 'Dominant, major'], ['N', 'Semitone up, major'],
       ['P', 'Relation P' + HOLD_OR_TAP], ['G', 'Relation G' + HOLD_OR_TAP], ['V', 'Fully diminished' + HOLD_OR_TAP]]
-      .map(([l, t], i) => ({ code: 'Key' + l, cap: i > 3 ? 'Key' + l : undefined, key: l, label: l, title: t + ' (Shift+' + l + ')', shift: true, tone: 'func' })),
+      .map(([l, t], i) => ({ code: 'Key' + l, cap: i > 3 ? 'Key' + l : undefined, key: l, label: l, title: t + ' (Shift+' + l + ')', shift: true, tone: 'func' }))
+      .concat({ code: 'PadQQ', cap: 'Quote', key: '"', label: '"', title: 'Major seventh (")' + HOLD_OR_TAP, tone: 'func' }),
     [['t', 'Tonic, minor'], ['s', 'Subdominant, minor'], ['d', 'Dominant, minor'], ['n', 'Semitone up, minor'],
       ['p', 'Relation p' + HOLD_OR_TAP], ['g', 'Relation g' + HOLD_OR_TAP], ['v', 'Diminished' + HOLD_OR_TAP]]
-      .map(([l, t], i) => ({ code: 'Key' + l.toUpperCase(), cap: i > 3 ? 'Key' + l.toUpperCase() : undefined, key: l, label: l, title: t + ' (' + l + ')', tone: 'func' })),
-    [...['.', ',', ':', ';', '/', '\\'].map((f, i) => ({ code: 'PadFig' + i, key: f, label: f, title: 'Bass: ' + ['root', 'third', 'fifth', 'seventh', 'second', 'fourth'][i] + ' (' + f + ')' + HOLD_OR_TAP,
-      cap: ['Period', 'Comma', 'Semicolon', 'Semicolon', 'Slash', 'Backslash'][i], capDe: ['Period', 'Comma', 'Period', 'Comma', 'Slash', 'Slash'][i] })),
-      { code: 'PadQ', cap: 'Quote', key: "'", label: "'", title: "Minor seventh (')" + HOLD_OR_TAP }, { code: 'PadQQ', cap: 'Quote', key: '"', label: '"', title: 'Major seventh (")' + HOLD_OR_TAP }]
-      .map(k => ({ ...k, tone: 'func' })),
+      .map(([l, t], i) => ({ code: 'Key' + l.toUpperCase(), cap: i > 3 ? 'Key' + l.toUpperCase() : undefined, key: l, label: l, title: t + ' (' + l + ')', tone: 'func' }))
+      .concat({ code: 'PadQ', cap: 'Quote', key: "'", label: "'", title: "Minor seventh (')" + HOLD_OR_TAP, tone: 'func' }),
+    ['.', ',', ':', ';', '/', '\\'].map((f, i) => ({ code: 'PadFig' + i, key: f, label: f, title: 'Bass: ' + ['root', 'third', 'fifth', 'seventh', 'second', 'fourth'][i] + ' (' + f + ')' + HOLD_OR_TAP,
+      cap: ['Period', 'Comma', 'Semicolon', 'Semicolon', 'Slash', 'Backslash'][i], capDe: ['Period', 'Comma', 'Period', 'Comma', 'Slash', 'Slash'][i], tone: 'func' })),
     [{ code: 'KeyA', key: 'a', label: 'Arp', title: 'Arpeggiator on / off (a)' },
       { code: 'KeyM', key: 'm', label: 'm', title: 'Hold: the sounding chord major ⇄ minor (m)' },
       { code: 'KeyB', key: 'b', label: '♭', title: 'Flat, semitone down (- or b): hold to shift, tap to stay' }, { code: 'PadSharp', key: '#', label: '♯', title: 'Sharp, semitone up (=): hold to shift, tap to stay' },
