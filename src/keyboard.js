@@ -366,10 +366,10 @@
 
   const HOLD_OR_TAP = ' — hold with a chord (either order), or tap to keep it on';
   /** The on-screen pads: the same keys as the computer keyboard, in the order a chord is written.
-   *  Three playing rows of eight (degrees + smart octave, major + ", minor + '), then six bass figures. */
+   *  Three playing rows of eight (degrees + smart octave Oct↕, major + ", minor + '), then six bass figures. */
   const PAD_ROWS = [
     [...[1, 2, 3, 4, 5, 6, 7].map(n => ({ code: 'Digit' + n, key: String(n), label: String(n), title: 'Degree ' + n + ' — the top note while held', tone: 'degree' })),
-      { code: 'KeyO', key: 'o', label: 'o', title: 'Smart octave on / off (o)', tone: 'mod' }],
+      { code: 'KeyO', key: 'o', label: 'Oct↕', title: 'Smart octave on / off (o)', tone: 'mod' }],
     [['T', 'Tonic, major'], ['S', 'Subdominant, major'], ['D', 'Dominant, major'], ['N', 'Semitone up, major'],
       ['P', 'Relation P' + HOLD_OR_TAP], ['G', 'Relation G' + HOLD_OR_TAP], ['V', 'Fully diminished' + HOLD_OR_TAP]]
       .map(([l, t], i) => ({ code: 'Key' + l, cap: i > 3 ? 'Key' + l : undefined, key: l, label: l, title: t + ' (Shift+' + l + ')', shift: true, tone: 'func' }))

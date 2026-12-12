@@ -399,7 +399,7 @@ test('the fifth pad row reads Arp, m, flat, sharp, octave down, octave up; the s
   assert.equal(P.PAD_ROWS[5][1].label, 'M ⇄ m');
   assert.equal(P.PAD_ROWS[4][0].code, 'KeyA', 'the Arp pad stands for the A key');
   assert.equal(JSON.stringify(P.PAD_ROWS.slice(0, 4).map(r => r.map(k => k.label).join(' '))),
-    JSON.stringify(['1 2 3 4 5 6 7 o', 'T S D N P G V "', "t s d n p g v '", '. , : ; / \\']), 'symmetric layout: three rows of eight, six figures');
+    JSON.stringify(['1 2 3 4 5 6 7 Oct↕', 'T S D N P G V "', "t s d n p g v '", '. , : ; / \\']), 'symmetric layout: three rows of eight, six figures');
   assert.equal(P.keySignature(P.padKey(P.PAD_ROWS[0][7])), 'autoOctave:', 'the o pad toggles smart octave');
   assert.equal(P.keySignature(P.padKey(P.PAD_ROWS[1][7])), 'seventh:"');
   assert.equal(P.keySignature(P.padKey(P.PAD_ROWS[2][7])), "seventh:'");
