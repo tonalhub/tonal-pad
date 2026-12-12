@@ -416,4 +416,7 @@ test('♯ / ♭: shift while a degree is held, tap alone to fix or clear, never 
   k.up('Equal'); assert.equal(k.alter, 0, 'and lets go back'); k.up('Digit3');
   tap('Equal', sharp); k.down('Digit3', key('Digit3')); k.down('Equal', sharp); assert.equal(k.alter, 1, 'no double sharp');
   k.up('Equal'); assert.equal(k.alter, 1, 'the fixed ♯ stays'); k.up('Digit3');
+  tap('Equal', sharp); assert.equal(k.alter, 0);
+  k.down('Equal', sharp); k.down('Digit4', key('Digit4')); assert.equal(k.alter, 1, '♯ pressed first, then a degree: shifts');
+  k.up('Digit4'); k.up('Equal'); assert.equal(k.alter, 0, 'and is not fixed, since a note was played');
 });

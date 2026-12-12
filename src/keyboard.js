@@ -246,14 +246,9 @@
       }
       if (key.kind === 'accidental') {
         if (this.modifiers.has(code)) return [];
-        // With nothing held a tap fixes ♯ (or ♭) and a second tap clears it; the other one replaces it.
-        if (this.idle) {
-          this.baseAlter = this.baseAlter === key.delta ? 0 : key.delta;
-          this.modifiers.set(code, { kind: 'accidental', amount: 0 });
-          return this.retuneAll();
-        }
-        // With a degree held it shifts while pressed and lets go back; over a fixed ♯ (♭) the same key does nothing.
-        this.modifiers.set(code, { kind: 'accidental', amount: this.baseAlter === key.delta ? 0 : key.delta });
+        // While pressed it shifts, in either order with a degree; over a fixed ♯ (♭) the same key does nothing.
+        // Released without playing anything (a tap), it fixes ♯ / ♭, clears it, or replaces the other one.
+        this.modifiers.set(code, { kind: 'accidental', delta: key.delta, amount: this.baseAlter === key.delta ? 0 : key.delta, used: !this.idle });
         return this.retuneAll();
       }
       if (key.kind === 'degree') {
@@ -334,6 +329,10 @@
       const modifier = this.modifiers.get(code);
       if (modifier) {
         this.modifiers.delete(code);
+        if (modifier.kind === 'accidental' && !modifier.used) {
+          this.baseAlter = this.baseAlter === modifier.delta ? 0 : modifier.delta;
+          return this.retuneAll();
+        }
         // A held ♯ / ♭ springs back; a fixed one stays until it is tapped again.
         return modifier.amount ? this.retuneAll() : [];
       }
