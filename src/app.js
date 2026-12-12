@@ -835,7 +835,6 @@
       if (!win) notice('The browser blocked the mini window. Allow pop-ups for this page, or add ?mini to the address.');
     };
     on('mini-open', 'click', openMini);
-    on('mini-open-2', 'click', openMini);
     on('demo', 'click', demo);
     on('mini-full', 'click', () => {
       const url = new URL(root.location.href);
