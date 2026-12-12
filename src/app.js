@@ -239,6 +239,7 @@
   function setMode(mode) {
     if (mode === state.mode) return;
     releaseAll();
+    stopDemo();
     state.mode = mode;
     if (mode === 'drums' && synth.ctx) synth.drums.load(synth.ctx);
     $('played').textContent = '–';
@@ -331,12 +332,32 @@
   // --- Demo: a short progression through the same sound, MIDI out and labels -----
   // I vi ii⁶ V⁷ | I II⁶ vii°⁷ V I, in the current key and voicing.
   const DEMO = [['19T.', 2], ['19Tp.', 2], ['4Sp,', 2], ["4D'.", 2], ['19T.', 2], ['6DD,', 1], ['4Dvv.', 1], ['5D.', 2], ['3T.', 4]];
+  // The drum pad's demo at 120: crash and kick on one, a syncopated kick and snare, the open hi-hat into the next bar.
+  const DRUM_DEMO = [[0, 'kc'], [0.75, 'x'], [1.25, 'k'], [1.5, 's'], [2.25, 'kx'], [3, 'x'], [3.5, 'k'], [3.75, 'o'], [4.5, 'sx'], [4.75, '']];
   let demoTimer, demoNotes = [];
   function demo() {
     if (demoTimer !== undefined) { stopDemo(); return; }
     start(); stopPlay();
     let i = 0;
     $('demo').textContent = tr('■ Stop demo');
+    if (state.mode === 'drums') {
+      const beatMs = 60000 / 120;
+      const nextHit = () => {
+        const [at, letters] = DRUM_DEMO[i++];
+        if (!letters) { stopDemo(); return; }
+        const strikes = [...letters].map(l => P.drumStrike(P.DRUM_KIT.find(d => d.letter === l), '', false, midi.velocity));
+        for (const strike of strikes) {
+          if (synthOn) drumSynth.hit(strike.midi, strike.velocity);
+          if (midi.ready) { midi.send([0x90 | P.DRUM_CHANNEL, strike.midi, strike.velocity]); setTimeout(() => midi.send([0x80 | P.DRUM_CHANNEL, strike.midi, 0]), 100); }
+          const pad = document.querySelector('#drum-pads .pad[data-digit="' + strike.digit + '"]');
+          if (pad) { pad.classList.add('active'); setTimeout(() => pad.classList.remove('active'), 110); }
+        }
+        showDrums(strikes);
+        demoTimer = setTimeout(nextHit, (DRUM_DEMO[i][0] - at) * beatMs);
+      };
+      nextHit();
+      return;
+    }
     const next = () => {
       router.off(demoNotes); demoNotes = [];
       if (i >= DEMO.length) { stopDemo(); return; }
