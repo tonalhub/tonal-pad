@@ -394,13 +394,26 @@ test('screen text: language choice and complete Korean and German tables', () =>
   assert.equal(L.title('ko', 'Accent (> Shift) — hold while striking, or tap to latch'), '악센트 (> Shift) — 치는 동안 누름 또는 탭하면 유지');
 });
 
-test('the fifth pad row reads Arp, m, flat, sharp, octave down, octave up; the scale switch is M ⇄ m', () => {
+test('the fifth pad row reads Arp, m, flat, sharp, octave down, octave up; the scale switch shows ∆ (major) or ∇ (minor)', () => {
   assert.equal(JSON.stringify(P.PAD_ROWS[4].map(k => k.label)), JSON.stringify(['Arp', 'm', '♭', '♯', '8 ↓', '9 ↑']));
-  assert.equal(P.PAD_ROWS[5][1].label, 'M ⇄ m');
+  assert.equal(P.PAD_ROWS[5][1].label, '∆');
   assert.equal(P.PAD_ROWS[4][0].code, 'KeyA', 'the Arp pad stands for the A key');
   assert.equal(JSON.stringify(P.PAD_ROWS.slice(0, 4).map(r => r.map(k => k.label).join(' '))),
     JSON.stringify(['1 2 3 4 5 6 7 Oct', 'T S D N P G V "', "t s d n p g v '", '. , : ; / \\']), 'symmetric layout: three rows of eight, six figures');
   assert.equal(P.keySignature(P.padKey(P.PAD_ROWS[0][7])), 'autoOctave:', 'the o pad toggles smart octave');
   assert.equal(P.keySignature(P.padKey(P.PAD_ROWS[1][7])), 'seventh:"');
   assert.equal(P.keySignature(P.padKey(P.PAD_ROWS[2][7])), "seventh:'");
+});
+
+test('♯ / ♭: shift while a degree is held, tap alone to fix or clear, never doubled', () => {
+  const k = newInstrument(), sharp = key('Equal', { key: '=' }), flat = key('Minus', { key: '-' });
+  const tap = (code, k2) => { k.down(code, k2); k.up(code); };
+  tap('Equal', sharp); assert.equal(k.alter, 1, 'a tap with nothing held fixes ♯');
+  tap('Equal', sharp); assert.equal(k.alter, 0, 'a second tap clears it');
+  tap('Equal', sharp); tap('Minus', flat); assert.equal(k.alter, -1, '♭ after a fixed ♯ replaces it');
+  tap('Minus', flat); assert.equal(k.alter, 0);
+  k.down('Digit3', key('Digit3')); k.down('Equal', sharp); assert.equal(k.alter, 1, 'held with a degree: shifts');
+  k.up('Equal'); assert.equal(k.alter, 0, 'and lets go back'); k.up('Digit3');
+  tap('Equal', sharp); k.down('Digit3', key('Digit3')); k.down('Equal', sharp); assert.equal(k.alter, 1, 'no double sharp');
+  k.up('Equal'); assert.equal(k.alter, 1, 'the fixed ♯ stays'); k.up('Digit3');
 });

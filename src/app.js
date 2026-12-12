@@ -356,7 +356,12 @@
   }
 
   // --- Modes -----------------------------------------------------------------
-  function setScale(id) { state.scale = id; apply(instrument.setScale(P.SCALES.find(s => s.id === id).alters)); }
+  function setScale(id) { state.scale = id; apply(instrument.setScale(P.SCALES.find(s => s.id === id).alters)); renderScaleMode(); }
+  /** The major ⇄ minor pad shows the scale it is on: ∆ major, ∇ minor (the hollow signs, as in C∆). */
+  function renderScaleMode() {
+    const minor = P.SCALES.find(s => s.id === state.scale)?.alters[2] < 0;
+    for (const b of document.querySelectorAll('[data-signature="scaleMode:"]')) b.textContent = minor ? '∇' : '∆';
+  }
   /** r / Reset: octave, ♭ / ♯, scale, color and latched selectors back to their start. */
   function resetPlay() {
     state.scale = state.key.minor ? 'Aeo' : 'Ion';
@@ -631,6 +636,9 @@
     if (state.arp) lit.add('arpeggiator:');
     if (pedal.latched) lit.add('pedal:');
     if (instrument.autoOctave) lit.add('autoOctave:');
+    // A fixed ♯ or ♭ stays lit until it is tapped again.
+    if (instrument.baseAlter) lit.add(P.keySignature({ kind: 'accidental', delta: instrument.baseAlter }));
+    renderScaleMode();
     const codes = new Set(pressed.keys()), de = document.body.classList.contains('kb-de');
     if (instrument.autoOctave && state.mode === 'chords') codes.add('KeyO');
     for (const b of padButtons) {

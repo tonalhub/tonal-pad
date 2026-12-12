@@ -147,7 +147,8 @@
     get figureShift() { return this.figure; }
     sum(kind) { let v = 0; for (const m of this.modifiers.values()) if (m.kind === kind) v += m.amount; return v; }
     get octave() { return clamp(this.baseOctave + this.sum('octave'), -3, 3); }
-    get alter() { return clamp(this.baseAlter + this.sum('accidental'), -2, 2); }
+    // ♯ and ♭ move by one semitone at most: no double sharps or flats from the keys.
+    get alter() { return clamp(this.baseAlter + this.sum('accidental'), -1, 1); }
     get idle() { return !this.held.size; }
     get sounding() { return [...new Set([...this.held.values()].flatMap(h => h.notes))].sort((a, b) => a - b); }
 
@@ -245,7 +246,14 @@
       }
       if (key.kind === 'accidental') {
         if (this.modifiers.has(code)) return [];
-        this.modifiers.set(code, { kind: 'accidental', amount: key.delta, used: !this.idle });
+        // With nothing held a tap fixes ♯ (or ♭) and a second tap clears it; the other one replaces it.
+        if (this.idle) {
+          this.baseAlter = this.baseAlter === key.delta ? 0 : key.delta;
+          this.modifiers.set(code, { kind: 'accidental', amount: 0 });
+          return this.retuneAll();
+        }
+        // With a degree held it shifts while pressed and lets go back; over a fixed ♯ (♭) the same key does nothing.
+        this.modifiers.set(code, { kind: 'accidental', amount: this.baseAlter === key.delta ? 0 : key.delta });
         return this.retuneAll();
       }
       if (key.kind === 'degree') {
@@ -326,9 +334,8 @@
       const modifier = this.modifiers.get(code);
       if (modifier) {
         this.modifiers.delete(code);
-        // A tap with nothing played moves the keyboard semitone; a held key springs back.
-        if (!modifier.used) { this.baseAlter = clamp(this.baseAlter + modifier.amount, -2, 2); return []; }
-        return this.retuneAll();
+        // A held ♯ / ♭ springs back; a fixed one stays until it is tapped again.
+        return modifier.amount ? this.retuneAll() : [];
       }
       if (this.held.delete(code)) { if (this.target === code) this.target = undefined; return [{ type: 'off', id: code }]; }
       return [];
@@ -387,7 +394,7 @@
     // Like a Mac keyboard's bottom row: a wide Space (sustain) in the middle, the arrows on the right
     // with Color ▴ stacked over Color ▾ between ◂ Scale and Scale ▸.
     [{ code: 'KeyR', key: 'r', label: 'Reset', title: 'Reset octave, ♭ / ♯, scale, color and the p g v \' " selectors (r)' },
-      { code: 'KeyM', key: 'M', label: 'M ⇄ m', title: 'Degrees 1–7: major scale ⇄ minor scale (Shift+M)', shift: true },
+      { code: 'KeyM', key: 'M', label: '∆', title: 'Degrees 1–7: major scale ⇄ minor scale (Shift+M)', shift: true },
       { code: 'Space', key: ' ', label: 'Sustain', title: 'Sustain pedal (Space): hold to sustain, or tap with nothing held to keep it on', pedal: true },
       { code: 'ArrowLeft', key: 'ArrowLeft', label: '◂ Scale', title: 'Previous scale (←)' },
       { code: 'ArrowUp', key: 'ArrowUp', label: 'Color ▴', title: 'Chord color up: sus4, sus2, aug (↑)' }, { code: 'ArrowDown', key: 'ArrowDown', label: 'Color ▾', title: 'Chord color down: drop 2, drop 3 (↓)' },
