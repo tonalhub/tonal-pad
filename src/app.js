@@ -739,7 +739,7 @@
   function openEditor() {
     if (!hasSteps()) { notice('Record some steps first.'); return; }
     // The editor opens #start=… as an editable copy with notation, playback and export.
-    root.open(EDITOR + '#start=' + encodeURIComponent(scriptText()), '_blank', 'noopener');
+    root.open(EDITOR + '?lang=' + lang + '#start=' + encodeURIComponent(scriptText()), '_blank', 'noopener');
   }
 
   // --- Controls --------------------------------------------------------------
