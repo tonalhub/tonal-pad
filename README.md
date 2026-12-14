@@ -30,7 +30,7 @@ and the pad builds the chord in whatever key you are in.
 | `t` `s` `d` | The same functions as minor chords | Cm, Fm, Gm |
 | `P` / `p` | *Parallele*: the relative chord, as in `Tp` | `Tp` = Am |
 | `G` / `g` | *Gegenklang*: the counter chord, as in `Tg` | `Tg` = Em |
-| `D` after a function | Its dominant, as in `DD`, the double dominant | `DD` = D |
+| `SP` / `dP` | The double dominant and the subdominant's subdominant (`DD` and `SS` are script grammar, not pad keys) | `SP` = D, `dP` = B♭ |
 | `N` / `n` | A semitone up: the Neapolitan chord | `N` = D♭ |
 | `v` / `V` | Diminished / fully diminished seventh | `Dv` = B°, `Dvv` = B°⁷ |
 
@@ -52,7 +52,7 @@ The Roman numeral and chord symbol are shown beside the function, so you can rea
   other key by the character printed on it (`;` and `:` are `Shift`+`,` and `Shift`+`.` on a German keyboard). A
   figure that a layout has only on the number row also works from the US position: on a German keyboard `Shift`+`Ä` gives `"`,
   the `-` key `/` and `Shift`+`-` `\`, and the `#` key is ♯; on a UK keyboard `Shift`+`'` gives `"` and `#` is ♯. **Keys at a glance** draws both guides: US (also Korean keyboards, which share the US keys) and German QWERTZ; it picks German for a German browser or keyboard and remembers your choice.
-- Real harmony, not chord presets: German function theory (`T S D`), relations (`Tp`, `DD`), sevenths, inversions,
+- Real harmony, not chord presets: German function theory (`T S D`), relations (`Tp`, `SP`), sevenths, inversions,
   diminished chords, suspensions and drop voicings, the same way TonalScript writes them.
 
 ## Try it
@@ -66,7 +66,7 @@ it make sound, then play:
 | `Shift`+`T` | C major chord | `T` |
 | hold `5`, then `Shift`+`D` | G major chord with G on top | `5D` |
 | hold `Shift`+`D`, press `'` | G7 | `D'` |
-| hold `Shift`+`D`, tap the on-screen **D** pad | D major, the dominant of the dominant | `DD` |
+| hold `Shift`+`S`, press `Shift`+`P` | D major, the dominant of the dominant | `SP` |
 | `Shift`+`T` with `p`, in either order | A minor, the relative of C | `Tp` |
 | hold `Shift`+`T`, press `,` | C major with E in the bass | `T,` |
 

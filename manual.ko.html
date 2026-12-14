@@ -95,7 +95,7 @@ footer{margin-top:3rem;color:var(--muted);font-size:.85rem}
 <tr><th><kbd>n</kbd> <kbd>N</kbd></th><td><i>Neapolitaner</i><br>나폴리 화음</td><td>반음 위의 화음</td><td><code>N</code> D♭, <code>SN</code> G♭</td></tr>
 <tr><th><kbd>v</kbd> <kbd>V</kbd></th><td><i>verkürzt</i><br>근음 생략</td><td>근음을 뺀 기능, 곧 3음 위의 감3화음입니다. <kbd>V</kbd>는 감7화음 전체를 냅니다.</td><td><code>Dv</code> B°, <code>Dvv</code> B°⁷</td></tr>
 </tbody></table></div>
-<p><b>겹글자</b>는 기능에 기능을 적용합니다. <code>DD</code>는 도미넌트의 도미넌트(C에서 D장화음), <code>SS</code>는 서브도미넌트의 서브도미넌트(B♭)입니다. 키보드에서는 첫 글자를 누른 채 다음 글자를 누릅니다. <kbd>Shift</kbd>+<kbd>S</kbd>를 누른 채 <kbd>Shift</kbd>+<kbd>N</kbd>을 누르면 <code>SN</code>입니다. <code>DD</code>처럼 같은 글자를 겹칠 때는 <kbd>Shift</kbd>+<kbd>D</kbd>를 누른 채 화면의 <b>D</b> 패드를 누릅니다.</p>
+<p><b>두 글자 경로</b>는 기능에 관계를 붙입니다. 패드에는 겹글자가 없습니다. <code>DD</code>와 <code>SS</code>는 TonalScript 스크립트 문법입니다. 패드에서는 같은 화음을 <code>SP</code>(D장화음, 도미넌트의 도미넌트, C에서 II)와 <code>dP</code>(B♭, 서브도미넌트의 서브도미넌트, ♭VII)로 칩니다. 첫 글자를 누른 채 다음 글자를 누릅니다. <kbd>Shift</kbd>+<kbd>S</kbd>를 누른 채 <kbd>Shift</kbd>+<kbd>P</kbd>를 누르면 <code>SP</code>, <kbd>D</kbd>를 누른 채 <kbd>Shift</kbd>+<kbd>P</kbd>를 누르면 <code>dP</code>, <kbd>Shift</kbd>+<kbd>S</kbd>를 누른 채 <kbd>Shift</kbd>+<kbd>N</kbd>을 누르면 <code>SN</code>입니다.</p>
 
 <h2 id="layers">3. 화음의 세 층</h2>
 <p>토널패드의 화음은 세 가지를 TonalScript 표기 순서대로 정합니다. 최고음, 기능, 베이스입니다. 각각 키보드의 줄이 따로 있습니다.</p>
@@ -103,7 +103,7 @@ footer{margin-top:3rem;color:var(--muted);font-size:.85rem}
 <thead><tr><th>층</th><th>키</th><th>예</th></tr></thead>
 <tbody>
 <tr><th>최고음</th><td>숫자 줄 <kbd>1</kbd>–<kbd>7</kbd></td><td><code>5D</code>: D가 맨 위에 오는 G장화음</td></tr>
-<tr><th>기능</th><td>글자 줄: <kbd>T</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>N</kbd>과 <kbd>p</kbd> <kbd>g</kbd> <kbd>v</kbd></td><td><code>Tp</code>, <code>DD</code>, <code>Dvv</code></td></tr>
+<tr><th>기능</th><td>글자 줄: <kbd>T</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>N</kbd>과 <kbd>p</kbd> <kbd>g</kbd> <kbd>v</kbd></td><td><code>Tp</code>, <code>SP</code>, <code>Dvv</code></td></tr>
 <tr><th>7음</th><td><kbd>'</kbd> 단7도, <kbd>"</kbd> 장7도</td><td><code>D'</code> G7, <code>T"</code> Cmaj7</td></tr>
 <tr><th>베이스</th><td><kbd>.</kbd> 근음, <kbd>,</kbd> 3음, <kbd>:</kbd> 5음, <kbd>;</kbd> 7음, <kbd>/</kbd> 2도, <kbd>\</kbd> 4도</td><td><code>D',</code> G7/B, V⁶₅</td></tr>
 </tbody></table></div>
@@ -120,7 +120,7 @@ footer{margin-top:3rem;color:var(--muted);font-size:.85rem}
 <tbody>
 <tr><th>C</th><td><code>T</code> <span class="ch">C</span> <span class="ro">I</span></td><td><code>t</code> <span class="ch">Cm</span> <span class="ro">i</span></td><td><code>tv</code> <span class="ch">C°</span> <span class="ro">i°</span></td></tr>
 <tr><th>C♯ / D♭</th><td><code>N</code> <span class="ch">D♭</span> <span class="ro">♭II</span></td><td><code>n</code> <span class="ch">D♭m</span> <span class="ro">♭ii</span></td><td><code>nv</code> <span class="ch">D♭°</span> <span class="ro">♭ii°</span></td></tr>
-<tr><th>D</th><td><code>DD</code> <span class="ch">D</span> <span class="ro">II</span></td><td><code>Sp</code> <span class="ch">Dm</span> <span class="ro">ii</span></td><td><code>SSv</code> <span class="ch">D°</span> <span class="ro">ii°</span></td></tr>
+<tr><th>D</th><td><code>SP</code> <span class="ch">D</span> <span class="ro">II</span></td><td><code>Sp</code> <span class="ch">Dm</span> <span class="ro">ii</span></td><td><code>Spv</code> <span class="ch">D°</span> <span class="ro">ii°</span></td></tr>
 <tr><th>E♭</th><td><code>tP</code> <span class="ch">E♭</span> <span class="ro">♭III</span></td><td><code>tp</code> <span class="ch">E♭m</span> <span class="ro">♭iii</span></td><td><code>tpv</code> <span class="ch">E♭°</span> <span class="ro">♭iii°</span></td></tr>
 <tr><th>E</th><td><code>TG</code> <span class="ch">E</span> <span class="ro">III</span></td><td><code>Tg</code> <span class="ch">Em</span> <span class="ro">iii</span></td><td><code>Tv</code> <span class="ch">E°</span> <span class="ro">iii°</span></td></tr>
 <tr><th>F</th><td><code>S</code> <span class="ch">F</span> <span class="ro">IV</span></td><td><code>s</code> <span class="ch">Fm</span> <span class="ro">iv</span></td><td><code>sv</code> <span class="ch">F°</span> <span class="ro">iv°</span></td></tr>
@@ -128,7 +128,7 @@ footer{margin-top:3rem;color:var(--muted);font-size:.85rem}
 <tr><th>G</th><td><code>D</code> <span class="ch">G</span> <span class="ro">V</span></td><td><code>d</code> <span class="ch">Gm</span> <span class="ro">v</span></td><td><code>dv</code> <span class="ch">G°</span> <span class="ro">v°</span></td></tr>
 <tr><th>A♭</th><td><code>tG</code> <span class="ch">A♭</span> <span class="ro">♭VI</span></td><td><code>tg</code> <span class="ch">A♭m</span> <span class="ro">♭vi</span></td><td><code>tgv</code> <span class="ch">A♭°</span> <span class="ro">♭vi°</span></td></tr>
 <tr><th>A</th><td><code>TP</code> <span class="ch">A</span> <span class="ro">VI</span></td><td><code>Tp</code> <span class="ch">Am</span> <span class="ro">vi</span></td><td><code>Sv</code> <span class="ch">A°</span> <span class="ro">vi°</span></td></tr>
-<tr><th>B♭</th><td><code>SS</code> <span class="ch">B♭</span> <span class="ro">♭VII</span></td><td><code>dp</code> <span class="ch">B♭m</span> <span class="ro">♭vii</span></td><td><code>dpv</code> <span class="ch">B♭°</span> <span class="ro">♭vii°</span></td></tr>
+<tr><th>B♭</th><td><code>dP</code> <span class="ch">B♭</span> <span class="ro">♭VII</span></td><td><code>dp</code> <span class="ch">B♭m</span> <span class="ro">♭vii</span></td><td><code>dpv</code> <span class="ch">B♭°</span> <span class="ro">♭vii°</span></td></tr>
 <tr><th>B</th><td><code>DG</code> <span class="ch">B</span> <span class="ro">VII</span></td><td><code>Dg</code> <span class="ch">Bm</span> <span class="ro">vii</span></td><td><code>Dv</code> <span class="ch">B°</span> <span class="ro">vii°</span></td></tr>
 </tbody></table></div>
 <p class="note">※ 각 줄은 경로로 읽습니다. <code>tP</code>는 토닉 단화음의 평행 장화음(E♭), <code>tG</code>는 그 반대 관계 화음(A♭), <code>SN</code>은 서브도미넌트의 나폴리 화음(G♭)입니다. 어느 화음이든 <kbd>'</kbd>를 더하면 7화음, 베이스 기호를 더하면 전위가 됩니다. 각 항목은 패드 엔진이 찾은 가장 짧은 경로이며, 다른 경로로도 같은 화음에 도달합니다.</p>
@@ -186,7 +186,7 @@ footer{margin-top:3rem;color:var(--muted);font-size:.85rem}
 <tr><td><code>G</code> / <code>g</code></td><td>반대 관계 화음으로: 장화음에서 (0, 1, 0), 단화음에서 (0, −1, 0)</td><td>C → Em, Cm → A♭</td></tr>
 <tr><td><code>N</code> / <code>n</code></td><td>반음만큼 평면 밖으로, (0, 0, 1)</td><td>C → D♭</td></tr>
 </tbody></table></div>
-<p class="note">※ 따라서 <code>DD</code>는 오른쪽으로 두 칸, <code>Tp</code>는 왼쪽 위로 한 칸, <code>SN</code>은 왼쪽으로 한 칸 간 뒤 반음만큼 평면을 벗어납니다. 키는 곧 지도의 방향입니다. 음이름 표기는 피치 클래스가 아니라 글자를 따릅니다. 5도는 음이름 4단계, 장3도는 2단계, 반음은 1단계입니다. 그래서 <code>SN</code>은 G♭이고, <code>DN'</code>의 증6도는 F♯로 유지됩니다.</p>
+<p class="note">※ 따라서 <code>SP</code>는 왼쪽으로 한 칸 간 뒤 왼쪽 위로 한 칸, <code>Tp</code>는 왼쪽 위로 한 칸, <code>SN</code>은 왼쪽으로 한 칸 간 뒤 반음만큼 평면을 벗어납니다. 키는 곧 지도의 방향입니다. 음이름 표기는 피치 클래스가 아니라 글자를 따릅니다. 5도는 음이름 4단계, 장3도는 2단계, 반음은 1단계입니다. 그래서 <code>SN</code>은 G♭이고, <code>DN'</code>의 증6도는 F♯로 유지됩니다.</p>
 
 <footer>토널패드는 오픈 소스(MIT)입니다. 화음 글자는 <a href="https://github.com/tonalhub/tonalscript/blob/main/grammar/GRAMMAR.md">TonalScript 문법</a>을 따릅니다. 연주한 내용은 <a href="https://app.tonalscript.com">TonalScript 편집기</a>에서 악보로 열 수 있습니다.</footer>
 </main>
