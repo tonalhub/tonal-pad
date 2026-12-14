@@ -115,12 +115,15 @@
         if (action.separate) finishGesture();
         if (!old) continue;
         sounds.delete(action.id);
-        if (!state.arp) router.off(old.notes);
+        if (!state.arp || old.bass) router.off(old.notes);
         continue;
       }
       // New notes first, so notes the old and new chord share keep sounding.
-      if (!state.arp) { router.on(action.notes); if (old) router.off(old.notes); }
-      sounds.set(action.id, { notes: action.notes, atom: action.atom });
+      // A bass note (Option + degree) sounds even under the arpeggiator and is not recorded.
+      const direct = !state.arp || action.bass;
+      if (direct) { router.on(action.notes); if (old) router.off(old.notes); }
+      sounds.set(action.id, { notes: action.notes, atom: action.atom, bass: action.bass });
+      if (action.bass) continue;
       if (action.chord) { gesture.chord = action.atom; gesture.chordNotes = action.notes; lastChord = action.notes; }
       else gesture.atoms.set(action.id, { atom: action.atom, midi: action.notes[0] });
       showPlayed(action.atom, action.notes, action.chord);
@@ -283,8 +286,8 @@
   function setArp(on) {
     if (on === state.arp) return;
     // Hand the held notes over between direct sound and the arpeggiator.
-    if (on) { for (const s of sounds.values()) router.off(s.notes); state.arp = true; arpUpdate(); }
-    else { state.arp = false; arpStop(); for (const s of sounds.values()) router.on(s.notes); }
+    if (on) { for (const s of sounds.values()) if (!s.bass) router.off(s.notes); state.arp = true; arpUpdate(); }
+    else { state.arp = false; arpStop(); for (const s of sounds.values()) if (!s.bass) router.on(s.notes); }
     renderStatus();
   }
 

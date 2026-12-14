@@ -41,6 +41,7 @@ The Roman numeral and chord symbol are shown beside the function, so you can rea
 - **Five themes**: Studio (dark), Paper, Mint, Pink and Hub (dark with amber, the original look), remembered in your browser.
 - **Smart voice leading** (on by default): each chord moves to the four-voice position nearest the one before.
 - **Smart octave with `o`** (on by default): each degree sounds in the octave nearest the note before (the **Auto** box under Octave); `o` turns it on and off.
+- **Bass with `Option`** (`Alt`): hold it and press `1`–`7` for a bass note one octave below, apart from the chord. Bass notes play and go to MIDI out but are not step recorded.
 - **Reset with `r`**: the **Reset** pad puts octave, ♭ / ♯, scale and color back to the start and turns off a latched `p` `g` `v` `'` `"` or bass figure.
 - **Piano and drum samples**: the built-in sound is a recorded grand piano, softened for a warmer tone, and a General MIDI drum kit from the MIT-licensed MuseScore General SoundFont (2.1 MB, fetched after your first key or tap; a synthesized tone plays until they arrive). Choose **Synth** under Output for a held tone.
 - **Space is the sustain pedal**: as in the editor's pad, hold `Space` and released notes ring on until it lifts; tap it with nothing held to keep the pedal on, and tap again to lift it. MIDI out sends the pedal as CC64 with its note-offs, so a DAW records it as played. **Sound on / off** sets the built-in sound only.
