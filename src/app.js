@@ -884,7 +884,7 @@
       try { localStorage.setItem('tonal-pad-lang', next); } catch { /* storage may be off */ }
       const url = new URL(root.location.href);
       url.searchParams.set('lang', next);
-      root.history.replaceState(null, '', url.href);
+      try { root.history.replaceState(null, '', url.href); } catch { /* The current page still uses the selected language. */ }
     }
     document.documentElement.lang = next;
     document.title = tr(mini ? 'TonalPad mini' : 'TonalPad — your keyboard is a MIDI instrument');
