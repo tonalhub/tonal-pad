@@ -22,6 +22,8 @@
   const TEXT = {
     ko: {
       // Header, intro and features
+      'TonalPad — your keyboard is a MIDI instrument': 'TonalPad — 키보드로 연주하는 MIDI 악기',
+      'TonalPad mini': 'TonalPad 미니 창',
       'Chords': '코드', 'Drums': '드럼', 'Sound on': '소리 켜짐', 'Sound off': '소리 꺼짐',
       'Step record': '스텝 녹음', 'Stop step recording': '스텝 녹음 정지', 'MIDI off': 'MIDI 꺼짐', 'Manual': '매뉴얼',
       'Mini window': '미니 창', 'Full page': '전체 화면', 'Theme': '테마', 'Pad': '패드', 'Language': '언어',
@@ -106,6 +108,7 @@
       'Previous scale (←)': '이전 음계 (←)', 'Next scale (→)': '다음 음계 (→)',
       'Chord color up: sus4, sus2, aug (↑)': '코드 컬러 올림: sus4, sus2, aug (↑)', 'Chord color down: drop 2, drop 3 (↓)': '코드 컬러 내림: drop 2, drop 3 (↓)',
       // Notices
+      'Clear all recorded steps, pads and drums?': '녹음한 코드와 드럼 스텝을 모두 지우시겠습니까?',
       'Record some steps first.': '먼저 스텝을 녹음하십시오.',
       'MIDI file saved. Drag it onto a track in your DAW.': 'MIDI 파일을 저장했습니다. DAW의 트랙으로 끌어다 놓으십시오.',
       'MIDI is ready. Choose an output.': 'MIDI가 준비되었습니다. 출력을 고르십시오.',
@@ -120,6 +123,9 @@
       'MIDI was not allowed. Click the icon left of the address bar, allow MIDI devices, then press Connect MIDI again.': 'MIDI가 허용되지 않았습니다. 주소창 왼쪽 아이콘을 눌러 MIDI 장치를 허용한 뒤 MIDI 연결을 다시 누르십시오.',
     },
     de: {
+      'TonalPad — your keyboard is a MIDI instrument': 'TonalPad — Deine Tastatur als MIDI-Instrument',
+      'TonalPad mini': 'TonalPad Mini-Fenster',
+      'Clear all recorded steps, pads and drums?': 'Alle aufgenommenen Akkord- und Schlagzeugschritte löschen?',
       'Chords': 'Akkorde', 'Drums': 'Schlagzeug', 'Sound on': 'Ton an', 'Sound off': 'Ton aus',
       'Step record': 'Schrittaufnahme', 'Stop step recording': 'Aufnahme stoppen', 'MIDI off': 'MIDI aus', 'Manual': 'Handbuch',
       'Mini window': 'Mini-Fenster', 'Full page': 'Ganze Seite', 'Theme': 'Design', 'Pad': 'Pad', 'Language': 'Sprache',
