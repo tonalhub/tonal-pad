@@ -822,7 +822,7 @@
     on('rest', 'click', addRest);
     on('undo', 'click', removeStep);
     on('clear', 'click', () => {
-      if (hasSteps() && !root.confirm('Clear all recorded steps, pads and drums?')) return;
+      if (hasSteps() && !root.confirm(tr('Clear all recorded steps, pads and drums?'))) return;
       stopPlay(); steps.length = 0; drumSteps.length = 0; stepsStart = stepsKey = undefined; renderSteps();
     });
     on('copy', 'click', async () => {
@@ -883,8 +883,14 @@
   /** Show the page in a language; the static text, the pad titles and everything the scripts write. */
   function setLang(next, remember) {
     lang = next;
-    if (remember) try { localStorage.setItem('tonal-pad-lang', next); } catch { /* storage may be off */ }
+    if (remember) {
+      try { localStorage.setItem('tonal-pad-lang', next); } catch { /* storage may be off */ }
+      const url = new URL(root.location.href);
+      url.searchParams.set('lang', next);
+      try { root.history.replaceState(null, '', url.href); } catch { /* The current page still uses the selected language. */ }
+    }
     document.documentElement.lang = next;
+    document.title = tr(mini ? 'TonalPad mini' : 'TonalPad — your keyboard is a MIDI instrument');
     $('lang').value = next;
     const manual = document.querySelector('.manual-link');
     if (manual) manual.href = next === 'en' ? 'manual.html' : 'manual.' + next + '.html';
@@ -892,6 +898,7 @@
     setSound(synthOn); renderStatus(); renderSteps(); renderMidi(); renderDrumPads();
     $('demo').textContent = tr(demoTimer !== undefined ? '■ Stop demo' : '▶ Hear a demo');
     $('notice').textContent = '';
+    if (!P.MidiOut.supported) notice('This browser has no Web MIDI, so only the built-in sound plays. For MIDI out use Chrome or Edge on a computer, or a Web MIDI browser app on iPhone and iPad.');
   }
   function renderMidi() {
     const chip = $('chip-midi');
@@ -901,12 +908,8 @@
 
   function init() {
     document.body.classList.toggle('mini', mini);
-    if (mini) document.title = 'TonalPad mini';
     for (let c = 1; c <= 16; c++) $('channel').append(new Option(String(c), String(c)));
-    if (!P.MidiOut.supported) {
-      $('connect').disabled = true;
-      notice('This browser has no Web MIDI, so only the built-in sound plays. For MIDI out use Chrome or Edge on a computer, or a Web MIDI browser app on iPhone and iPad.');
-    }
+    if (!P.MidiOut.supported) $('connect').disabled = true;
     for (const b of document.querySelectorAll('[data-theme-choice]')) b.addEventListener('click', () => setTheme(b.dataset.themeChoice));
     setTheme(document.documentElement.dataset.theme || 'studio');
     for (const b of document.querySelectorAll('[data-kb]')) b.addEventListener('click', () => setKeyboard(b.dataset.kb));

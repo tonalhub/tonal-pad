@@ -22,6 +22,8 @@
   const TEXT = {
     ko: {
       // Header, intro and features
+      'TonalPad — your keyboard is a MIDI instrument': 'TonalPad — 키보드로 연주하는 MIDI 악기',
+      'TonalPad mini': 'TonalPad 미니 창',
       'Chords': '코드', 'Drums': '드럼', 'Sound on': '소리 켜짐', 'Sound off': '소리 꺼짐',
       'Step record': '스텝 녹음', 'Stop step recording': '스텝 녹음 정지', 'MIDI off': 'MIDI 꺼짐', 'Manual': '매뉴얼',
       'Mini window': '미니 창', 'Full page': '전체 화면', 'Theme': '테마', 'Pad': '패드', 'Language': '언어',
@@ -106,6 +108,7 @@
       'Previous scale (←)': '이전 음계 (←)', 'Next scale (→)': '다음 음계 (→)',
       'Chord color up: sus4, sus2, aug (↑)': '코드 컬러 올림: sus4, sus2, aug (↑)', 'Chord color down: drop 2, drop 3 (↓)': '코드 컬러 내림: drop 2, drop 3 (↓)',
       // Notices
+      'Clear all recorded steps, pads and drums?': '녹음한 코드와 드럼 스텝을 모두 지우시겠습니까?',
       'Record some steps first.': '먼저 스텝을 녹음하십시오.',
       'MIDI file saved. Drag it onto a track in your DAW.': 'MIDI 파일을 저장했습니다. DAW의 트랙으로 끌어다 놓으십시오.',
       'MIDI is ready. Choose an output.': 'MIDI가 준비되었습니다. 출력을 고르십시오.',
@@ -120,6 +123,9 @@
       'MIDI was not allowed. Click the icon left of the address bar, allow MIDI devices, then press Connect MIDI again.': 'MIDI가 허용되지 않았습니다. 주소창 왼쪽 아이콘을 눌러 MIDI 장치를 허용한 뒤 MIDI 연결을 다시 누르십시오.',
     },
     de: {
+      'TonalPad — your keyboard is a MIDI instrument': 'TonalPad — Deine Tastatur als MIDI-Instrument',
+      'TonalPad mini': 'TonalPad Mini-Fenster',
+      'Clear all recorded steps, pads and drums?': 'Alle aufgenommenen Akkord- und Schlagzeugschritte löschen?',
       'Chords': 'Akkorde', 'Drums': 'Schlagzeug', 'Sound on': 'Ton an', 'Sound off': 'Ton aus',
       'Step record': 'Schrittaufnahme', 'Stop step recording': 'Aufnahme stoppen', 'MIDI off': 'MIDI aus', 'Manual': 'Handbuch',
       'Mini window': 'Mini-Fenster', 'Full page': 'Ganze Seite', 'Theme': 'Design', 'Pad': 'Pad', 'Language': 'Sprache',
@@ -215,7 +221,7 @@
   const HTML = {
     ko: {
       lead: '<kbd>1</kbd>–<kbd>7</kbd>은 음계의 도수, <kbd>T</kbd> <kbd>S</kbd> <kbd>D</kbd>는 독일 기능 화성(<i>Funktionstheorie</i>)처럼 화성 기능으로 코드를 연주합니다. 연주하는 모든 코드에 로마 숫자가 표시됩니다. Chrome에서 바로 DAW로 보내고, 진행을 스텝으로 녹음해 MIDI 파일로 저장하거나 악보로 열 수 있습니다. 위에서 <b>드럼</b>을 고르면 숫자 키가 드럼 패드가 됩니다.',
-      f1: '독일 기능 화성: T, S, D, Tp, SP. 도수를 누른 채 기능을 누르십시오. <code>5</code> + <code>T</code>는 G가 맨 위에 있는 C 코드입니다. 7화음, 전위, 컬러도 키 하나로 바뀝니다.',
+      f1: '독일식 기능화성 기호 T, S, D, Tp, SP를 사용합니다. 도수를 누른 채 기능을 누르십시오. <code>5</code> + <code>T</code>는 G가 맨 위에 있는 C 코드입니다. 7화음, 전위, 컬러도 키 하나로 바뀝니다.',
       f4: '코드 하나가 스텝 하나입니다. <code>.mid</code> 파일로 저장하거나 TonalScript에서 악보로 여십시오.',
       drumhint: '<kbd>1</kbd>–<kbd>9</kbd>, 숫자 키패드 또는 글자 <kbd>k</kbd> <kbd>s</kbd> <kbd>x</kbd> … · <kbd>-</kbd> 낮게 / 고스트, <kbd>+</kbd> 대체, <kbd>Shift</kbd> 악센트: 드럼과 함께 누르거나, 혼자 탭하면 유지',
       stepshow: '위에서 자유롭게 연주하십시오. 연주를 남기려면 <b>스텝 녹음</b>을 누릅니다. 코드나 드럼 한 번이 스텝 하나가 되며, 스텝은 TonalScript에서 악보로 열거나 MIDI 파일로 저장할 수 있습니다.',
@@ -226,13 +232,13 @@
       k3: '<kbd>p</kbd> 다음 <kbd>Shift</kbd>+<kbd>T</kbd>',
       h3: '평행 단화음, C장조에서 A단화음(<code>Tp</code>, vi). 관계는 다시 누를 때까지 유지됩니다.',
       k4: '<kbd>Shift</kbd>+<kbd>S</kbd> 후 <kbd>Shift</kbd>+<kbd>P</kbd>',
-      h4: 'C에서 D장화음, 도미넌트의 도미넌트(<code>SP</code>, II)입니다. <kbd>D</kbd> 후 <kbd>Shift</kbd>+<kbd>P</kbd>는 B♭(<code>dP</code>, ♭VII)입니다. <code>DD</code>와 <code>SS</code>는 스크립트 문법이며 패드 키가 아닙니다.',
+      h4: 'C장조에서 <code>SP</code>(II)는 겹딸림화음인 D장화음입니다. <kbd>D</kbd> 후 <kbd>Shift</kbd>+<kbd>P</kbd>는 B♭(<code>dP</code>, ♭VII)입니다. <code>DD</code>와 <code>SS</code>는 스크립트 문법이며 패드 키가 아닙니다.',
       k5: '<kbd>Shift</kbd>+<kbd>V</kbd> 다음 <kbd>Shift</kbd>+<kbd>D</kbd>',
       h5: '이끈음 위의 감7화음(<code>Dvv</code>, vii°⁷).',
       h6: '플랫 / 샤프, 반음 아래 / 위: 음도와 함께 누르면 순서와 관계없이 누르는 동안만 이동합니다. 아무것도 연주하지 않고 탭하면 고정되고(불이 켜짐), 다시 탭하면 풀립니다. 다른 쪽을 탭하면 바뀝니다. 겹샤프·겹플랫은 되지 않습니다. <kbd>b</kbd>도 내립니다. 어느 키보드 배열이든 <kbd>0</kbd> 오른쪽의 두 키입니다. <kbd>Shift</kbd>+<kbd>3</kbd>은 그대로 3도입니다.',
       h7: '숫자 줄과 <kbd>0</kbd> 오른쪽 두 키는 위치로, 나머지 키는 키에 적힌 글자로 작동합니다. 배열에서 숫자 줄에만 있는 기호는 US 위치에서도 작동합니다. 독일어 키보드에서는 <kbd>Shift</kbd>+<kbd>Ä</kbd>가 <kbd>"</kbd>, <kbd>-</kbd> 키가 <kbd>/</kbd>, <kbd>Shift</kbd>+<kbd>-</kbd>가 <kbd>\\</kbd>, <kbd>#</kbd> 키가 ♯입니다. 영국 키보드에서는 <kbd>Shift</kbd>+<kbd>\'</kbd>가 <kbd>"</kbd>, <kbd>#</kbd>이 ♯입니다.',
       h8: '스마트 옥타브 켜기 / 끄기: 각 도수를 직전 음에 가장 가까운 옥타브로 연주해 선율이 튀지 않습니다. 처음에는 켜져 있으며, 켜져 있는 동안 옥타브 칩에 <b>자동</b>이 표시됩니다.',
-      h12: '베이스음: <kbd>Option</kbd>(<kbd>Alt</kbd>)을 누른 채 도수를 누르십시오. 한 옥타브 아래에서 화음과 따로 울리므로 한 손은 화음, 다른 손은 베이스를 칠 수 있습니다. 베이스음은 소리와 MIDI 출력에만 쓰이고 스텝 녹음에는 들어가지 않습니다.',
+      h12: '베이스음: <kbd>Option</kbd>(<kbd>Alt</kbd>)을 누른 채 도수를 누르십시오. 한 옥타브 아래에서 화음과 따로 울리므로 한 손으로 화음을, 다른 손으로 베이스를 연주할 수 있습니다. 베이스음은 재생과 MIDI 출력에만 반영되며 스텝 녹음에는 포함되지 않습니다.',
       h9: '초기화: 옥타브, ♭ / ♯, 음계, 컬러를 처음으로 되돌리고 <kbd>p</kbd> <kbd>g</kbd> <kbd>v</kbd> <kbd>\'</kbd> <kbd>"</kbd> 선택과 베이스 기호를 끕니다. 분산화음과 서스테인 페달은 그대로입니다.',
       h10: '<kbd>-</kbd> / <kbd>=</kbd>와 같은 방식의 서스테인 페달: 음 위에서 누르고 있으면 그동안 지속되고, 아무것도 누르지 않은 채 탭하면 유지됩니다(다시 탭하면 해제). 뗀 음은 페달을 뗄 때까지 울립니다. MIDI 출력은 페달을 CC64로 보내므로 DAW에 녹음됩니다.',
       h11: '<kbd>0</kbd>은 스크립트에서처럼 쉼표입니다. 스텝 녹음 중에 누르면 <b>쉼표</b> 버튼처럼 현재 길이의 쉼표가 들어갑니다. <kbd>a</kbd>는 분산화음을 켜고 끕니다.',

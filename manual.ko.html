@@ -75,7 +75,7 @@ footer{margin-top:3rem;color:var(--muted);font-size:.85rem}
 </head>
 <body>
 <main>
-<header class="top"><span class="brand">토널패드 · 매뉴얼</span><nav class="langs" aria-label="언어"><a href="manual.html" hreflang="en" lang="en">English</a><a href="manual.ko.html" hreflang="ko" lang="ko" aria-current="page">한국어</a><a href="manual.de.html" hreflang="de" lang="de">Deutsch</a></nav><a class="open" href="./">패드 열기</a></header>
+<header class="top"><span class="brand">토널패드 · 매뉴얼</span><nav class="langs" aria-label="언어"><a href="manual.html" hreflang="en" lang="en">English</a><a href="manual.ko.html" hreflang="ko" lang="ko" aria-current="page">한국어</a><a href="manual.de.html" hreflang="de" lang="de">Deutsch</a></nav><a class="open" href="./?lang=ko">패드 열기</a></header>
 
 <h1>키의 원리</h1>
 <p class="lead">독일 기능화성학(<i>Funktionstheorie</i>)은 모든 화음을 조성 안에서 하는 역할로 부르며, 그 이름에 필요한 글자는 몇 개뿐입니다. 토널패드는 이 글자를 컴퓨터 키보드에 배치했습니다. 이 매뉴얼은 키의 원리, 12개 근음 위의 모든 화음을 치는 방법, 그리고 그 바탕에 있는 화성 지도를 설명합니다.</p>
@@ -95,7 +95,7 @@ footer{margin-top:3rem;color:var(--muted);font-size:.85rem}
 <tr><th><kbd>n</kbd> <kbd>N</kbd></th><td><i>Neapolitaner</i><br>나폴리 화음</td><td>반음 위의 화음</td><td><code>N</code> D♭, <code>SN</code> G♭</td></tr>
 <tr><th><kbd>v</kbd> <kbd>V</kbd></th><td><i>verkürzt</i><br>근음 생략</td><td>근음을 뺀 기능, 곧 3음 위의 감3화음입니다. <kbd>V</kbd>는 감7화음 전체를 냅니다.</td><td><code>Dv</code> B°, <code>Dvv</code> B°⁷</td></tr>
 </tbody></table></div>
-<p><b>두 글자 경로</b>는 기능에 관계를 붙입니다. 패드에는 겹글자가 없습니다. <code>DD</code>와 <code>SS</code>는 TonalScript 스크립트 문법입니다. 패드에서는 같은 화음을 <code>SP</code>(D장화음, 도미넌트의 도미넌트, C에서 II)와 <code>dP</code>(B♭, 서브도미넌트의 서브도미넌트, ♭VII)로 칩니다. 첫 글자를 누른 채 다음 글자를 누릅니다. <kbd>Shift</kbd>+<kbd>S</kbd>를 누른 채 <kbd>Shift</kbd>+<kbd>P</kbd>를 누르면 <code>SP</code>, <kbd>D</kbd>를 누른 채 <kbd>Shift</kbd>+<kbd>P</kbd>를 누르면 <code>dP</code>, <kbd>Shift</kbd>+<kbd>S</kbd>를 누른 채 <kbd>Shift</kbd>+<kbd>N</kbd>을 누르면 <code>SN</code>입니다.</p>
+<p><b>두 글자 경로</b>는 기능에 관계를 붙입니다. 패드에는 겹글자가 없습니다. <code>DD</code>와 <code>SS</code>는 TonalScript 스크립트 문법입니다. 패드에서는 같은 화음을 <code>SP</code>(D장화음, 겹딸림화음, C에서 II)와 <code>dP</code>(B♭, 겹버금딸림화음, ♭VII)로 칩니다. 첫 글자를 누른 채 다음 글자를 누릅니다. <kbd>Shift</kbd>+<kbd>S</kbd>를 누른 채 <kbd>Shift</kbd>+<kbd>P</kbd>를 누르면 <code>SP</code>, <kbd>D</kbd>를 누른 채 <kbd>Shift</kbd>+<kbd>P</kbd>를 누르면 <code>dP</code>, <kbd>Shift</kbd>+<kbd>S</kbd>를 누른 채 <kbd>Shift</kbd>+<kbd>N</kbd>을 누르면 <code>SN</code>입니다.</p>
 
 <h2 id="layers">3. 화음의 세 층</h2>
 <p>토널패드의 화음은 세 가지를 TonalScript 표기 순서대로 정합니다. 최고음, 기능, 베이스입니다. 각각 키보드의 줄이 따로 있습니다.</p>
@@ -171,7 +171,7 @@ footer{margin-top:3rem;color:var(--muted);font-size:.85rem}
 <tr><td>11</td><td>에올리안 도미넌트</td><td><code>1 2 3 4 5 6♭ 7♭</code></td></tr>
 <tr><td>12</td><td>리디안 도미넌트</td><td><code>1 2 3 4♯ 5 6 7♭</code></td></tr>
 </tbody></table></div>
-<p><kbd>↑</kbd> <kbd>↓</kbd>는 화음의 색을 바꿉니다. 기본 화음 위로 Sus4 · Sus2 · Aug, 아래로 Drop 2 · Drop 3입니다. <kbd>8</kbd> <kbd>9</kbd>는 옥타브를 옮기고, <kbd>o</kbd>는 스마트 옥타브(직전 음에 가장 가까운 옥타브로 각 도수를 연주)를 끄고 켜며(처음에는 스마트 보이싱과 함께 켜져 있음), <kbd>a</kbd>는 분산화음(아르페지오)을 시작합니다. <kbd>Option</kbd>(<kbd>Alt</kbd>)을 누른 채 <kbd>1</kbd>–<kbd>7</kbd>을 누르면 한 옥타브 아래 베이스음이 화음과 따로 울립니다. 한 손은 화음, 다른 손은 베이스를 칩니다. 베이스음은 소리와 MIDI 출력에만 쓰이고 스텝 녹음에는 들어가지 않습니다. <kbd>0</kbd>은 쉼표입니다. 스텝 녹음 중에 누르면 <b>쉼표</b> 버튼처럼 쉼표 한 스텝이 들어갑니다.</p>
+<p><kbd>↑</kbd> <kbd>↓</kbd>는 화음의 색을 바꿉니다. 기본 화음 위로 Sus4 · Sus2 · Aug, 아래로 Drop 2 · Drop 3입니다. <kbd>8</kbd> <kbd>9</kbd>는 옥타브를 옮기고, <kbd>o</kbd>는 스마트 옥타브(직전 음에 가장 가까운 옥타브로 각 도수를 연주)를 끄고 켜며(처음에는 스마트 보이싱과 함께 켜져 있음), <kbd>a</kbd>는 분산화음(아르페지오)을 시작합니다. <kbd>Option</kbd>(<kbd>Alt</kbd>)을 누른 채 <kbd>1</kbd>–<kbd>7</kbd>을 누르면 한 옥타브 아래 베이스음이 화음과 따로 울립니다. 한 손으로 화음을, 다른 손으로 베이스를 연주할 수 있습니다. 베이스음은 재생과 MIDI 출력에만 반영되며 스텝 녹음에는 포함되지 않습니다. <kbd>0</kbd>은 쉼표입니다. 스텝 녹음 중에 누르면 <b>쉼표</b> 버튼처럼 쉼표 한 스텝이 들어갑니다.</p>
 
 <h2 id="tonnetz">8. 톤네츠: 기능이 놓인 자리</h2>
 <p>지금까지의 내용은 모두 하나의 지도 위에 있습니다. 오른쪽으로 한 칸은 완전5도, 오른쪽 위로 한 칸은 장3도가 되도록 음을 배치합니다. 그러면 모든 삼각형이 3화음이 됩니다. 위를 향한 삼각형은 장화음, 아래를 향한 삼각형은 단화음입니다. 이웃한 삼각형은 두 음을 공유하므로, 옆 삼각형으로 옮기면 음 하나만 바뀝니다.</p>
