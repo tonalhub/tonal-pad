@@ -420,3 +420,22 @@ test('♯ / ♭: shift while a degree is held, tap alone to fix or clear, never 
   k.down('Equal', sharp); k.down('Digit4', key('Digit4')); assert.equal(k.alter, 1, '♯ pressed first, then a degree: shifts');
   k.up('Digit4'); k.up('Equal'); assert.equal(k.alter, 0, 'and is not fixed, since a note was played');
 });
+
+test('Option + degree plays a separate bass note an octave below', () => {
+  assert.deepEqual(plain(key('Digit1', { altKey: true, key: '¡' })), { kind: 'bass', degree: 1 });
+  assert.deepEqual(plain(key('Digit8', { altKey: true })), { kind: 'octave', direction: -1 }, 'only 1–7 become bass');
+  const k = newInstrument();
+  // Hold 5 + D (G major under G), then Option+1: C3 sounds apart from the chord.
+  k.down('Digit5', key('Digit5'));
+  const chord = plain(k.down('KeyD', key('KeyD', { key: 'D', shiftKey: true })));
+  const bass = plain(k.down('Digit1+alt', key('Digit1', { altKey: true })));
+  assert.deepEqual(bass, [{ type: 'on', id: 'Digit1+alt', notes: [48], atom: P.degreeAtom(1, -1, 0), bass: true }]);
+  assert.ok(chord.length && !plain(k.sounding).includes(48), 'the bass stays out of the arpeggiator');
+  // A function letter pressed while the bass is held still changes the held soprano, not the bass.
+  const next = plain(k.down('KeyS', key('KeyS', { key: 'S', shiftKey: true })));
+  assert.ok(next.every(a => a.id !== 'Digit1+alt'));
+  // The octave keys move the bass with everything else; releasing it ends only the bass.
+  assert.ok(plain(k.setOctave(-1)).some(a => a.id === 'Digit1+alt' && a.notes[0] === 36));
+  assert.deepEqual(plain(k.up('Digit1+alt')), [{ type: 'off', id: 'Digit1+alt' }]);
+  assert.ok(k.held.has('Digit5'));
+});

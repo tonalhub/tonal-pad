@@ -95,7 +95,7 @@ footer{margin-top:3rem;color:var(--muted);font-size:.85rem}
 <tr><th><kbd>n</kbd> <kbd>N</kbd></th><td><i>Neapolitaner</i></td><td>The chord a semitone above</td><td><code>N</code> D♭, <code>SN</code> G♭</td></tr>
 <tr><th><kbd>v</kbd> <kbd>V</kbd></th><td><i>verkürzt</i></td><td>The function without its root: a diminished triad on its third; <kbd>V</kbd> gives the full diminished seventh</td><td><code>Dv</code> B°, <code>Dvv</code> B°⁷</td></tr>
 </tbody></table></div>
-<p><b>Doubled letters</b> apply a function to a function: <code>DD</code> is the dominant of the dominant (D major in C), <code>SS</code> the subdominant of the subdominant (B♭). On the keyboard, hold the first letter and press the next: <kbd>Shift</kbd>+<kbd>S</kbd> then <kbd>Shift</kbd>+<kbd>N</kbd> gives <code>SN</code>. For a doubled letter such as <code>DD</code>, hold <kbd>Shift</kbd>+<kbd>D</kbd> and tap the on-screen <b>D</b> pad.</p>
+<p><b>Two-letter routes</b> join a function and a relation. The pad has no doubled letters: <code>DD</code> and <code>SS</code> belong to the TonalScript script grammar. On the pad the same chords are <code>SP</code>, D major (the dominant of the dominant, II in C), and <code>dP</code>, B♭ (the subdominant of the subdominant, ♭VII). Hold the first letter and press the next: <kbd>Shift</kbd>+<kbd>S</kbd> then <kbd>Shift</kbd>+<kbd>P</kbd> gives <code>SP</code>; <kbd>D</kbd> then <kbd>Shift</kbd>+<kbd>P</kbd> gives <code>dP</code>; <kbd>Shift</kbd>+<kbd>S</kbd> then <kbd>Shift</kbd>+<kbd>N</kbd> gives <code>SN</code>.</p>
 
 <h2 id="layers">3. A chord in three layers</h2>
 <p>A TonalPad chord makes three decisions, in the order TonalScript writes them: the top note, the function and the bass. Each has its own row of keys.</p>
@@ -103,7 +103,7 @@ footer{margin-top:3rem;color:var(--muted);font-size:.85rem}
 <thead><tr><th>Layer</th><th>Keys</th><th>Example</th></tr></thead>
 <tbody>
 <tr><th>Top note</th><td>the number row, <kbd>1</kbd>–<kbd>7</kbd></td><td><code>5D</code>: G major with D on top</td></tr>
-<tr><th>Function</th><td>the letter rows: <kbd>T</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>N</kbd> with <kbd>p</kbd> <kbd>g</kbd> <kbd>v</kbd></td><td><code>Tp</code>, <code>DD</code>, <code>Dvv</code></td></tr>
+<tr><th>Function</th><td>the letter rows: <kbd>T</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>N</kbd> with <kbd>p</kbd> <kbd>g</kbd> <kbd>v</kbd></td><td><code>Tp</code>, <code>SP</code>, <code>Dvv</code></td></tr>
 <tr><th>Seventh</th><td><kbd>'</kbd> minor seventh, <kbd>"</kbd> major seventh</td><td><code>D'</code> G7, <code>T"</code> Cmaj7</td></tr>
 <tr><th>Bass</th><td><kbd>.</kbd> root, <kbd>,</kbd> third, <kbd>:</kbd> fifth, <kbd>;</kbd> seventh, <kbd>/</kbd> second, <kbd>\</kbd> fourth</td><td><code>D',</code> G7/B, V⁶₅</td></tr>
 </tbody></table></div>
@@ -120,7 +120,7 @@ footer{margin-top:3rem;color:var(--muted);font-size:.85rem}
 <tbody>
 <tr><th>C</th><td><code>T</code> <span class="ch">C</span> <span class="ro">I</span></td><td><code>t</code> <span class="ch">Cm</span> <span class="ro">i</span></td><td><code>tv</code> <span class="ch">C°</span> <span class="ro">i°</span></td></tr>
 <tr><th>C♯ / D♭</th><td><code>N</code> <span class="ch">D♭</span> <span class="ro">♭II</span></td><td><code>n</code> <span class="ch">D♭m</span> <span class="ro">♭ii</span></td><td><code>nv</code> <span class="ch">D♭°</span> <span class="ro">♭ii°</span></td></tr>
-<tr><th>D</th><td><code>DD</code> <span class="ch">D</span> <span class="ro">II</span></td><td><code>Sp</code> <span class="ch">Dm</span> <span class="ro">ii</span></td><td><code>SSv</code> <span class="ch">D°</span> <span class="ro">ii°</span></td></tr>
+<tr><th>D</th><td><code>SP</code> <span class="ch">D</span> <span class="ro">II</span></td><td><code>Sp</code> <span class="ch">Dm</span> <span class="ro">ii</span></td><td><code>Spv</code> <span class="ch">D°</span> <span class="ro">ii°</span></td></tr>
 <tr><th>E♭</th><td><code>tP</code> <span class="ch">E♭</span> <span class="ro">♭III</span></td><td><code>tp</code> <span class="ch">E♭m</span> <span class="ro">♭iii</span></td><td><code>tpv</code> <span class="ch">E♭°</span> <span class="ro">♭iii°</span></td></tr>
 <tr><th>E</th><td><code>TG</code> <span class="ch">E</span> <span class="ro">III</span></td><td><code>Tg</code> <span class="ch">Em</span> <span class="ro">iii</span></td><td><code>Tv</code> <span class="ch">E°</span> <span class="ro">iii°</span></td></tr>
 <tr><th>F</th><td><code>S</code> <span class="ch">F</span> <span class="ro">IV</span></td><td><code>s</code> <span class="ch">Fm</span> <span class="ro">iv</span></td><td><code>sv</code> <span class="ch">F°</span> <span class="ro">iv°</span></td></tr>
@@ -128,7 +128,7 @@ footer{margin-top:3rem;color:var(--muted);font-size:.85rem}
 <tr><th>G</th><td><code>D</code> <span class="ch">G</span> <span class="ro">V</span></td><td><code>d</code> <span class="ch">Gm</span> <span class="ro">v</span></td><td><code>dv</code> <span class="ch">G°</span> <span class="ro">v°</span></td></tr>
 <tr><th>A♭</th><td><code>tG</code> <span class="ch">A♭</span> <span class="ro">♭VI</span></td><td><code>tg</code> <span class="ch">A♭m</span> <span class="ro">♭vi</span></td><td><code>tgv</code> <span class="ch">A♭°</span> <span class="ro">♭vi°</span></td></tr>
 <tr><th>A</th><td><code>TP</code> <span class="ch">A</span> <span class="ro">VI</span></td><td><code>Tp</code> <span class="ch">Am</span> <span class="ro">vi</span></td><td><code>Sv</code> <span class="ch">A°</span> <span class="ro">vi°</span></td></tr>
-<tr><th>B♭</th><td><code>SS</code> <span class="ch">B♭</span> <span class="ro">♭VII</span></td><td><code>dp</code> <span class="ch">B♭m</span> <span class="ro">♭vii</span></td><td><code>dpv</code> <span class="ch">B♭°</span> <span class="ro">♭vii°</span></td></tr>
+<tr><th>B♭</th><td><code>dP</code> <span class="ch">B♭</span> <span class="ro">♭VII</span></td><td><code>dp</code> <span class="ch">B♭m</span> <span class="ro">♭vii</span></td><td><code>dpv</code> <span class="ch">B♭°</span> <span class="ro">♭vii°</span></td></tr>
 <tr><th>B</th><td><code>DG</code> <span class="ch">B</span> <span class="ro">VII</span></td><td><code>Dg</code> <span class="ch">Bm</span> <span class="ro">vii</span></td><td><code>Dv</code> <span class="ch">B°</span> <span class="ro">vii°</span></td></tr>
 </tbody></table></div>
 <p class="note">Read a row as a route. <code>tP</code> is the relative major of the tonic minor (E♭), <code>tG</code> its counter chord (A♭), <code>SN</code> the Neapolitan of the subdominant (G♭). Add <kbd>'</kbd> for a seventh and a figure for the bass to any of them. Each entry is the shortest route the pad's own engine finds; other routes reach the same chord.</p>
@@ -171,7 +171,7 @@ footer{margin-top:3rem;color:var(--muted);font-size:.85rem}
 <tr><td>11</td><td>Aeolian dominant</td><td><code>1 2 3 4 5 6♭ 7♭</code></td></tr>
 <tr><td>12</td><td>Lydian dominant</td><td><code>1 2 3 4♯ 5 6 7♭</code></td></tr>
 </tbody></table></div>
-<p><kbd>↑</kbd> <kbd>↓</kbd> step the chord's color: Sus4 · Sus2 · Aug above the plain chord, Drop 2 · Drop 3 below it. <kbd>8</kbd> <kbd>9</kbd> move the octave, <kbd>o</kbd> turns smart octave off and on (each degree in the octave nearest the last note; on at the start, with smart voice leading), and <kbd>a</kbd> starts the arpeggiator. <kbd>0</kbd> is a rest: while step recording it adds a rest step, like the <b>Rest</b> button.</p>
+<p><kbd>↑</kbd> <kbd>↓</kbd> step the chord's color: Sus4 · Sus2 · Aug above the plain chord, Drop 2 · Drop 3 below it. <kbd>8</kbd> <kbd>9</kbd> move the octave, <kbd>o</kbd> turns smart octave off and on (each degree in the octave nearest the last note; on at the start, with smart voice leading), and <kbd>a</kbd> starts the arpeggiator. Hold <kbd>Option</kbd> (<kbd>Alt</kbd>) and press <kbd>1</kbd>–<kbd>7</kbd> for a bass note one octave below, apart from the chord: one hand holds the chord, the other plays the bass. Bass notes play and go to MIDI out but are not step recorded. <kbd>0</kbd> is a rest: while step recording it adds a rest step, like the <b>Rest</b> button.</p>
 
 <h2 id="tonnetz">8. The Tonnetz: where the functions live</h2>
 <p>All of the above sits on one map. Lay the notes out so that each step right is a perfect fifth and each step up-right is a major third. Every triangle is then a triad: pointing up, a major chord; pointing down, a minor one. Neighbouring triangles share two notes, so a move from one to the next changes a single note.</p>
@@ -186,7 +186,7 @@ footer{margin-top:3rem;color:var(--muted);font-size:.85rem}
 <tr><td><code>G</code> / <code>g</code></td><td>to the counter chord: (0, 1, 0) from a major chord, (0, −1, 0) from a minor one</td><td>C → Em, Cm → A♭</td></tr>
 <tr><td><code>N</code> / <code>n</code></td><td>off the plane by a semitone, (0, 0, 1)</td><td>C → D♭</td></tr>
 </tbody></table></div>
-<p class="note">So <code>DD</code> is two steps right, <code>Tp</code> one step up-left, and <code>SN</code> one step left and one semitone off the plane. The keys are the map's directions. Spelling follows the letters, not just the pitch class: a fifth is four letter steps, a major third two and a semitone one, which is why <code>SN</code> is G♭ and <code>DN'</code> keeps its augmented sixth as F♯.</p>
+<p class="note">So <code>SP</code> is one step left and one up-left, <code>Tp</code> one step up-left, and <code>SN</code> one step left and one semitone off the plane. The keys are the map's directions. Spelling follows the letters, not just the pitch class: a fifth is four letter steps, a major third two and a semitone one, which is why <code>SN</code> is G♭ and <code>DN'</code> keeps its augmented sixth as F♯.</p>
 
 <footer>TonalPad is open source (MIT). The chord letters follow the <a href="https://github.com/tonalhub/tonalscript/blob/main/grammar/GRAMMAR.md">TonalScript grammar</a>; open what you play in the <a href="https://app.tonalscript.com">TonalScript editor</a> as a score.</footer>
 </main>

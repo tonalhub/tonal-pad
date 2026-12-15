@@ -9,6 +9,7 @@
 //   ' and " a seventh, and . , : ; / \ choose the bass. Releasing the degree ends the sound.
 // - T S D N with no degree held: a chord of its own while the letter is held.
 //   DD and SS compound while the first letter is held.
+// - Option (Alt) + 1–7: a bass note one octave below, apart from the chord; not recorded.
 // - 8 / 9: octave down / up. - / = (the keys right of 0) or b: semitone down / up (hold to shift, tap to stay).
 // - ← →: one of twelve scales for the degrees. ↑ ↓: chord color. m held: major ⇄ minor.
 //   Shift+M: the degrees between a major and a minor scale. 0: a rest while step recording. A: arpeggiator.
@@ -92,6 +93,8 @@
     const digit = /^(?:Digit|Numpad)([0-9])$/.exec(code);
     if (digit) {
       const n = Number(digit[1]);
+      // Option (Alt) with a degree: a separate bass note an octave below.
+      if (event.altKey && n >= 1 && n <= 7) return { kind: 'bass', degree: n };
       if (n >= 1 && n <= 7) return { kind: 'degree', degree: n };
       if (n === 8 || n === 9) return { kind: 'octave', direction: n === 8 ? -1 : 1 };
       // 0 is a rest, as in the script: while step recording it adds a rest step.
@@ -150,7 +153,7 @@
     // ♯ and ♭ move by one semitone at most: no double sharps or flats from the keys.
     get alter() { return clamp(this.baseAlter + this.sum('accidental'), -1, 1); }
     get idle() { return !this.held.size; }
-    get sounding() { return [...new Set([...this.held.values()].flatMap(h => h.notes))].sort((a, b) => a - b); }
+    get sounding() { return [...new Set([...this.held.values()].filter(h => !h.bass).flatMap(h => h.notes))].sort((a, b) => a - b); }
 
     setOctave(octave) {
       const next = clamp(octave, -3, 3), delta = next - this.baseOctave;
@@ -172,6 +175,11 @@
     refresh() { return this.retuneAll(true); }
 
     sound(h) {
+      // A bass note: the degree one octave below the current octave, with the scale and ♭ / ♯.
+      if (h.bass) {
+        const atom = H.degreeAtom(h.degree, clamp(this.octave - 1, -3, 3), clamp(this.scaleAlters[h.degree - 1] + this.alter, -2, 2));
+        return { atom, notes: [this.context.pitch(atom)] };
+      }
       // b / # move a melody note by its accidental (3 → 3b); a chord moves as a whole.
       const shift = h.harmony ? this.alter : 0;
       const soprano = h.degree === undefined ? '' : H.degreeAtom(h.degree,
@@ -197,7 +205,7 @@
         const next = this.sound(h);
         if (!next || (!force && next.atom === h.atom && next.notes.join() === h.notes.join())) continue;
         Object.assign(h, next);
-        actions.push({ type: 'retune', id, notes: h.notes, atom: h.atom, chord: Boolean(h.harmony) });
+        actions.push({ type: 'retune', id, notes: h.notes, atom: h.atom, chord: Boolean(h.harmony), bass: h.bass });
       }
       return actions;
     }
@@ -251,6 +259,13 @@
         this.modifiers.set(code, { kind: 'accidental', delta: key.delta, amount: this.baseAlter === key.delta ? 0 : key.delta, used: !this.idle });
         return this.retuneAll();
       }
+      if (key.kind === 'bass') {
+        if (this.held.has(code)) return [];
+        const h = { order: ++this.order, degree: key.degree, bass: true };
+        Object.assign(h, this.sound(h));
+        this.held.set(code, h);
+        return [{ type: 'on', id: code, notes: h.notes, atom: h.atom, bass: true }];
+      }
       if (key.kind === 'degree') {
         if (this.held.has(code)) return [];
         this.use();
@@ -287,7 +302,7 @@
         const harmony = { letter: key.letter, minor: key.minor, extensions: [], key: code };
         const letterChord = [...this.held].find(([, x]) => x.degree === undefined);
         // A chord held by its letter takes the new function; otherwise the latest held degree does.
-        const sopranos = letterChord ? [] : [...this.held].filter(([, x]) => x.degree !== undefined).sort((a, b) => b[1].order - a[1].order);
+        const sopranos = letterChord ? [] : [...this.held].filter(([, x]) => x.degree !== undefined && !x.bass).sort((a, b) => b[1].order - a[1].order);
         if (sopranos.length) { this.target = sopranos[0][0]; return this.change(sopranos[0][0], harmony); }
         const actions = [];
         if (letterChord) {

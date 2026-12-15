@@ -30,7 +30,7 @@ and the pad builds the chord in whatever key you are in.
 | `t` `s` `d` | The same functions as minor chords | Cm, Fm, Gm |
 | `P` / `p` | *Parallele*: the relative chord, as in `Tp` | `Tp` = Am |
 | `G` / `g` | *Gegenklang*: the counter chord, as in `Tg` | `Tg` = Em |
-| `D` after a function | Its dominant, as in `DD`, the double dominant | `DD` = D |
+| `SP` / `dP` | The double dominant and the subdominant's subdominant (`DD` and `SS` are script grammar, not pad keys) | `SP` = D, `dP` = B♭ |
 | `N` / `n` | A semitone up: the Neapolitan chord | `N` = D♭ |
 | `v` / `V` | Diminished / fully diminished seventh | `Dv` = B°, `Dvv` = B°⁷ |
 
@@ -41,6 +41,7 @@ The Roman numeral and chord symbol are shown beside the function, so you can rea
 - **Five themes**: Studio (dark), Paper, Mint, Pink and Hub (dark with amber, the original look), remembered in your browser.
 - **Smart voice leading** (on by default): each chord moves to the four-voice position nearest the one before.
 - **Smart octave with `o`** (on by default): each degree sounds in the octave nearest the note before (the **Auto** box under Octave); `o` turns it on and off.
+- **Bass with `Option`** (`Alt`): hold it and press `1`–`7` for a bass note one octave below, apart from the chord. Bass notes play and go to MIDI out but are not step recorded.
 - **Reset with `r`**: the **Reset** pad puts octave, ♭ / ♯, scale and color back to the start and turns off a latched `p` `g` `v` `'` `"` or bass figure.
 - **Piano and drum samples**: the built-in sound is a recorded grand piano, softened for a warmer tone, and a General MIDI drum kit from the MIT-licensed MuseScore General SoundFont (2.1 MB, fetched after your first key or tap; a synthesized tone plays until they arrive). Choose **Synth** under Output for a held tone.
 - **Space is the sustain pedal**: as in the editor's pad, hold `Space` and released notes ring on until it lifts; tap it with nothing held to keep the pedal on, and tap again to lift it. MIDI out sends the pedal as CC64 with its note-offs, so a DAW records it as played. **Sound on / off** sets the built-in sound only.
@@ -52,7 +53,7 @@ The Roman numeral and chord symbol are shown beside the function, so you can rea
   other key by the character printed on it (`;` and `:` are `Shift`+`,` and `Shift`+`.` on a German keyboard). A
   figure that a layout has only on the number row also works from the US position: on a German keyboard `Shift`+`Ä` gives `"`,
   the `-` key `/` and `Shift`+`-` `\`, and the `#` key is ♯; on a UK keyboard `Shift`+`'` gives `"` and `#` is ♯. **Keys at a glance** draws both guides: US (also Korean keyboards, which share the US keys) and German QWERTZ; it picks German for a German browser or keyboard and remembers your choice.
-- Real harmony, not chord presets: German function theory (`T S D`), relations (`Tp`, `DD`), sevenths, inversions,
+- Real harmony, not chord presets: German function theory (`T S D`), relations (`Tp`, `SP`), sevenths, inversions,
   diminished chords, suspensions and drop voicings, the same way TonalScript writes them.
 
 ## Try it
@@ -66,7 +67,7 @@ it make sound, then play:
 | `Shift`+`T` | C major chord | `T` |
 | hold `5`, then `Shift`+`D` | G major chord with G on top | `5D` |
 | hold `Shift`+`D`, press `'` | G7 | `D'` |
-| hold `Shift`+`D`, tap the on-screen **D** pad | D major, the dominant of the dominant | `DD` |
+| hold `Shift`+`S`, press `Shift`+`P` | D major, the dominant of the dominant | `SP` |
 | `Shift`+`T` with `p`, in either order | A minor, the relative of C | `Tp` |
 | hold `Shift`+`T`, press `,` | C major with E in the bass | `T,` |
 
