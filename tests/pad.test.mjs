@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 
 // Load the browser scripts the way the page does: one shared global.
-const context = {};
+const context = { URL };
 for (const file of ['harmony', 'analysis', 'voicing', 'recorder', 'keyboard', 'drums', 'sound', 'i18n']) runInNewContext(readFileSync(new URL('../src/' + file + '.js', import.meta.url), 'utf8'), context);
 const P = context.TonalPad;
 /** Arrays made inside the script context are compared by value. */
@@ -438,4 +438,26 @@ test('Option + degree plays a separate bass note an octave below', () => {
   assert.ok(plain(k.setOctave(-1)).some(a => a.id === 'Digit1+alt' && a.notes[0] === 36));
   assert.deepEqual(plain(k.up('Digit1+alt')), [{ type: 'off', id: 'Digit1+alt' }]);
   assert.ok(k.held.has('Digit5'));
+});
+
+test('changing Pad language updates the editor and homepage links and keeps unrelated URLs intact', () => {
+  const links = [
+    { href: 'https://tonalscript.com/' },
+    { href: 'https://app.tonalscript.com/?mode=play#score' },
+    { href: 'https://github.com/tonalhub/tonal-pad' },
+  ];
+  const root = {
+    querySelectorAll: selector => selector === '[data-i18n] a[href]' ? links : [],
+    ownerDocument: { createTreeWalker: () => ({ nextNode: () => null }) },
+  };
+  for (const lang of ['ko', 'de', 'en']) {
+    P.i18n.apply(lang, root);
+    assert.equal(links[0].href, 'https://tonalscript.com/' + (lang === 'en' ? '' : lang + '/') + '?lang=' + lang);
+    assert.equal(links[1].href, 'https://app.tonalscript.com/?mode=play&lang=' + lang + '#score');
+    assert.equal(links[2].href, 'https://github.com/tonalhub/tonal-pad');
+    const suffix = lang === 'en' ? '' : '.' + lang;
+    const manual = readFileSync(new URL('../manual' + suffix + '.html', import.meta.url), 'utf8');
+    assert.ok(manual.includes('grammar/GRAMMAR' + suffix + '.md"'));
+    assert.ok(manual.includes('href="https://app.tonalscript.com/?lang=' + lang + '"'));
+  }
 });

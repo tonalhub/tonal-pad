@@ -37,7 +37,7 @@
       '▶ Hear a demo': '▶ 데모 듣기', '■ Stop demo': '■ 데모 정지', 'See every key': '전체 키 보기',
       'Chords by function': '기능으로 코드 연주', 'Roman numerals, live': '로마 숫자 실시간 표시', 'MIDI out, no install': '설치 없는 MIDI 출력',
       'Step record → MIDI and score': '스텝 녹음 → MIDI·악보',
-      'I, V⁶₅, vii°⁷ — labelled the way the TonalScript editor analyses them.': 'I, V⁶₅, vii°⁷ — TonalScript 에디터와 같은 방식으로 분석해 표시합니다.',
+      'I, V⁶₅, vii°⁷ — labelled the way the TonalScript editor analyses them.': 'I, V⁶₅, vii°⁷ — TonalScript 편집기와 같은 방식으로 분석해 표시합니다.',
       'Web MIDI sends notes to any port: IAC, loopMIDI, a hardware synth or your DAW.': 'Web MIDI로 IAC, loopMIDI, 하드웨어 신시사이저, DAW 등 모든 포트에 음을 보냅니다.',
       // Display and recorder
       'Now playing': '현재 연주', 'Roman numeral and chord symbol, as TonalScript analyses them': 'TonalScript 분석에 따른 로마 숫자와 코드 기호',
@@ -66,7 +66,7 @@
       // Steps panel
       'Steps': '스텝', 'Record what you play as steps (the recorder appears above the pads)': '연주를 스텝으로 녹음 (녹음기는 패드 위에 나타납니다)',
       'Recorded steps': '녹음된 스텝', 'Open in TonalScript': 'TonalScript에서 열기', 'Copy text': '텍스트 복사', 'Clear': '지우기',
-      'Open the steps as a score in the TonalScript editor': '스텝을 TonalScript 에디터에서 악보로 열기',
+      'Open the steps as a score in the TonalScript editor': '스텝을 TonalScript 편집기에서 악보로 열기',
       '{0} step': '스텝 {0}개', '{0} steps': '스텝 {0}개', '{0} bar': '{0}마디', '{0} bars': '{0}마디',
       'No steps yet — press Step record, then play': '아직 스텝이 없습니다. 스텝 녹음을 누르고 연주하십시오.',
       'Recording — play 1–9': '녹음 중 — 1–9를 치십시오', 'Recording — play a chord or note': '녹음 중 — 코드나 음을 연주하십시오',
@@ -75,7 +75,7 @@
       'US and Korean keyboards share this layout': 'US 키보드와 한국어 키보드는 배열이 같습니다', 'German QWERTZ keyboard': '독일어 QWERTZ 키보드',
       'degree': '도수', 'octave ↓': '옥타브 ↓', 'octave ↑': '옥타브 ↑', 'arpeggio': '분산화음', 'rest': '쉼표', '♭ flat': '♭ 플랫', '♯ sharp': '♯ 샤프',
       'reset': '초기화', 'tonic': '토닉', 'smart octave': '스마트 옥타브', 'relative': '평행', 'subdominant': '서브도미넌트', 'dominant': '도미넌트',
-      'counter': '반대 관계', '7th · ⇧ maj7': '7 · ⇧ maj7', '♯ sharp · ⇧ 7th': '♯ 샤프 · ⇧ 7', ['major: ' + FUNCS]: '장조: ' + FUNCS,
+      'counter': '반평행', '7th · ⇧ maj7': '7 · ⇧ maj7', '♯ sharp · ⇧ 7th': '♯ 샤프 · ⇧ 7', ['major: ' + FUNCS]: '장조: ' + FUNCS,
       'dim · ⇧ dim7': '감 · ⇧ 감7', '♭ (as ß)': '♭ (ß 위치)', 'semitone up': '반음 올림', 'maj ⇄ min': '장 ⇄ 단',
       'bass 3rd · ⇧ 7th': '베이스 3 · ⇧ 7', 'bass root · ⇧ 5th': '베이스 근음 · ⇧ 5', 'bass 2nd · ⇧ 4th': '베이스 2 · ⇧ 4',
       'Space': '스페이스', 'sustain: hold, tap = stay': '서스테인: 누름, 탭 = 유지', 'scale': '음계', '↑ color': '↑ 컬러', '↓ color': '↓ 컬러',
@@ -86,13 +86,13 @@
       'bass drum': '베이스 드럼', 'snare': '스네어', 'closed hi-hat': '클로즈 하이햇', 'low tom': '로우 탐', 'mid tom': '미드 탐', 'hi tom': '하이 탐',
       'crash': '크래시', 'ride': '라이드', 'open hi-hat': '오픈 하이햇', 'lower / ghost': '낮게 / 고스트', 'alternate': '대체', 'tambourine': '탬버린',
       'pedal hi-hat': '페달 하이햇', 'accent': '악센트',
-      "Drums — 1–9 or the editor's letters": '드럼 — 1–9 또는 에디터의 글자', 'Hold with a drum: lower / ghost, alternate, accent': '드럼과 함께 누름: 낮게 / 고스트, 대체, 악센트',
+      "Drums — 1–9 or the editor's letters": '드럼 — 1–9 또는 편집기의 입력 문자', 'Hold with a drum: lower / ghost, alternate, accent': '드럼과 함께 누름: 낮게 / 고스트, 대체, 악센트',
       'How to play': '연주 방법', 'Do this': '조작', 'You get': '결과', 'Any keyboard': '모든 키보드',
       // Pad titles (keyboard.js); the key in parentheses is kept
       'Degree {0} — the top note while held': '{0}도 — 누르고 있는 동안 맨 위 음',
       'Tonic, major': '토닉, 장화음', 'Subdominant, major': '서브도미넌트, 장화음', 'Dominant, major': '도미넌트, 장화음', 'Semitone up, major': '반음 위, 장화음',
       'Tonic, minor': '토닉, 단화음', 'Subdominant, minor': '서브도미넌트, 단화음', 'Dominant, minor': '도미넌트, 단화음', 'Semitone up, minor': '반음 위, 단화음',
-      'Relation P': '평행 P', 'Relation G': '반대 관계 G', 'Relation p': '평행 p', 'Relation g': '반대 관계 g', 'Fully diminished': '감7화음', 'Diminished': '감화음',
+      'Relation P': '평행 P', 'Relation G': '반평행 G', 'Relation p': '평행 p', 'Relation g': '반평행 g', 'Fully diminished': '감7화음', 'Diminished': '감화음',
       'Bass: {0} ({1})': '베이스: {0} ({1})', 'root': '근음', 'third': '3음', 'fifth': '5음', 'seventh': '7음', 'second': '2음', 'fourth': '4음',
       "Minor seventh (')": "단7도 (')", 'Major seventh (")': '장7도 (")',
       ' — hold with a chord (either order), or tap to keep it on': ' — 코드와 함께 누름(순서 무관) 또는 탭하면 유지',
@@ -114,7 +114,7 @@
       'MIDI is ready. Choose an output.': 'MIDI가 준비되었습니다. 출력을 고르십시오.',
       'MIDI is ready, but no output was found. Connect a device or start a virtual MIDI port, then it appears here.': 'MIDI가 준비되었지만 출력이 없습니다. 장치를 연결하거나 가상 MIDI 포트를 켜면 여기에 나타납니다.',
       'Sending to {0}, channel {1}.': '{0}(으)로 보냅니다. 채널 {1}.', 'MIDI out is off.': 'MIDI 출력이 꺼졌습니다.',
-      'Copied. Paste it into the TonalScript editor.': '복사했습니다. TonalScript 에디터에 붙여 넣으십시오.',
+      'Copied. Paste it into the TonalScript editor.': '복사했습니다. TonalScript 편집기에 붙여 넣으십시오.',
       'Copy the selected text with Ctrl+C or ⌘C.': '선택된 텍스트를 Ctrl+C 또는 ⌘C로 복사하십시오.',
       'The browser blocked the mini window. Allow pop-ups for this page, or add ?mini to the address.': '브라우저가 미니 창을 막았습니다. 이 페이지의 팝업을 허용하거나 주소에 ?mini를 붙이십시오.',
       'The MIDI output was disconnected.': 'MIDI 출력이 연결 해제되었습니다.',
@@ -225,14 +225,14 @@
       f4: '코드 하나가 스텝 하나입니다. <code>.mid</code> 파일로 저장하거나 TonalScript에서 악보로 여십시오.',
       drumhint: '<kbd>1</kbd>–<kbd>9</kbd>, 숫자 키패드 또는 글자 <kbd>k</kbd> <kbd>s</kbd> <kbd>x</kbd> … · <kbd>-</kbd> 낮게 / 고스트, <kbd>+</kbd> 대체, <kbd>Shift</kbd> 악센트: 드럼과 함께 누르거나, 혼자 탭하면 유지',
       stepshow: '위에서 자유롭게 연주하십시오. 연주를 남기려면 <b>스텝 녹음</b>을 누릅니다. 코드나 드럼 한 번이 스텝 하나가 되며, 스텝은 TonalScript에서 악보로 열거나 MIDI 파일로 저장할 수 있습니다.',
-      scriptlabel: 'TonalScript 텍스트 — <a href="https://app.tonalscript.com">TonalScript 에디터</a>에서 열면 악보, 코드 기호, 로마 숫자, 내보내기를 이용할 수 있습니다',
+      scriptlabel: 'TonalScript 텍스트 — <a href="https://app.tonalscript.com">TonalScript 편집기</a>에서 열면 악보, 코드 기호, 로마 숫자, 내보내기를 이용할 수 있습니다',
       h1: '5를 누른 채 T: G가 맨 위에 있는 C 장화음, <code>5T</code>로 적습니다.',
       k2: '<kbd>Shift</kbd>+<kbd>D</kbd> 다음 <kbd>\'</kbd>',
       h2: 'D를 누른 채 7음 추가: G7, <code>D\'</code>, V⁷. <kbd>,</kbd>도 누르면 베이스가 3음이 됩니다: <code>D\',</code>, V⁶₅. 7음처럼 베이스 기호(<kbd>.</kbd> <kbd>,</kbd> <kbd>:</kbd> <kbd>;</kbd> <kbd>/</kbd> <kbd>\\</kbd>)도 코드와 함께 누르는 동안 적용되며, 혼자 탭하면 다시 탭할 때까지 모든 코드에 유지됩니다.',
       k3: '<kbd>p</kbd> 다음 <kbd>Shift</kbd>+<kbd>T</kbd>',
       h3: '평행 단화음, C장조에서 A단화음(<code>Tp</code>, vi). 관계는 다시 누를 때까지 유지됩니다.',
       k4: '<kbd>Shift</kbd>+<kbd>S</kbd> 후 <kbd>Shift</kbd>+<kbd>P</kbd>',
-      h4: 'C장조에서 <code>SP</code>(II)는 겹딸림화음인 D장화음입니다. <kbd>D</kbd> 후 <kbd>Shift</kbd>+<kbd>P</kbd>는 B♭(<code>dP</code>, ♭VII)입니다. <code>DD</code>와 <code>SS</code>는 스크립트 문법이며 패드 키가 아닙니다.',
+      h4: 'C장조에서 <code>SP</code>(II)는 더블 도미넌트인 D장화음입니다. <kbd>D</kbd> 후 <kbd>Shift</kbd>+<kbd>P</kbd>는 B♭(<code>dP</code>, ♭VII)입니다. <code>DD</code>와 <code>SS</code>는 스크립트 문법이며 패드 키가 아닙니다.',
       k5: '<kbd>Shift</kbd>+<kbd>V</kbd> 다음 <kbd>Shift</kbd>+<kbd>D</kbd>',
       h5: '이끈음 위의 감7화음(<code>Dvv</code>, vii°⁷).',
       h6: '플랫 / 샤프, 반음 아래 / 위: 음도와 함께 누르면 순서와 관계없이 누르는 동안만 이동합니다. 아무것도 연주하지 않고 탭하면 고정되고(불이 켜짐), 다시 탭하면 풀립니다. 다른 쪽을 탭하면 바뀝니다. 겹샤프·겹플랫은 되지 않습니다. <kbd>b</kbd>도 내립니다. 어느 키보드 배열이든 <kbd>0</kbd> 오른쪽의 두 키입니다. <kbd>Shift</kbd>+<kbd>3</kbd>은 그대로 3도입니다.',
@@ -242,10 +242,10 @@
       h9: '초기화: 옥타브, ♭ / ♯, 음계, 컬러를 처음으로 되돌리고 <kbd>p</kbd> <kbd>g</kbd> <kbd>v</kbd> <kbd>\'</kbd> <kbd>"</kbd> 선택과 베이스 기호를 끕니다. 분산화음과 서스테인 페달은 그대로입니다.',
       h10: '<kbd>-</kbd> / <kbd>=</kbd>와 같은 방식의 서스테인 페달: 음 위에서 누르고 있으면 그동안 지속되고, 아무것도 누르지 않은 채 탭하면 유지됩니다(다시 탭하면 해제). 뗀 음은 페달을 뗄 때까지 울립니다. MIDI 출력은 페달을 CC64로 보내므로 DAW에 녹음됩니다.',
       h11: '<kbd>0</kbd>은 스크립트에서처럼 쉼표입니다. 스텝 녹음 중에 누르면 <b>쉼표</b> 버튼처럼 현재 길이의 쉼표가 들어갑니다. <kbd>a</kbd>는 분산화음을 켜고 끕니다.',
-      hvoicing: '<b>보이싱.</b> <i>밀집</i>은 TonalScript 에디터처럼 각 코드를 맨 위 음 아래 밀집 배치로 연주합니다. 기본값인 <i>스마트 보이스 리딩</i>은 각 코드를 직전 코드에 가장 가까운 4성부 배치로 옮깁니다. 베이스는 근음 또는 고른 베이스, 누르고 있는 맨 위 음은 맨 위에 둡니다. <i>파워 코드</i>는 근음, 5음, 옥타브를 연주합니다.',
+      hvoicing: '<b>보이싱.</b> <i>밀집</i>은 TonalScript 편집기처럼 각 코드를 맨 위 음 아래 밀집 배치로 연주합니다. 기본값인 <i>스마트 보이스 리딩</i>은 각 코드를 직전 코드에 가장 가까운 4성부 배치로 옮깁니다. 베이스는 근음 또는 고른 베이스, 누르고 있는 맨 위 음은 맨 위에 둡니다. <i>파워 코드</i>는 근음, 5음, 옥타브를 연주합니다.',
       hmini: '<b>미니 컨트롤러.</b> 미니 창에는 표시부, 녹음기, 패드만 있어 DAW 옆에 둘 수 있습니다. 패드는 언제든 마우스로 누를 수 있고, 컴퓨터 키는 미니 창에 포커스가 있을 때 연주됩니다.',
-      hminor: '숫자는 장조와 단조 모두 조의 으뜸음에서 시작하는 장음계의 도수입니다. A단조의 자연단음계 3음은 <code>3b</code>입니다. <kbd>←</kbd> <kbd>→</kbd>로 단음계를 고르면 숫자만으로 연주할 수 있습니다.',
-      footer: '토널패드는 MIT 라이선스의 오픈 소스입니다. 음악을 위한 텍스트 언어 <a href="https://tonalscript.com">TonalScript</a>로 적으며, 스텝은 <a href="https://app.tonalscript.com">TonalScript 에디터</a>에서 열어 악보, 재생, 내보내기에 쓸 수 있습니다.',
+      hminor: '숫자는 장조와 단조 모두 해당 조의 토닉에서 시작하는 장음계의 도수입니다. A단조의 자연단음계 3음은 <code>3b</code>입니다. <kbd>←</kbd> <kbd>→</kbd>로 단음계를 고르면 숫자만으로 연주할 수 있습니다.',
+      footer: '토널패드는 MIT 라이선스의 오픈 소스입니다. 음악을 위한 텍스트 언어 <a href="https://tonalscript.com">TonalScript</a>로 적으며, 스텝은 <a href="https://app.tonalscript.com">TonalScript 편집기</a>에서 열어 악보, 재생, 내보내기에 쓸 수 있습니다.',
     },
     de: {
       lead: '<kbd>1</kbd>–<kbd>7</kbd> spielen Tonstufen, <kbd>T</kbd> <kbd>S</kbd> <kbd>D</kbd> Akkorde nach ihrer harmonischen Funktion, wie in der <i>Funktionstheorie</i>. Jeder Akkord zeigt beim Spielen seine römische Stufe. Schick alles direkt aus Chrome an deine DAW, nimm eine Akkordfolge Schritt für Schritt auf und speichere sie als MIDI-Datei oder öffne sie als Noten. Wähl oben <b>Schlagzeug</b>, und die Zifferntasten werden zum Drum-Pad.',
@@ -313,6 +313,16 @@
       if (!originalHtml.has(el)) originalHtml.set(el, el.innerHTML);
       const html = lang === 'en' ? originalHtml.get(el) : (HTML[lang] || {})[el.dataset.i18n];
       if (html !== undefined && el.innerHTML !== html) el.innerHTML = html;
+    }
+    // Localized HTML replaces the anchors on every switch. Send the same choice
+    // to the editor and use the published homepage path even on a first visit.
+    for (const link of root.querySelectorAll('[data-i18n] a[href]')) {
+      const url = new URL(link.href);
+      if (url.origin === 'https://tonalscript.com' && ['/', '/ko/', '/de/'].includes(url.pathname)) {
+        url.pathname = lang === 'en' ? '/' : '/' + lang + '/';
+      } else if (url.origin !== 'https://app.tonalscript.com') continue;
+      url.searchParams.set('lang', lang);
+      link.href = url.href;
     }
     const walker = root.ownerDocument.createTreeWalker(root, 4 /* NodeFilter.SHOW_TEXT */);
     for (let node; (node = walker.nextNode());) {
