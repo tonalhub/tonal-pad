@@ -461,3 +461,21 @@ test('changing Pad language updates the editor and homepage links and keeps unre
     assert.ok(manual.includes('href="https://app.tonalscript.com/?lang=' + lang + '"'));
   }
 });
+
+test('the language picker announces its label in the selected language and keeps native option names', () => {
+  const selector = {
+    id: 'lang', label: 'Language', closest: () => selector, hasAttribute: key => key === 'aria-label',
+    getAttribute() { return this.label; }, setAttribute(key, value) { this.label = value; },
+  };
+  const option = { ...selector, id: '', label: 'Language' };
+  const root = {
+    querySelectorAll: selectorText => selectorText.includes('[aria-label]') ? [selector, option] : [],
+    ownerDocument: { createTreeWalker: () => ({ nextNode: () => null }) },
+  };
+  for (const [lang, label] of [['ko', '언어'], ['de', 'Sprache'], ['en', 'Language']]) {
+    P.i18n.apply(lang, root);
+    assert.equal(selector.label, label);
+    assert.equal(option.label, 'Language');
+  }
+  assert.equal(P.i18n.t('ko', 'Key'), '조성');
+});

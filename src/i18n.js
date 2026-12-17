@@ -54,7 +54,7 @@
       'Port': '포트', 'Off': '끔', 'Velocity': '벨로시티', 'Built-in sound': '내장 소리', 'Tone': '음색', 'Piano': '피아노', 'Synth': '신스',
       'The built-in sound: a piano that rings and dies away, or a soft synth that holds': '내장 소리: 울리고 사라지는 피아노 또는 길게 이어지는 부드러운 신스',
       // Play panel
-      'Play': '연주', 'Key': '조', 'Major': '장조', 'Minor': '단조', 'Scale': '음계', 'Previous scale': '이전 음계', 'Next scale': '다음 음계',
+      'Play': '연주', 'Key': '조성', 'Major': '장조', 'Minor': '단조', 'Scale': '음계', 'Previous scale': '이전 음계', 'Next scale': '다음 음계',
       'Voicing': '보이싱', 'Close': '밀집', 'Smart voice leading': '스마트 보이스 리딩', 'Power chord': '파워 코드', 'Smart': '스마트', 'Power': '파워',
       'Octave': '옥타브', 'Octave down': '옥타브 내림', 'Octave up': '옥타브 올림', 'Auto': '자동', 'auto': '자동', 'Oct {0}': '옥타브 {0}',
       'Color': '컬러', 'Chord color down': '코드 컬러 내림', 'Chord color up': '코드 컬러 올림', 'Plain': '기본',
@@ -339,7 +339,8 @@
       originalText.set(node, { en, shown: text });
     }
     for (const el of root.querySelectorAll('[title],[aria-label],optgroup[label]')) {
-      if (el.closest('#lang')) continue;
+      // Keep native option names, but translate the selector’s own accessible name.
+      if (el.id !== 'lang' && el.closest('#lang')) continue;
       let saved = originalAttr.get(el);
       if (!saved) originalAttr.set(el, saved = {});
       for (const name of ['title', 'aria-label', 'label']) {
