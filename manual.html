@@ -6,6 +6,15 @@
 <link rel="alternate" hreflang="en" href="manual.html">
 <link rel="alternate" hreflang="ko" href="manual.ko.html">
 <link rel="alternate" hreflang="de" href="manual.de.html">
+<link rel="alternate" hreflang="es" href="manual.es.html">
+<link rel="alternate" hreflang="ja" href="manual.ja.html">
+<link rel="alternate" hreflang="fr" href="manual.fr.html">
+<link rel="alternate" hreflang="pt" href="manual.pt.html">
+<link rel="alternate" hreflang="it" href="manual.it.html">
+<link rel="alternate" hreflang="zh" href="manual.zh.html">
+<link rel="alternate" hreflang="pl" href="manual.pl.html">
+<link rel="alternate" hreflang="tr" href="manual.tr.html">
+<link rel="alternate" hreflang="ru" href="manual.ru.html">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TonalPad manual — how the keys work</title>
 <meta name="description" content="How TonalPad turns German function theory into a computer keyboard: the design principles, every chord on the twelve roots, inversions, twelve scales and the Tonnetz harmony map.">
@@ -40,10 +49,8 @@ a{color:var(--link)}
 .brand{font-weight:700}
 .top .open{text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:.3rem .9rem;color:var(--ink)}
 .top{flex-wrap:wrap}.top>*{white-space:nowrap}
-.langs{display:flex;gap:.2rem;margin-left:auto}
+.langs{margin-left:auto;font:inherit;font-size:.9rem;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:.35rem .6rem}
 html[lang=ko] body{word-break:keep-all}
-.langs a{text-decoration:none;color:var(--muted);font-size:.85rem;padding:.2rem .5rem;border-radius:999px}
-.langs a[aria-current]{color:var(--on-ink);background:var(--on)}
 nav.toc{display:flex;flex-wrap:wrap;gap:.4rem;margin:1rem 0 0}
 nav.toc a{font-size:.85rem;text-decoration:none;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:.15rem .7rem}
 h1{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.1;letter-spacing:-.02em;margin:.2rem 0 .8rem}
@@ -70,12 +77,12 @@ tbody th{white-space:nowrap}
 .tonnetz .node circle{fill:var(--bg);stroke:var(--accent);stroke-width:2}
 .tonnetz .node text{font-size:14px}
 footer{margin-top:3rem;color:var(--muted);font-size:.85rem}
-@media (max-width:560px){th,td{padding:.4rem .35rem}.langs{order:3;width:100%;margin-left:-.5rem}}
+@media (max-width:560px){th,td{padding:.4rem .35rem}}
 </style>
 </head>
 <body>
 <main>
-<header class="top"><span class="brand">TonalPad · Manual</span><nav class="langs" aria-label="Language"><a href="manual.html" hreflang="en" lang="en" aria-current="page">English</a><a href="manual.ko.html" hreflang="ko" lang="ko">한국어</a><a href="manual.de.html" hreflang="de" lang="de">Deutsch</a></nav><a class="open" href="./?lang=en">Open the pad</a></header>
+<header class="top"><span class="brand">TonalPad · Manual</span><select class="langs" aria-label="Language" onchange="location.href='manual'+(this.value==='en'?'':'.'+this.value)+'.html'+location.hash"><option value="en" selected>English</option><option value="ko">한국어</option><option value="de">Deutsch</option><option value="es">Español</option><option value="ja">日本語</option><option value="fr">Français</option><option value="pt">Português</option><option value="it">Italiano</option><option value="zh">中文</option><option value="pl">Polski</option><option value="tr">Türkçe</option><option value="ru">Русский</option></select><a class="open" href="./?lang=en">Open the pad</a></header>
 
 <h1>How the keys work</h1>
 <p class="lead">German function theory (<i>Funktionstheorie</i>) names every chord by what it does in a key, and those names need only a handful of letters. TonalPad puts those letters on the computer keyboard. This manual explains the principles behind the keys, how to reach any chord on the twelve roots, and the harmony map underneath.</p>
@@ -135,7 +142,7 @@ footer{margin-top:3rem;color:var(--muted);font-size:.85rem}
 <p class="note">Read a row as a route. <code>tP</code> is the relative major of the tonic minor (E♭), <code>tG</code> its counter chord (A♭), <code>SN</code> the Neapolitan of the subdominant (G♭). Add <kbd>'</kbd> for a seventh and a figure for the bass to any of them. Each entry is the shortest route the pad's own engine finds; other routes reach the same chord.</p>
 
 <h2 id="inversions">6. Inversions</h2>
-<p>The bass figure chooses which chord tone is lowest. With a seventh, the four classical inversions follow; <kbd>/</kbd> and <kbd>\</kbd> put the second or fourth below a plain triad. On <code>T</code> in C:</p>
+<p>The bass figure chooses which chord tone is lowest. With a seventh, the four classical positions follow: root position and three inversions; <kbd>/</kbd> and <kbd>\</kbd> put the second or fourth below a plain triad. On <code>T</code> in C:</p>
 <div class="wrap"><table>
 <thead><tr><th>Keys</th><th>Chord</th><th>Symbol</th><th>Roman</th><th>Notes, low to high</th></tr></thead>
 <tbody>

@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%23171819%22/%3E%3Crect x=%226%22 y=%226%22 width=%229%22 height=%229%22 rx=%222%22 fill=%22%23f2f2f3%22/%3E%3Crect x=%2217%22 y=%226%22 width=%229%22 height=%229%22 rx=%222%22 fill=%22%23555%22/%3E%3Crect x=%226%22 y=%2217%22 width=%229%22 height=%229%22 rx=%222%22 fill=%22%23555%22/%3E%3Crect x=%2217%22 y=%2217%22 width=%229%22 height=%229%22 rx=%222%22 fill=%22%23555%22/%3E%3C/svg%3E">
+<link rel="alternate" hreflang="en" href="manual.html">
+<link rel="alternate" hreflang="ko" href="manual.ko.html">
+<link rel="alternate" hreflang="de" href="manual.de.html">
+<link rel="alternate" hreflang="es" href="manual.es.html">
+<link rel="alternate" hreflang="ja" href="manual.ja.html">
+<link rel="alternate" hreflang="fr" href="manual.fr.html">
+<link rel="alternate" hreflang="pt" href="manual.pt.html">
+<link rel="alternate" hreflang="it" href="manual.it.html">
+<link rel="alternate" hreflang="zh" href="manual.zh.html">
+<link rel="alternate" hreflang="pl" href="manual.pl.html">
+<link rel="alternate" hreflang="tr" href="manual.tr.html">
+<link rel="alternate" hreflang="ru" href="manual.ru.html">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual de TonalPad — cómo funcionan las teclas</title>
+<meta name="description" content="Cómo TonalPad lleva la teoría funcional alemana al teclado de la computadora: los principios de diseño, todos los acordes sobre las doce fundamentales, las inversiones, doce escalas y el Tonnetz, el mapa de la armonía.">
+<script>document.documentElement.dataset.theme=(()=>{try{const t=localStorage.getItem('tonal-pad-theme');if(t==='mono')return 'mint';if(['studio','paper','mint','pink','hub'].includes(t))return t}catch{}return matchMedia('(prefers-color-scheme: light)').matches?'paper':'studio'})()</script>
+<style>
+:root,[data-theme=studio]{
+  --bg:#0c0c0d;--panel:#151516;--panel-2:#1c1c1e;--ink:#ededee;--muted:#98989d;--line:#2a2a2d;
+  --degree:#28282b;--degree-ink:#f5f5f6;--func:#1c1c1e;--func-ink:#c9c9ce;--mod:#18181a;--mod-ink:#b8b8bd;--bass:#18181a;--bass-ink:#d4d4d8;
+  --pad-line:transparent;--func-mark:#f2f2f3;--rec:#ff6b6b;--on:#f2f2f3;--on-ink:#0c0c0d;--link:#f2f2f3;
+  --lcd:#080809;--lcd-ink:#f5f5f6;--lcd-dim:#8a8a90;--lcd-line:#262629;--accent:#f2f2f3;--ok:#7ee2ad;
+  --func-font:ui-monospace,SFMono-Regular,Menlo,monospace;--radius:14px;color-scheme:dark}
+[data-theme=paper] .row-3 .pad,[data-theme=mint] .row-3 .pad,[data-theme=pink] .row-3 .pad{border-style:dashed}
+[data-theme=paper],[data-theme=mint],[data-theme=pink]{
+  --bg:#fafafa;--panel:#fff;--panel-2:#f5f5f5;--ink:#111;--muted:#6b6b6b;--line:#e3e3e3;
+  --degree:#f0f0f0;--degree-ink:#111;--func:#fff;--func-ink:#111;--mod:#fff;--mod-ink:#555;--bass:#fafafa;--bass-ink:#555;
+  --pad-line:#d6d6d6;--func-mark:transparent;--rec:#111;--link:#111;
+  --lcd:#e9f3ec;--lcd-ink:#0d1f14;--lcd-dim:#5e7466;--lcd-line:#cfe2d5;--ok:#0f8a4a;
+  --func-font:ui-monospace,SFMono-Regular,Menlo,monospace;color-scheme:light}
+[data-theme=paper]{--on:#3d3fb8;--on-ink:#fff;--accent:#3d3fb8;--link:#3d3fb8;--lcd:#eef0fb;--lcd-ink:#15163a;--lcd-dim:#666a8f;--lcd-line:#d9dcf3}
+[data-theme=mint]{--on:#3ddc84;--on-ink:#06331b;--accent:#0f8a4a}
+[data-theme=hub]{
+  --bg:#000;--panel:#141414;--panel-2:#1b1b1b;--ink:#fff;--muted:#9b9b9b;--line:#2a2a2a;
+  --degree:#262626;--degree-ink:#fff;--func:#1b1b1b;--func-ink:#ffa31a;--mod:#141414;--mod-ink:#c6c6c6;--bass:#141414;--bass-ink:#c6c6c6;
+  --pad-line:transparent;--func-mark:#ff9000;--rec:#ff5a4f;--on:#ff9000;--on-ink:#000;--link:#ffa31a;
+  --lcd:#000;--lcd-ink:#fff;--lcd-dim:#8a8a8a;--lcd-line:#262626;--accent:#ff9000;--ok:#7ee2ad;color-scheme:dark}
+[data-theme=pink]{--on:#f472a0;--on-ink:#fff;--accent:#d63d74;--lcd:#fcebf1;--lcd-ink:#2a1820;--lcd-dim:#86646f;--lcd-line:#f3d3df}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:52rem;margin:0 auto;padding:1.2rem 1rem 4rem}
+a{color:var(--link)}
+.top{display:flex;gap:.8rem;align-items:center;justify-content:space-between;margin:.4rem 0 1.4rem}
+.brand{font-weight:700}
+.top .open{text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:.3rem .9rem;color:var(--ink)}
+.top{flex-wrap:wrap}.top>*{white-space:nowrap}
+.langs{margin-left:auto;font:inherit;font-size:.9rem;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:.35rem .6rem}
+html[lang=ko] body{word-break:keep-all}
+nav.toc{display:flex;flex-wrap:wrap;gap:.4rem;margin:1rem 0 0}
+nav.toc a{font-size:.85rem;text-decoration:none;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:.15rem .7rem}
+h1{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.1;letter-spacing:-.02em;margin:.2rem 0 .8rem}
+h2{font-size:1.25rem;margin:2.6rem 0 .6rem;scroll-margin-top:1rem}
+.lead{color:var(--muted);font-size:1.05rem}
+code,kbd{font-family:var(--func-font);font-size:.92em}
+kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:0 .35rem;background:var(--panel);white-space:nowrap}
+code{color:var(--func-ink);font-weight:700}
+table{border-collapse:collapse;width:100%;margin:.2rem 0;font-size:.95rem}
+th,td{text-align:left;padding:.45rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child>*{border-bottom:0}
+thead th{color:var(--muted);font-weight:600;font-size:.85rem}
+tbody th{white-space:nowrap}
+.ch{font-weight:600}.ro{color:var(--muted)}
+.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);padding:.2rem .6rem;margin:.8rem 0}
+.note{border-left:3px solid var(--accent);padding:.2rem .9rem;color:var(--muted);margin:1rem 0}
+.tonnetz{width:100%;height:auto;display:block;margin:.6rem 0}
+.tonnetz polygon{stroke:var(--line);stroke-width:2}
+.tonnetz .maj polygon{fill:var(--panel-2)}
+.tonnetz .min polygon{fill:var(--panel)}
+.tonnetz text{text-anchor:middle;fill:var(--ink);font:600 15px system-ui,sans-serif}
+.tonnetz .fn{font-family:var(--func-font);font-weight:700;fill:var(--func-ink)}
+.tonnetz .q{font-size:12px;fill:var(--muted);font-weight:500}
+.tonnetz .node circle{fill:var(--bg);stroke:var(--accent);stroke-width:2}
+.tonnetz .node text{font-size:14px}
+footer{margin-top:3rem;color:var(--muted);font-size:.85rem}
+@media (max-width:560px){th,td{padding:.4rem .35rem}}
+</style>
+</head>
+<body>
+<main>
+<header class="top"><span class="brand">TonalPad · Manual</span><select class="langs" aria-label="Idioma" onchange="location.href='manual'+(this.value==='en'?'':'.'+this.value)+'.html'+location.hash"><option value="en">English</option><option value="ko">한국어</option><option value="de">Deutsch</option><option value="es" selected>Español</option><option value="ja">日本語</option><option value="fr">Français</option><option value="pt">Português</option><option value="it">Italiano</option><option value="zh">中文</option><option value="pl">Polski</option><option value="tr">Türkçe</option><option value="ru">Русский</option></select><a class="open" href="./?lang=es">Abrir el pad</a></header>
+
+<h1>Cómo funcionan las teclas</h1>
+<p class="lead">La teoría funcional alemana (<i>Funktionstheorie</i>) nombra cada acorde por lo que hace en una tonalidad, y para esos nombres bastan unas pocas letras. TonalPad pone esas letras en el teclado de la computadora. Este manual explica los principios que hay detrás de las teclas, cómo llegar a cualquier acorde sobre las doce fundamentales y el mapa de la armonía que hay debajo.</p>
+<nav class="toc" aria-label="Contenido"><a href="#shapes">Funciones principales</a><a href="#strokes">Relaciones</a><a href="#layers">Capas del acorde</a><a href="#gesture">Mantener o pulsar</a><a href="#roots">12 fundamentales</a><a href="#inversions">Inversiones</a><a href="#scales">12 escalas</a><a href="#tonnetz">Tonnetz</a></nav>
+
+<h2 id="shapes">1. Tres funciones principales: T, S, D</h2>
+<p>Toda tonalidad tiene tres funciones principales: la <b>tónica</b> <kbd>T</kbd> (reposo), la <b>subdominante</b> <kbd>S</kbd> (alejamiento) y la <b>dominante</b> <kbd>D</kbd> (tensión que lleva de vuelta al reposo). En Do mayor son C, F y G. Todo lo demás en el pad se deriva de estas tres.</p>
+<p><b>La mayúscula o la minúscula indica el modo.</b> Como en la notación de Riemann, la mayúscula es un acorde mayor y la minúscula, uno menor: <kbd>Shift</kbd>+<kbd>T</kbd> es <code>T</code> (C) y <kbd>t</kbd> sola es <code>t</code> (Cm). La misma regla vale para todas las letras, así que la propia tecla Shift decide el modo.</p>
+
+<h2 id="strokes">2. Relaciones: una letra más</h2>
+<p>Una letra más convierte una función en un acorde emparentado.</p>
+<div class="wrap"><table>
+<thead><tr><th>Tecla</th><th>Nombre</th><th>Qué hace</th><th>En Do mayor</th></tr></thead>
+<tbody>
+<tr><th><kbd>p</kbd> <kbd>P</kbd></th><td><i>Parallele</i></td><td>El acorde relativo, a una tercera menor de distancia dentro de la misma escala</td><td><code>Tp</code> Am, <code>Sp</code> Dm, <code>tP</code> E♭</td></tr>
+<tr><th><kbd>g</kbd> <kbd>G</kbd></th><td><i>Gegenklang</i></td><td>El acorde contrarrelativo, a una tercera mayor en el sentido contrario</td><td><code>Tg</code> Em, <code>TG</code> E, <code>tG</code> A♭</td></tr>
+<tr><th><kbd>n</kbd> <kbd>N</kbd></th><td><i>Neapolitaner</i></td><td>El acorde un semitono más arriba (napolitano)</td><td><code>N</code> D♭, <code>SN</code> G♭</td></tr>
+<tr><th><kbd>v</kbd> <kbd>V</kbd></th><td><i>verkürzt</i></td><td>La función sin su fundamental: una tríada disminuida sobre su tercera; <kbd>V</kbd> da el acorde de séptima disminuida completo</td><td><code>Dv</code> B°, <code>Dvv</code> B°⁷</td></tr>
+</tbody></table></div>
+<p><b>Los caminos de dos letras</b> unen una función y una relación. El pad no tiene letras dobles: <code>DD</code> y <code>SS</code> pertenecen a la gramática del script de TonalScript. En el pad, los mismos acordes son <code>SP</code>, Re mayor (la dominante de la dominante, II en Do mayor), y <code>dP</code>, B♭ (la subdominante de la subdominante, ♭VII). Mantén pulsada la primera letra y pulsa la siguiente: <kbd>Shift</kbd>+<kbd>S</kbd> y después <kbd>Shift</kbd>+<kbd>P</kbd> da <code>SP</code>; <kbd>D</kbd> y después <kbd>Shift</kbd>+<kbd>P</kbd> da <code>dP</code>; <kbd>Shift</kbd>+<kbd>S</kbd> y después <kbd>Shift</kbd>+<kbd>N</kbd> da <code>SN</code>.</p>
+
+<h2 id="layers">3. Un acorde en tres capas</h2>
+<p>Un acorde de TonalPad se decide en tres pasos, en el orden en que TonalScript los escribe: la nota superior, la función y el bajo. Cada uno tiene su propia fila de teclas.</p>
+<div class="wrap"><table>
+<thead><tr><th>Capa</th><th>Teclas</th><th>Ejemplo</th></tr></thead>
+<tbody>
+<tr><th>Nota superior</th><td>la fila de números, <kbd>1</kbd>–<kbd>7</kbd></td><td><code>5D</code>: Sol mayor con D arriba</td></tr>
+<tr><th>Función</th><td>las filas de letras: <kbd>T</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>N</kbd> con <kbd>p</kbd> <kbd>g</kbd> <kbd>v</kbd></td><td><code>Tp</code>, <code>SP</code>, <code>Dvv</code></td></tr>
+<tr><th>Séptima</th><td><kbd>'</kbd> séptima menor, <kbd>"</kbd> séptima mayor</td><td><code>D'</code> G7, <code>T"</code> Cmaj7</td></tr>
+<tr><th>Bajo</th><td><kbd>.</kbd> fundamental, <kbd>,</kbd> tercera, <kbd>:</kbd> quinta, <kbd>;</kbd> séptima, <kbd>/</kbd> segunda, <kbd>\</kbd> cuarta</td><td><code>D',</code> G7/B, V⁶₅</td></tr>
+</tbody></table></div>
+<p>Un acorde completo se lee como una palabra: <code>5D',</code> es G7 con D arriba y B en el bajo, V⁶₅. Mantén pulsado <kbd>5</kbd>, pulsa <kbd>Shift</kbd>+<kbd>D</kbd> y añade <kbd>'</kbd> y <kbd>,</kbd>.</p>
+
+<h2 id="gesture">4. Un solo gesto: mantener, o pulsar una vez para fijar</h2>
+<p>Todas las teclas que cambian un acorde siguen una misma regla. Si la mantienes junto con un acorde, en cualquier orden, actúa mientras la mantienes. Si la pulsas sola una vez, queda fija para todos los acordes hasta que la pulses otra vez. Esto vale para <kbd>p</kbd> <kbd>g</kbd> <kbd>v</kbd>, las séptimas, los signos de inversión, <kbd>-</kbd> / <kbd>=</kbd> (bemol / sostenido), el pedal de resonancia con <kbd>Space</kbd> (barra espaciadora) y, en los pads de batería, <kbd>-</kbd> <kbd>+</kbd> <kbd>&gt;</kbd> y <kbd>Shift</kbd>. <kbd>r</kbd> las desactiva todas.</p>
+<p><b>Después de soltar un acorde.</b> Pulsa <kbd>p</kbd> sin que suene nada. La siguiente <kbd>T</kbd> toca Tp. Pulsa <kbd>p</kbd> otra vez para quitarlo. Si mantienes un selector mientras tocas un acorde, al soltarlo vuelve la selección anterior.</p>
+<p><b>Una regla para todos los teclados.</b> La fila de números y las dos teclas a la derecha de <kbd>0</kbd> (bemol y sostenido) funcionan por su posición, así que nunca cambian de lugar. Todas las demás funcionan por el carácter que llevan impreso: en un teclado alemán, <kbd>:</kbd> se escribe con <kbd>Shift</kbd>+<kbd>.</kbd> y también pone la quinta en el bajo. Los teclados coreanos comparten la distribución de EE. UU.</p>
+
+<h2 id="roots">5. Las doce fundamentales</h2>
+<p>Todas las tríadas mayores, menores y disminuidas sobre las doce fundamentales se alcanzan con una, dos o tres letras. La tabla está en Do mayor; en otra tonalidad, las mismas letras dan las mismas funciones, transpuestas.</p>
+<div class="wrap"><table>
+<thead><tr><th>Fundamental</th><th>Mayor</th><th>Menor</th><th>Disminuida</th></tr></thead>
+<tbody>
+<tr><th>C</th><td><code>T</code> <span class="ch">C</span> <span class="ro">I</span></td><td><code>t</code> <span class="ch">Cm</span> <span class="ro">i</span></td><td><code>tv</code> <span class="ch">C°</span> <span class="ro">i°</span></td></tr>
+<tr><th>C♯ / D♭</th><td><code>N</code> <span class="ch">D♭</span> <span class="ro">♭II</span></td><td><code>n</code> <span class="ch">D♭m</span> <span class="ro">♭ii</span></td><td><code>nv</code> <span class="ch">D♭°</span> <span class="ro">♭ii°</span></td></tr>
+<tr><th>D</th><td><code>SP</code> <span class="ch">D</span> <span class="ro">II</span></td><td><code>Sp</code> <span class="ch">Dm</span> <span class="ro">ii</span></td><td><code>Spv</code> <span class="ch">D°</span> <span class="ro">ii°</span></td></tr>
+<tr><th>E♭</th><td><code>tP</code> <span class="ch">E♭</span> <span class="ro">♭III</span></td><td><code>tp</code> <span class="ch">E♭m</span> <span class="ro">♭iii</span></td><td><code>tpv</code> <span class="ch">E♭°</span> <span class="ro">♭iii°</span></td></tr>
+<tr><th>E</th><td><code>TG</code> <span class="ch">E</span> <span class="ro">III</span></td><td><code>Tg</code> <span class="ch">Em</span> <span class="ro">iii</span></td><td><code>Tv</code> <span class="ch">E°</span> <span class="ro">iii°</span></td></tr>
+<tr><th>F</th><td><code>S</code> <span class="ch">F</span> <span class="ro">IV</span></td><td><code>s</code> <span class="ch">Fm</span> <span class="ro">iv</span></td><td><code>sv</code> <span class="ch">F°</span> <span class="ro">iv°</span></td></tr>
+<tr><th>F♯ / G♭</th><td><code>SN</code> <span class="ch">G♭</span> <span class="ro">♭V</span></td><td><code>Sn</code> <span class="ch">G♭m</span> <span class="ro">♭v</span></td><td><code>Snv</code> <span class="ch">G♭°</span> <span class="ro">♭v°</span></td></tr>
+<tr><th>G</th><td><code>D</code> <span class="ch">G</span> <span class="ro">V</span></td><td><code>d</code> <span class="ch">Gm</span> <span class="ro">v</span></td><td><code>dv</code> <span class="ch">G°</span> <span class="ro">v°</span></td></tr>
+<tr><th>A♭</th><td><code>tG</code> <span class="ch">A♭</span> <span class="ro">♭VI</span></td><td><code>tg</code> <span class="ch">A♭m</span> <span class="ro">♭vi</span></td><td><code>tgv</code> <span class="ch">A♭°</span> <span class="ro">♭vi°</span></td></tr>
+<tr><th>A</th><td><code>TP</code> <span class="ch">A</span> <span class="ro">VI</span></td><td><code>Tp</code> <span class="ch">Am</span> <span class="ro">vi</span></td><td><code>Sv</code> <span class="ch">A°</span> <span class="ro">vi°</span></td></tr>
+<tr><th>B♭</th><td><code>dP</code> <span class="ch">B♭</span> <span class="ro">♭VII</span></td><td><code>dp</code> <span class="ch">B♭m</span> <span class="ro">♭vii</span></td><td><code>dpv</code> <span class="ch">B♭°</span> <span class="ro">♭vii°</span></td></tr>
+<tr><th>B</th><td><code>DG</code> <span class="ch">B</span> <span class="ro">VII</span></td><td><code>Dg</code> <span class="ch">Bm</span> <span class="ro">vii</span></td><td><code>Dv</code> <span class="ch">B°</span> <span class="ro">vii°</span></td></tr>
+</tbody></table></div>
+<p class="note">Lee cada entrada como un camino. <code>tP</code> es el relativo mayor de la tónica menor (E♭), <code>tG</code> es su contrarrelativo (A♭) y <code>SN</code>, el napolitano de la subdominante (G♭). A cualquiera de ellos puedes añadirle <kbd>'</kbd> para la séptima y un signo de inversión para el bajo. Cada entrada es el camino más corto que encuentra el motor del propio pad; otros caminos llegan al mismo acorde.</p>
+
+<h2 id="inversions">6. Inversiones</h2>
+<p>El signo de inversión elige qué nota del acorde queda en el bajo. Con una séptima se obtienen las cuatro posiciones clásicas: el estado fundamental y tres inversiones; <kbd>/</kbd> y <kbd>\</kbd> ponen la segunda o la cuarta debajo de una tríada simple. Sobre <code>T</code> en Do mayor:</p>
+<div class="wrap"><table>
+<thead><tr><th>Teclas</th><th>Acorde</th><th>Cifrado</th><th>Número romano</th><th>Notas, de grave a agudo</th></tr></thead>
+<tbody>
+<tr><td><code>T.</code></td><td>tríada, fundamental en el bajo</td><td class="ch">C</td><td class="ro">I</td><td>C4 E4 G4</td></tr>
+<tr><td><code>T,</code></td><td>tríada, tercera en el bajo</td><td class="ch">C/E</td><td class="ro">I⁶</td><td>E3 C4 G4</td></tr>
+<tr><td><code>T:</code></td><td>tríada, quinta en el bajo</td><td class="ch">C/G</td><td class="ro">I⁶₄</td><td>G3 C4 E4</td></tr>
+<tr><td><code>T/</code></td><td>tríada, con la segunda debajo</td><td class="ch">C/D</td><td class="ro">I₄⁷</td><td>D3 C4 E4 G4</td></tr>
+<tr><td><code>T\</code></td><td>tríada, con la cuarta debajo</td><td class="ch">C/F</td><td class="ro">I₂⁷</td><td>F3 C4 E4 G4</td></tr>
+<tr><td><code>T'.</code></td><td>séptima menor, fundamental en el bajo</td><td class="ch">C7</td><td class="ro">I⁷</td><td>C4 E4 G4 B♭4</td></tr>
+<tr><td><code>T',</code></td><td>séptima menor, tercera en el bajo</td><td class="ch">C7/E</td><td class="ro">I⁶₅</td><td>E3 C4 G4 B♭4</td></tr>
+<tr><td><code>T':</code></td><td>séptima menor, quinta en el bajo</td><td class="ch">C7/G</td><td class="ro">I⁴₃</td><td>G3 C4 E4 B♭4</td></tr>
+<tr><td><code>T';</code></td><td>séptima menor, séptima en el bajo</td><td class="ch">C7/B♭</td><td class="ro">I⁴₂</td><td>B♭3 C4 E4 G4</td></tr>
+<tr><td><code>T"</code></td><td>séptima mayor, fundamental en el bajo</td><td class="ch">Cmaj7</td><td class="ro">Iᐞ⁷</td><td>C4 E4 G4 B4</td></tr>
+<tr><td><code>T",</code></td><td>séptima mayor, tercera en el bajo</td><td class="ch">Cmaj7/E</td><td class="ro">Iᐞ⁶₅</td><td>E3 C4 G4 B4</td></tr>
+<tr><td><code>T":</code></td><td>séptima mayor, quinta en el bajo</td><td class="ch">Cmaj7/G</td><td class="ro">Iᐞ⁴₃</td><td>G3 C4 E4 B4</td></tr>
+<tr><td><code>T";</code></td><td>séptima mayor, séptima en el bajo</td><td class="ch">Cmaj7/B</td><td class="ro">Iᐞ⁴₂</td><td>B3 C4 E4 G4</td></tr>
+</tbody></table></div>
+
+<h2 id="scales">7. Doce escalas</h2>
+<p><kbd>←</kbd> <kbd>→</kbd> recorren doce escalas, de modo que <kbd>1</kbd>–<kbd>7</kbd> siempre tocan la escala que eliges. Los números son los grados de la escala mayor con la misma tónica, con las alteraciones escritas.</p>
+<div class="wrap"><table>
+<thead><tr><th>#</th><th>Escala</th><th>Grados</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Jónico (mayor)</td><td><code>1 2 3 4 5 6 7</code></td></tr>
+<tr><td>2</td><td>Dórico</td><td><code>1 2 3♭ 4 5 6 7♭</code></td></tr>
+<tr><td>3</td><td>Frigio</td><td><code>1 2♭ 3♭ 4 5 6♭ 7♭</code></td></tr>
+<tr><td>4</td><td>Lidio</td><td><code>1 2 3 4♯ 5 6 7</code></td></tr>
+<tr><td>5</td><td>Mixolidio</td><td><code>1 2 3 4 5 6 7♭</code></td></tr>
+<tr><td>6</td><td>Eólico (menor natural)</td><td><code>1 2 3♭ 4 5 6♭ 7♭</code></td></tr>
+<tr><td>7</td><td>Locrio</td><td><code>1 2♭ 3♭ 4 5♭ 6♭ 7♭</code></td></tr>
+<tr><td>8</td><td>Menor armónica</td><td><code>1 2 3♭ 4 5 6♭ 7</code></td></tr>
+<tr><td>9</td><td>Menor melódica</td><td><code>1 2 3♭ 4 5 6 7</code></td></tr>
+<tr><td>10</td><td>Frigio dominante</td><td><code>1 2♭ 3 4 5 6♭ 7♭</code></td></tr>
+<tr><td>11</td><td>Eólico dominante</td><td><code>1 2 3 4 5 6♭ 7♭</code></td></tr>
+<tr><td>12</td><td>Lidio dominante</td><td><code>1 2 3 4♯ 5 6 7♭</code></td></tr>
+</tbody></table></div>
+<p><kbd>↑</kbd> <kbd>↓</kbd> cambian el color del acorde: Sus4 · Sus2 · Aug por encima del acorde simple, Drop 2 · Drop 3 por debajo. <kbd>8</kbd> <kbd>9</kbd> mueven la octava, <kbd>o</kbd> desactiva y activa la octava inteligente (cada grado en la octava más cercana a la última nota; al empezar está activada, igual que la conducción de voces inteligente) y <kbd>a</kbd> pone en marcha el arpegiador. Mantén pulsada <kbd>Option</kbd> (<kbd>Alt</kbd>) y pulsa <kbd>1</kbd>–<kbd>7</kbd> para una nota de bajo una octava más abajo, aparte del acorde: una mano mantiene el acorde y la otra toca el bajo. Las notas de bajo suenan y salen por MIDI, pero no se graban como pasos. <kbd>0</kbd> es un silencio: mientras grabas pasos, añade un paso de silencio, igual que el botón <b>Silencio</b>.</p>
+
+<h2 id="tonnetz">8. El Tonnetz: donde viven las funciones</h2>
+<p>Todo lo anterior está en un solo mapa. Coloca las notas de modo que cada paso a la derecha sea una quinta justa y cada paso en diagonal hacia arriba a la derecha, una tercera mayor. Entonces cada triángulo es una tríada: si apunta hacia arriba, un acorde mayor; si apunta hacia abajo, uno menor. Los triángulos vecinos comparten dos notas, así que al pasar de uno a otro cambia una sola nota.</p>
+<svg class="tonnetz" viewBox="180 46 620 396" role="img" aria-label="Tonnetz de Do mayor: triángulos de funciones en una red de quintas y terceras mayores"><g class="tri maj"><polygon points="280,300 350,188 420,300"/><text x="350" y="259" class="fn">S</text><text x="350" y="277" class="q">F</text></g><g class="tri maj"><polygon points="420,300 490,188 560,300"/><text x="490" y="259" class="fn">T</text><text x="490" y="277" class="q">C</text></g><g class="tri maj"><polygon points="560,300 630,188 700,300"/><text x="630" y="259" class="fn">D</text><text x="630" y="277" class="q">G</text></g><g class="tri min"><polygon points="280,300 350,412 420,300"/><text x="350" y="333" class="fn">s</text><text x="350" y="351" class="q">Fm</text></g><g class="tri min"><polygon points="420,300 490,412 560,300"/><text x="490" y="333" class="fn">t</text><text x="490" y="351" class="q">Cm</text></g><g class="tri min"><polygon points="560,300 630,412 700,300"/><text x="630" y="333" class="fn">d</text><text x="630" y="351" class="q">Gm</text></g><g class="tri maj"><polygon points="210,188 280,76 350,188"/><text x="280" y="147" class="fn">SP</text><text x="280" y="165" class="q">D</text></g><g class="tri min"><polygon points="210,188 280,300 350,188"/><text x="280" y="221" class="fn">Sp</text><text x="280" y="239" class="q">Dm</text></g><g class="tri maj"><polygon points="350,188 420,76 490,188"/><text x="420" y="147" class="fn">TP</text><text x="420" y="165" class="q">A</text></g><g class="tri min"><polygon points="350,188 420,300 490,188"/><text x="420" y="221" class="fn">Tp</text><text x="420" y="239" class="q">Am</text></g><g class="tri maj"><polygon points="490,188 560,76 630,188"/><text x="560" y="147" class="fn">DP</text><text x="560" y="165" class="q">E</text></g><g class="tri min"><polygon points="490,188 560,300 630,188"/><text x="560" y="221" class="fn">Dp</text><text x="560" y="239" class="q">Em</text></g><g class="tri maj"><polygon points="630,188 700,76 770,188"/><text x="700" y="147" class="fn">DG</text><text x="700" y="165" class="q">B</text></g><g class="tri min"><polygon points="630,188 700,300 770,188"/><text x="700" y="221" class="fn">Dg</text><text x="700" y="239" class="q">Bm</text></g><g class="tri maj"><polygon points="350,412 420,300 490,412"/><text x="420" y="371" class="fn">sP</text><text x="420" y="389" class="q">A♭</text></g><g class="tri maj"><polygon points="490,412 560,300 630,412"/><text x="560" y="371" class="fn">tP</text><text x="560" y="389" class="q">E♭</text></g><g class="tri maj"><polygon points="630,412 700,300 770,412"/><text x="700" y="371" class="fn">dP</text><text x="700" y="389" class="q">B♭</text></g><g class="tri maj"><polygon points="210,412 280,300 350,412"/><text x="280" y="371" class="fn">sG</text><text x="280" y="389" class="q">D♭</text></g><g class="node"><circle cx="210" cy="188" r="19"/><text x="210" y="193">D</text></g><g class="node"><circle cx="280" cy="76" r="19"/><text x="280" y="81">F♯</text></g><g class="node"><circle cx="210" cy="412" r="19"/><text x="210" y="417">D♭</text></g><g class="node"><circle cx="280" cy="300" r="19"/><text x="280" y="305">F</text></g><g class="node"><circle cx="350" cy="188" r="19"/><text x="350" y="193">A</text></g><g class="node"><circle cx="420" cy="76" r="19"/><text x="420" y="81">C♯</text></g><g class="node"><circle cx="350" cy="412" r="19"/><text x="350" y="417">A♭</text></g><g class="node"><circle cx="420" cy="300" r="19"/><text x="420" y="305">C</text></g><g class="node"><circle cx="490" cy="188" r="19"/><text x="490" y="193">E</text></g><g class="node"><circle cx="560" cy="76" r="19"/><text x="560" y="81">G♯</text></g><g class="node"><circle cx="490" cy="412" r="19"/><text x="490" y="417">E♭</text></g><g class="node"><circle cx="560" cy="300" r="19"/><text x="560" y="305">G</text></g><g class="node"><circle cx="630" cy="188" r="19"/><text x="630" y="193">B</text></g><g class="node"><circle cx="700" cy="76" r="19"/><text x="700" y="81">D♯</text></g><g class="node"><circle cx="630" cy="412" r="19"/><text x="630" y="417">B♭</text></g><g class="node"><circle cx="700" cy="300" r="19"/><text x="700" y="305">D</text></g><g class="node"><circle cx="770" cy="188" r="19"/><text x="770" y="193">F♯</text></g><g class="node"><circle cx="770" cy="412" r="19"/><text x="770" y="417">F</text></g></svg>
+<p>Cada letra de función es un movimiento en este mapa, escrito con las coordenadas <code>(x, y, z)</code>: <i>x</i> cuenta quintas, <i>y</i> terceras mayores y <i>z</i> semitonos; la clase de altura de una nota es <code>(7x + 4y + z) mod 12</code>, contada desde la tónica.</p>
+<div class="wrap"><table>
+<thead><tr><th>Letra</th><th>Movimiento</th><th>Desde C</th></tr></thead>
+<tbody>
+<tr><td><code>D</code></td><td>una quinta a la derecha, (1, 0, 0)</td><td>C → G</td></tr>
+<tr><td><code>S</code></td><td>una quinta a la izquierda, (−1, 0, 0)</td><td>C → F</td></tr>
+<tr><td><code>P</code> / <code>p</code></td><td>al relativo: (−1, 1, 0) desde un acorde mayor, (1, −1, 0) desde uno menor</td><td>C → Am, Cm → E♭</td></tr>
+<tr><td><code>G</code> / <code>g</code></td><td>al contrarrelativo: (0, 1, 0) desde un acorde mayor, (0, −1, 0) desde uno menor</td><td>C → Em, Cm → A♭</td></tr>
+<tr><td><code>N</code> / <code>n</code></td><td>fuera del plano por un semitono, (0, 0, 1)</td><td>C → D♭</td></tr>
+</tbody></table></div>
+<p class="note">Así, <code>SP</code> es un paso a la izquierda y otro en diagonal hacia arriba a la izquierda, <code>Tp</code> es un paso en diagonal hacia arriba a la izquierda y <code>SN</code>, un paso a la izquierda y un semitono fuera del plano. Las teclas son las direcciones del mapa. La escritura de las notas sigue los nombres de las notas, no solo la clase de altura: una quinta son cuatro nombres de distancia, una tercera mayor, dos, y un semitono, uno; por eso <code>SN</code> es G♭ y <code>DN'</code> conserva su sexta aumentada como F♯.</p>
+
+<footer>TonalPad es de código abierto (MIT). Las letras de los acordes siguen la <a href="https://github.com/tonalhub/tonalscript/blob/main/grammar/GRAMMAR.es.md">gramática de TonalScript</a>; abre lo que tocas en el <a href="https://app.tonalscript.com?lang=es">editor de TonalScript</a> como partitura.</footer>
+</main>
+</body>
+</html>

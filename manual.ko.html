@@ -6,6 +6,15 @@
 <link rel="alternate" hreflang="en" href="manual.html">
 <link rel="alternate" hreflang="ko" href="manual.ko.html">
 <link rel="alternate" hreflang="de" href="manual.de.html">
+<link rel="alternate" hreflang="es" href="manual.es.html">
+<link rel="alternate" hreflang="ja" href="manual.ja.html">
+<link rel="alternate" hreflang="fr" href="manual.fr.html">
+<link rel="alternate" hreflang="pt" href="manual.pt.html">
+<link rel="alternate" hreflang="it" href="manual.it.html">
+<link rel="alternate" hreflang="zh" href="manual.zh.html">
+<link rel="alternate" hreflang="pl" href="manual.pl.html">
+<link rel="alternate" hreflang="tr" href="manual.tr.html">
+<link rel="alternate" hreflang="ru" href="manual.ru.html">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>토널패드 매뉴얼 — 키의 원리</title>
 <meta name="description" content="독일 기능화성을 컴퓨터 키보드로 옮긴 토널패드의 설계 원리, 12개 근음의 모든 화음, 전위, 12가지 음계, 톤네츠 화성 지도.">
@@ -40,10 +49,8 @@ a{color:var(--link)}
 .brand{font-weight:700}
 .top .open{text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:.3rem .9rem;color:var(--ink)}
 .top{flex-wrap:wrap}.top>*{white-space:nowrap}
-.langs{display:flex;gap:.2rem;margin-left:auto}
+.langs{margin-left:auto;font:inherit;font-size:.9rem;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:.35rem .6rem}
 html[lang=ko] body{word-break:keep-all}
-.langs a{text-decoration:none;color:var(--muted);font-size:.85rem;padding:.2rem .5rem;border-radius:999px}
-.langs a[aria-current]{color:var(--on-ink);background:var(--on)}
 nav.toc{display:flex;flex-wrap:wrap;gap:.4rem;margin:1rem 0 0}
 nav.toc a{font-size:.85rem;text-decoration:none;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:.15rem .7rem}
 h1{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.1;letter-spacing:-.02em;margin:.2rem 0 .8rem}
@@ -70,12 +77,12 @@ tbody th{white-space:nowrap}
 .tonnetz .node circle{fill:var(--bg);stroke:var(--accent);stroke-width:2}
 .tonnetz .node text{font-size:14px}
 footer{margin-top:3rem;color:var(--muted);font-size:.85rem}
-@media (max-width:560px){th,td{padding:.4rem .35rem}.langs{order:3;width:100%;margin-left:-.5rem}}
+@media (max-width:560px){th,td{padding:.4rem .35rem}}
 </style>
 </head>
 <body>
 <main>
-<header class="top"><span class="brand">토널패드 · 매뉴얼</span><nav class="langs" aria-label="언어"><a href="manual.html" hreflang="en" lang="en">English</a><a href="manual.ko.html" hreflang="ko" lang="ko" aria-current="page">한국어</a><a href="manual.de.html" hreflang="de" lang="de">Deutsch</a></nav><a class="open" href="./?lang=ko">패드 열기</a></header>
+<header class="top"><span class="brand">토널패드 · 매뉴얼</span><select class="langs" aria-label="언어" onchange="location.href='manual'+(this.value==='en'?'':'.'+this.value)+'.html'+location.hash"><option value="en">English</option><option value="ko" selected>한국어</option><option value="de">Deutsch</option><option value="es">Español</option><option value="ja">日本語</option><option value="fr">Français</option><option value="pt">Português</option><option value="it">Italiano</option><option value="zh">中文</option><option value="pl">Polski</option><option value="tr">Türkçe</option><option value="ru">Русский</option></select><a class="open" href="./?lang=ko">패드 열기</a></header>
 
 <h1>키의 원리</h1>
 <p class="lead">독일 기능화성(<i>Funktionstheorie</i>)은 모든 화음을 조성 안에서 하는 역할로 부르며, 그 이름에 필요한 글자는 몇 개뿐입니다. 토널패드는 이 글자를 컴퓨터 키보드에 배치했습니다. 이 매뉴얼은 키의 원리, 12개 근음 위의 모든 화음을 연주하는 방법, 그리고 그 바탕에 있는 화성 지도를 설명합니다.</p>

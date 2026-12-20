@@ -15,10 +15,10 @@ or open them in the [TonalScript editor](https://app.tonalscript.com) as a score
 ## Chords by German function theory
 
 The [manual](https://tonalhub.github.io/tonal-pad/manual.html) explains the principles behind the keys: every chord on the twelve roots, inversions,
-the twelve scales and the Tonnetz harmony map, in English, [Korean](https://tonalhub.github.io/tonal-pad/manual.ko.html)
-and [German](https://tonalhub.github.io/tonal-pad/manual.de.html).
-The pad itself speaks English, Korean and German: it follows your browser's language, the language menu at the top
-changes it, and `?lang=ko` or `?lang=de` in the address picks one (the homepage passes its own language this way).
+the twelve scales and the Tonnetz harmony map, in twelve languages: English, Korean,
+German, Spanish, Japanese, French, Portuguese, Italian, Chinese, Polish, Turkish and Russian. The pad speaks the same
+languages: it follows your browser's language, the language menu at the top changes it, and an address such as
+`?lang=de` picks one (the homepage passes its own language this way).
 
 TonalPad plays chords the way German *Funktionstheorie* (Riemann's function theory, taught in German-speaking
 music schools) names them: by what a chord does in the key, not by its root letter. You choose a function,

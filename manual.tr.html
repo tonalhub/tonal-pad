@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%23171819%22/%3E%3Crect x=%226%22 y=%226%22 width=%229%22 height=%229%22 rx=%222%22 fill=%22%23f2f2f3%22/%3E%3Crect x=%2217%22 y=%226%22 width=%229%22 height=%229%22 rx=%222%22 fill=%22%23555%22/%3E%3Crect x=%226%22 y=%2217%22 width=%229%22 height=%229%22 rx=%222%22 fill=%22%23555%22/%3E%3Crect x=%2217%22 y=%2217%22 width=%229%22 height=%229%22 rx=%222%22 fill=%22%23555%22/%3E%3C/svg%3E">
+<link rel="alternate" hreflang="en" href="manual.html">
+<link rel="alternate" hreflang="ko" href="manual.ko.html">
+<link rel="alternate" hreflang="de" href="manual.de.html">
+<link rel="alternate" hreflang="es" href="manual.es.html">
+<link rel="alternate" hreflang="ja" href="manual.ja.html">
+<link rel="alternate" hreflang="fr" href="manual.fr.html">
+<link rel="alternate" hreflang="pt" href="manual.pt.html">
+<link rel="alternate" hreflang="it" href="manual.it.html">
+<link rel="alternate" hreflang="zh" href="manual.zh.html">
+<link rel="alternate" hreflang="pl" href="manual.pl.html">
+<link rel="alternate" hreflang="tr" href="manual.tr.html">
+<link rel="alternate" hreflang="ru" href="manual.ru.html">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TonalPad kılavuzu — tuşlar nasıl çalışır</title>
+<meta name="description" content="TonalPad, Alman işlev kuramını bilgisayar klavyesine nasıl taşır: tasarım ilkeleri, on iki kök üzerinde bütün akorlar, çevrimler, on iki dizi ve Tonnetz armoni haritası.">
+<script>document.documentElement.dataset.theme=(()=>{try{const t=localStorage.getItem('tonal-pad-theme');if(t==='mono')return 'mint';if(['studio','paper','mint','pink','hub'].includes(t))return t}catch{}return matchMedia('(prefers-color-scheme: light)').matches?'paper':'studio'})()</script>
+<style>
+:root,[data-theme=studio]{
+  --bg:#0c0c0d;--panel:#151516;--panel-2:#1c1c1e;--ink:#ededee;--muted:#98989d;--line:#2a2a2d;
+  --degree:#28282b;--degree-ink:#f5f5f6;--func:#1c1c1e;--func-ink:#c9c9ce;--mod:#18181a;--mod-ink:#b8b8bd;--bass:#18181a;--bass-ink:#d4d4d8;
+  --pad-line:transparent;--func-mark:#f2f2f3;--rec:#ff6b6b;--on:#f2f2f3;--on-ink:#0c0c0d;--link:#f2f2f3;
+  --lcd:#080809;--lcd-ink:#f5f5f6;--lcd-dim:#8a8a90;--lcd-line:#262629;--accent:#f2f2f3;--ok:#7ee2ad;
+  --func-font:ui-monospace,SFMono-Regular,Menlo,monospace;--radius:14px;color-scheme:dark}
+[data-theme=paper] .row-3 .pad,[data-theme=mint] .row-3 .pad,[data-theme=pink] .row-3 .pad{border-style:dashed}
+[data-theme=paper],[data-theme=mint],[data-theme=pink]{
+  --bg:#fafafa;--panel:#fff;--panel-2:#f5f5f5;--ink:#111;--muted:#6b6b6b;--line:#e3e3e3;
+  --degree:#f0f0f0;--degree-ink:#111;--func:#fff;--func-ink:#111;--mod:#fff;--mod-ink:#555;--bass:#fafafa;--bass-ink:#555;
+  --pad-line:#d6d6d6;--func-mark:transparent;--rec:#111;--link:#111;
+  --lcd:#e9f3ec;--lcd-ink:#0d1f14;--lcd-dim:#5e7466;--lcd-line:#cfe2d5;--ok:#0f8a4a;
+  --func-font:ui-monospace,SFMono-Regular,Menlo,monospace;color-scheme:light}
+[data-theme=paper]{--on:#3d3fb8;--on-ink:#fff;--accent:#3d3fb8;--link:#3d3fb8;--lcd:#eef0fb;--lcd-ink:#15163a;--lcd-dim:#666a8f;--lcd-line:#d9dcf3}
+[data-theme=mint]{--on:#3ddc84;--on-ink:#06331b;--accent:#0f8a4a}
+[data-theme=hub]{
+  --bg:#000;--panel:#141414;--panel-2:#1b1b1b;--ink:#fff;--muted:#9b9b9b;--line:#2a2a2a;
+  --degree:#262626;--degree-ink:#fff;--func:#1b1b1b;--func-ink:#ffa31a;--mod:#141414;--mod-ink:#c6c6c6;--bass:#141414;--bass-ink:#c6c6c6;
+  --pad-line:transparent;--func-mark:#ff9000;--rec:#ff5a4f;--on:#ff9000;--on-ink:#000;--link:#ffa31a;
+  --lcd:#000;--lcd-ink:#fff;--lcd-dim:#8a8a8a;--lcd-line:#262626;--accent:#ff9000;--ok:#7ee2ad;color-scheme:dark}
+[data-theme=pink]{--on:#f472a0;--on-ink:#fff;--accent:#d63d74;--lcd:#fcebf1;--lcd-ink:#2a1820;--lcd-dim:#86646f;--lcd-line:#f3d3df}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:52rem;margin:0 auto;padding:1.2rem 1rem 4rem}
+a{color:var(--link)}
+.top{display:flex;gap:.8rem;align-items:center;justify-content:space-between;margin:.4rem 0 1.4rem}
+.brand{font-weight:700}
+.top .open{text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:.3rem .9rem;color:var(--ink)}
+.top{flex-wrap:wrap}.top>*{white-space:nowrap}
+.langs{margin-left:auto;font:inherit;font-size:.9rem;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:.35rem .6rem}
+html[lang=ko] body{word-break:keep-all}
+nav.toc{display:flex;flex-wrap:wrap;gap:.4rem;margin:1rem 0 0}
+nav.toc a{font-size:.85rem;text-decoration:none;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:.15rem .7rem}
+h1{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.1;letter-spacing:-.02em;margin:.2rem 0 .8rem}
+h2{font-size:1.25rem;margin:2.6rem 0 .6rem;scroll-margin-top:1rem}
+.lead{color:var(--muted);font-size:1.05rem}
+code,kbd{font-family:var(--func-font);font-size:.92em}
+kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:0 .35rem;background:var(--panel);white-space:nowrap}
+code{color:var(--func-ink);font-weight:700}
+table{border-collapse:collapse;width:100%;margin:.2rem 0;font-size:.95rem}
+th,td{text-align:left;padding:.45rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child>*{border-bottom:0}
+thead th{color:var(--muted);font-weight:600;font-size:.85rem}
+tbody th{white-space:nowrap}
+.ch{font-weight:600}.ro{color:var(--muted)}
+.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);padding:.2rem .6rem;margin:.8rem 0}
+.note{border-left:3px solid var(--accent);padding:.2rem .9rem;color:var(--muted);margin:1rem 0}
+.tonnetz{width:100%;height:auto;display:block;margin:.6rem 0}
+.tonnetz polygon{stroke:var(--line);stroke-width:2}
+.tonnetz .maj polygon{fill:var(--panel-2)}
+.tonnetz .min polygon{fill:var(--panel)}
+.tonnetz text{text-anchor:middle;fill:var(--ink);font:600 15px system-ui,sans-serif}
+.tonnetz .fn{font-family:var(--func-font);font-weight:700;fill:var(--func-ink)}
+.tonnetz .q{font-size:12px;fill:var(--muted);font-weight:500}
+.tonnetz .node circle{fill:var(--bg);stroke:var(--accent);stroke-width:2}
+.tonnetz .node text{font-size:14px}
+footer{margin-top:3rem;color:var(--muted);font-size:.85rem}
+@media (max-width:560px){th,td{padding:.4rem .35rem}}
+</style>
+</head>
+<body>
+<main>
+<header class="top"><span class="brand">TonalPad · Kılavuz</span><select class="langs" aria-label="Dil" onchange="location.href='manual'+(this.value==='en'?'':'.'+this.value)+'.html'+location.hash"><option value="en">English</option><option value="ko">한국어</option><option value="de">Deutsch</option><option value="es">Español</option><option value="ja">日本語</option><option value="fr">Français</option><option value="pt">Português</option><option value="it">Italiano</option><option value="zh">中文</option><option value="pl">Polski</option><option value="tr" selected>Türkçe</option><option value="ru">Русский</option></select><a class="open" href="./?lang=tr">Pedi aç</a></header>
+
+<h1>Tuşlar nasıl çalışır</h1>
+<p class="lead">Alman işlev kuramı (<i>Funktionstheorie</i>) her akoru ton içindeki görevine göre adlandırır ve bu adlar için birkaç harf yeter. TonalPad bu harfleri bilgisayar klavyesine yerleştirir. Bu kılavuz, tuşların arkasındaki ilkeleri, on iki kök üzerindeki her akora nasıl ulaşılacağını ve bunların altında yatan armoni haritasını anlatır.</p>
+<nav class="toc" aria-label="İçindekiler"><a href="#shapes">Ana işlevler</a><a href="#strokes">İlişkiler</a><a href="#layers">Akor katmanları</a><a href="#gesture">Basılı tutma veya kısa basma</a><a href="#roots">12 kök</a><a href="#inversions">Çevrimler</a><a href="#scales">12 dizi</a><a href="#tonnetz">Tonnetz</a></nav>
+
+<h2 id="shapes">1. Üç ana işlev: T, S, D</h2>
+<p>Her tonun üç ana işlevi vardır: <b>tonik</b> <kbd>T</kbd> (ev), <b>subdominant</b> <kbd>S</kbd> (evden uzaklaşma) ve <b>dominant</b> <kbd>D</kbd> (eve götüren gerilim). Do majörde bunlar C, F ve G akorlarıdır. Peddeki öbür her şey bu üçünden türer.</p>
+<p><b>Büyük harf majör, küçük harf minördür.</b> Riemann’ın yazımında olduğu gibi büyük harf majör, küçük harf minör akoru gösterir: <kbd>Shift</kbd>+<kbd>T</kbd>, <code>T</code> (C) verir; tek başına <kbd>t</kbd> ise <code>t</code> (Cm) verir. Aynı kural bütün harfler için geçerlidir; majör ile minörü klavyenin kendi Shift tuşu belirler.</p>
+
+<h2 id="strokes">2. İlişkiler: bir harf daha</h2>
+<p>Eklenen bir harf, işlevi onunla ilişkili bir akora dönüştürür.</p>
+<div class="wrap"><table>
+<thead><tr><th>Tuş</th><th>Ad</th><th>Ne yapar</th><th>Do majörde</th></tr></thead>
+<tbody>
+<tr><th><kbd>p</kbd> <kbd>P</kbd></th><td><i>Parallele</i></td><td>İlgili akor: aynı dizide, küçük üçlü uzaklıkta</td><td><code>Tp</code> Am, <code>Sp</code> Dm, <code>tP</code> E♭</td></tr>
+<tr><th><kbd>g</kbd> <kbd>G</kbd></th><td><i>Gegenklang</i></td><td>Karşıt akor: öbür yönde, büyük üçlü uzaklıkta</td><td><code>Tg</code> Em, <code>TG</code> E, <code>tG</code> A♭</td></tr>
+<tr><th><kbd>n</kbd> <kbd>N</kbd></th><td><i>Neapolitaner</i></td><td>Yarım ses yukarıdaki akor</td><td><code>N</code> D♭, <code>SN</code> G♭</td></tr>
+<tr><th><kbd>v</kbd> <kbd>V</kbd></th><td><i>verkürzt</i></td><td>Kökü atılmış işlev: üçlüsü üzerinde eksilmiş üç sesli akor; <kbd>V</kbd> eksilmiş yedili akorun tamamını verir</td><td><code>Dv</code> B°, <code>Dvv</code> B°⁷</td></tr>
+</tbody></table></div>
+<p><b>İki harfli yollar</b> bir işlevle bir ilişkiyi birleştirir. Pedde çift harf yoktur: <code>DD</code> ve <code>SS</code>, TonalScript betiğinin dil bilgisine aittir. Pedde aynı akorları <code>SP</code>, yani re majör (dominantın dominantı, C’de II), ve <code>dP</code>, yani B♭ (subdominantın subdominantı, ♭VII), verir. İlk harfi basılı tutup sonrakine basın: <kbd>Shift</kbd>+<kbd>S</kbd>, sonra <kbd>Shift</kbd>+<kbd>P</kbd>, <code>SP</code> verir; <kbd>D</kbd>, sonra <kbd>Shift</kbd>+<kbd>P</kbd>, <code>dP</code> verir; <kbd>Shift</kbd>+<kbd>S</kbd>, sonra <kbd>Shift</kbd>+<kbd>N</kbd>, <code>SN</code> verir.</p>
+
+<h2 id="layers">3. Üç katmanda bir akor</h2>
+<p>Bir TonalPad akoru, TonalScript’in yazım sırasıyla üç karardan oluşur: en üst ses, işlev ve bas. Her birinin kendi tuş sırası vardır.</p>
+<div class="wrap"><table>
+<thead><tr><th>Katman</th><th>Tuşlar</th><th>Örnek</th></tr></thead>
+<tbody>
+<tr><th>En üst ses</th><td>sayı sırası, <kbd>1</kbd>–<kbd>7</kbd></td><td><code>5D</code>: üstte D bulunan sol majör (G)</td></tr>
+<tr><th>İşlev</th><td>harf sıraları: <kbd>T</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>N</kbd> ve bunlarla birlikte <kbd>p</kbd> <kbd>g</kbd> <kbd>v</kbd></td><td><code>Tp</code>, <code>SP</code>, <code>Dvv</code></td></tr>
+<tr><th>Yedili</th><td><kbd>'</kbd> minör yedili, <kbd>"</kbd> majör yedili</td><td><code>D'</code> G7, <code>T"</code> Cmaj7</td></tr>
+<tr><th>Bas</th><td><kbd>.</kbd> kök, <kbd>,</kbd> üçlü, <kbd>:</kbd> beşli, <kbd>;</kbd> yedili, <kbd>/</kbd> ikili, <kbd>\</kbd> dörtlü</td><td><code>D',</code> G7/B, V⁶₅</td></tr>
+</tbody></table></div>
+<p>Tam bir akor tek sözcük gibi okunur: <code>5D',</code>, üstte D, basta B bulunan G7’dir, V⁶₅. <kbd>5</kbd> tuşunu basılı tutun, <kbd>Shift</kbd>+<kbd>D</kbd> tuşlarına basın, <kbd>'</kbd> ve <kbd>,</kbd> ekleyin.</p>
+
+<h2 id="gesture">4. Tek hareket: basılı tutun veya kalması için kısaca basın</h2>
+<p>Akoru değiştiren bütün tuşlar tek bir kurala uyar. Akorla birlikte, hangi sırayla olursa olsun, basılı tutulduğunda basılı kaldığı sürece geçerlidir. Tek başına kısaca basıldığında, yeniden basana kadar her akorda kalır. Bu kural <kbd>p</kbd> <kbd>g</kbd> <kbd>v</kbd>, yedililer, bas işaretleri, <kbd>-</kbd> / <kbd>=</kbd> (bemol / diyez), uzatma pedalı olan <kbd>Space</kbd> (boşluk) ve davul pedinde <kbd>-</kbd> <kbd>+</kbd> <kbd>&gt;</kbd> ile <kbd>Shift</kbd> için geçerlidir. <kbd>r</kbd> bunları sıfırlar.</p>
+<p><b>Akoru bıraktıktan sonra.</b> Hiçbir şey çalmıyorken <kbd>p</kbd> tuşuna kısaca basın. Sonraki <kbd>T</kbd>, Tp çalar. Kaldırmak için <kbd>p</kbd> tuşuna yeniden basın. Akor çalarken bir seçici tuşu basılı tutarsanız, bıraktığınızda önceki seçime dönülür.</p>
+<p><b>Her klavye için tek kural.</b> Sayı sırası ve <kbd>0</kbd> tuşunun sağındaki iki tuş (bemol ve diyez) konumlarına göre çalışır, bu yüzden yerleri hiç değişmez. Öbür bütün tuşlar üzerlerinde yazılı karaktere göre çalışır: Alman klavyesinde <kbd>:</kbd>, <kbd>Shift</kbd>+<kbd>.</kbd> ile yazılır ve yine beşliyi basa koyar. Kore klavyeleri ABD düzenini kullanır.</p>
+
+<h2 id="roots">5. On iki kök</h2>
+<p>On iki kök üzerindeki her majör, minör ve eksilmiş üç sesli akora bir ila üç harfle ulaşılır. Tablo do majördedir; başka bir tonda aynı harfler, o tona aktarılmış aynı işlevleri verir.</p>
+<div class="wrap"><table>
+<thead><tr><th>Kök</th><th>Majör</th><th>Minör</th><th>Eksilmiş</th></tr></thead>
+<tbody>
+<tr><th>C</th><td><code>T</code> <span class="ch">C</span> <span class="ro">I</span></td><td><code>t</code> <span class="ch">Cm</span> <span class="ro">i</span></td><td><code>tv</code> <span class="ch">C°</span> <span class="ro">i°</span></td></tr>
+<tr><th>C♯ / D♭</th><td><code>N</code> <span class="ch">D♭</span> <span class="ro">♭II</span></td><td><code>n</code> <span class="ch">D♭m</span> <span class="ro">♭ii</span></td><td><code>nv</code> <span class="ch">D♭°</span> <span class="ro">♭ii°</span></td></tr>
+<tr><th>D</th><td><code>SP</code> <span class="ch">D</span> <span class="ro">II</span></td><td><code>Sp</code> <span class="ch">Dm</span> <span class="ro">ii</span></td><td><code>Spv</code> <span class="ch">D°</span> <span class="ro">ii°</span></td></tr>
+<tr><th>E♭</th><td><code>tP</code> <span class="ch">E♭</span> <span class="ro">♭III</span></td><td><code>tp</code> <span class="ch">E♭m</span> <span class="ro">♭iii</span></td><td><code>tpv</code> <span class="ch">E♭°</span> <span class="ro">♭iii°</span></td></tr>
+<tr><th>E</th><td><code>TG</code> <span class="ch">E</span> <span class="ro">III</span></td><td><code>Tg</code> <span class="ch">Em</span> <span class="ro">iii</span></td><td><code>Tv</code> <span class="ch">E°</span> <span class="ro">iii°</span></td></tr>
+<tr><th>F</th><td><code>S</code> <span class="ch">F</span> <span class="ro">IV</span></td><td><code>s</code> <span class="ch">Fm</span> <span class="ro">iv</span></td><td><code>sv</code> <span class="ch">F°</span> <span class="ro">iv°</span></td></tr>
+<tr><th>F♯ / G♭</th><td><code>SN</code> <span class="ch">G♭</span> <span class="ro">♭V</span></td><td><code>Sn</code> <span class="ch">G♭m</span> <span class="ro">♭v</span></td><td><code>Snv</code> <span class="ch">G♭°</span> <span class="ro">♭v°</span></td></tr>
+<tr><th>G</th><td><code>D</code> <span class="ch">G</span> <span class="ro">V</span></td><td><code>d</code> <span class="ch">Gm</span> <span class="ro">v</span></td><td><code>dv</code> <span class="ch">G°</span> <span class="ro">v°</span></td></tr>
+<tr><th>A♭</th><td><code>tG</code> <span class="ch">A♭</span> <span class="ro">♭VI</span></td><td><code>tg</code> <span class="ch">A♭m</span> <span class="ro">♭vi</span></td><td><code>tgv</code> <span class="ch">A♭°</span> <span class="ro">♭vi°</span></td></tr>
+<tr><th>A</th><td><code>TP</code> <span class="ch">A</span> <span class="ro">VI</span></td><td><code>Tp</code> <span class="ch">Am</span> <span class="ro">vi</span></td><td><code>Sv</code> <span class="ch">A°</span> <span class="ro">vi°</span></td></tr>
+<tr><th>B♭</th><td><code>dP</code> <span class="ch">B♭</span> <span class="ro">♭VII</span></td><td><code>dp</code> <span class="ch">B♭m</span> <span class="ro">♭vii</span></td><td><code>dpv</code> <span class="ch">B♭°</span> <span class="ro">♭vii°</span></td></tr>
+<tr><th>B</th><td><code>DG</code> <span class="ch">B</span> <span class="ro">VII</span></td><td><code>Dg</code> <span class="ch">Bm</span> <span class="ro">vii</span></td><td><code>Dv</code> <span class="ch">B°</span> <span class="ro">vii°</span></td></tr>
+</tbody></table></div>
+<p class="note">Her yazımı bir yol gibi okuyun. <code>tP</code>, minör toniğin ilgili majörüdür (E♭), <code>tG</code> onun karşıt akorudur (A♭), <code>SN</code> ise subdominantın Napoliten akorudur (G♭). Herhangi birine yedili için <kbd>'</kbd>, bas için bir bas işareti ekleyin. Her kayıt, pedin kendi motorunun bulduğu en kısa yoldur; aynı akora başka yollardan da ulaşılır.</p>
+
+<h2 id="inversions">6. Çevrimler</h2>
+<p>Bas işareti, hangi akor sesinin en altta olacağını belirler. Yedili eklenince klasik armoninin dört konumu elde edilir; <kbd>/</kbd> ve <kbd>\</kbd>, yalın üç sesli akorun altına ikiliyi veya dörtlüyü koyar. C tonunda <code>T</code> üzerinde:</p>
+<div class="wrap"><table>
+<thead><tr><th>Tuşlar</th><th>Akor</th><th>Simge</th><th>Roma rakamı</th><th>Sesler, pesten tize</th></tr></thead>
+<tbody>
+<tr><td><code>T.</code></td><td>üç sesli akor, basta kök</td><td class="ch">C</td><td class="ro">I</td><td>C4 E4 G4</td></tr>
+<tr><td><code>T,</code></td><td>üç sesli akor, basta üçlü</td><td class="ch">C/E</td><td class="ro">I⁶</td><td>E3 C4 G4</td></tr>
+<tr><td><code>T:</code></td><td>üç sesli akor, basta beşli</td><td class="ch">C/G</td><td class="ro">I⁶₄</td><td>G3 C4 E4</td></tr>
+<tr><td><code>T/</code></td><td>üç sesli akor, altta ikili</td><td class="ch">C/D</td><td class="ro">I₄⁷</td><td>D3 C4 E4 G4</td></tr>
+<tr><td><code>T\</code></td><td>üç sesli akor, altta dörtlü</td><td class="ch">C/F</td><td class="ro">I₂⁷</td><td>F3 C4 E4 G4</td></tr>
+<tr><td><code>T'.</code></td><td>minör yedili, basta kök</td><td class="ch">C7</td><td class="ro">I⁷</td><td>C4 E4 G4 B♭4</td></tr>
+<tr><td><code>T',</code></td><td>minör yedili, basta üçlü</td><td class="ch">C7/E</td><td class="ro">I⁶₅</td><td>E3 C4 G4 B♭4</td></tr>
+<tr><td><code>T':</code></td><td>minör yedili, basta beşli</td><td class="ch">C7/G</td><td class="ro">I⁴₃</td><td>G3 C4 E4 B♭4</td></tr>
+<tr><td><code>T';</code></td><td>minör yedili, basta yedili</td><td class="ch">C7/B♭</td><td class="ro">I⁴₂</td><td>B♭3 C4 E4 G4</td></tr>
+<tr><td><code>T"</code></td><td>majör yedili, basta kök</td><td class="ch">Cmaj7</td><td class="ro">Iᐞ⁷</td><td>C4 E4 G4 B4</td></tr>
+<tr><td><code>T",</code></td><td>majör yedili, basta üçlü</td><td class="ch">Cmaj7/E</td><td class="ro">Iᐞ⁶₅</td><td>E3 C4 G4 B4</td></tr>
+<tr><td><code>T":</code></td><td>majör yedili, basta beşli</td><td class="ch">Cmaj7/G</td><td class="ro">Iᐞ⁴₃</td><td>G3 C4 E4 B4</td></tr>
+<tr><td><code>T";</code></td><td>majör yedili, basta yedili</td><td class="ch">Cmaj7/B</td><td class="ro">Iᐞ⁴₂</td><td>B3 C4 E4 G4</td></tr>
+</tbody></table></div>
+
+<h2 id="scales">7. On iki dizi</h2>
+<p><kbd>←</kbd> <kbd>→</kbd> dereceleri on iki dizi arasında gezdirir; böylece <kbd>1</kbd>–<kbd>7</kbd> her zaman seçtiğiniz diziyi çalar. Sayılar aynı kök üzerindeki majör dizinin dereceleridir, değiştirme işaretleri açıkça yazılır.</p>
+<div class="wrap"><table>
+<thead><tr><th>#</th><th>Dizi</th><th>Dereceler</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>İyonyen (majör)</td><td><code>1 2 3 4 5 6 7</code></td></tr>
+<tr><td>2</td><td>Doryen</td><td><code>1 2 3♭ 4 5 6 7♭</code></td></tr>
+<tr><td>3</td><td>Frigyen</td><td><code>1 2♭ 3♭ 4 5 6♭ 7♭</code></td></tr>
+<tr><td>4</td><td>Lidyen</td><td><code>1 2 3 4♯ 5 6 7</code></td></tr>
+<tr><td>5</td><td>Miksolidyen</td><td><code>1 2 3 4 5 6 7♭</code></td></tr>
+<tr><td>6</td><td>Eolyen (doğal minör)</td><td><code>1 2 3♭ 4 5 6♭ 7♭</code></td></tr>
+<tr><td>7</td><td>Lokriyen</td><td><code>1 2♭ 3♭ 4 5♭ 6♭ 7♭</code></td></tr>
+<tr><td>8</td><td>Armonik minör</td><td><code>1 2 3♭ 4 5 6♭ 7</code></td></tr>
+<tr><td>9</td><td>Melodik minör</td><td><code>1 2 3♭ 4 5 6 7</code></td></tr>
+<tr><td>10</td><td>Frigyen dominant</td><td><code>1 2♭ 3 4 5 6♭ 7♭</code></td></tr>
+<tr><td>11</td><td>Eolyen dominant</td><td><code>1 2 3 4 5 6♭ 7♭</code></td></tr>
+<tr><td>12</td><td>Lidyen dominant</td><td><code>1 2 3 4♯ 5 6 7♭</code></td></tr>
+</tbody></table></div>
+<p><kbd>↑</kbd> <kbd>↓</kbd> akorun rengini değiştirir: yalın akorun üstünde Sus4 · Sus2 · Aug, altında Drop 2 · Drop 3 bulunur. <kbd>8</kbd> <kbd>9</kbd> oktavı kaydırır, <kbd>o</kbd> akıllı oktavı kapatıp açar (her derece son notaya en yakın oktavda tınlar; başlangıçta akıllı ses yürüyüşüyle birlikte açıktır), <kbd>a</kbd> ise arpejatörü başlatır. Akordan ayrı, bir oktav aşağıda bir bas sesi için <kbd>Option</kbd> (<kbd>Alt</kbd>) tuşunu basılı tutup <kbd>1</kbd>–<kbd>7</kbd> tuşlarına basın: Bir el akoru tutar, öbürü bası çalar. Bas sesleri çalınır ve MIDI çıkışına gider, ama adım olarak kaydedilmez. <kbd>0</kbd> sustur: Adım kaydında, <b>Sus</b> düğmesi gibi, bir sus adımı ekler.</p>
+
+<h2 id="tonnetz">8. Tonnetz: işlevlerin yeri</h2>
+<p>Yukarıdakilerin hepsi tek bir haritada yer alır. Sesleri, sağa her adım tam beşli, sağ yukarıya her adım büyük üçlü olacak biçimde dizin. O zaman her üçgen üç sesli bir akordur: ucu yukarı bakan majör, aşağı bakan minör. Komşu üçgenlerin iki sesi ortaktır; bu yüzden birinden öbürüne geçerken tek bir ses değişir.</p>
+<svg class="tonnetz" viewBox="180 46 620 396" role="img" aria-label="Do majör Tonnetz’i: beşliler ve büyük üçlüler ağı üzerinde işlev üçgenleri"><g class="tri maj"><polygon points="280,300 350,188 420,300"/><text x="350" y="259" class="fn">S</text><text x="350" y="277" class="q">F</text></g><g class="tri maj"><polygon points="420,300 490,188 560,300"/><text x="490" y="259" class="fn">T</text><text x="490" y="277" class="q">C</text></g><g class="tri maj"><polygon points="560,300 630,188 700,300"/><text x="630" y="259" class="fn">D</text><text x="630" y="277" class="q">G</text></g><g class="tri min"><polygon points="280,300 350,412 420,300"/><text x="350" y="333" class="fn">s</text><text x="350" y="351" class="q">Fm</text></g><g class="tri min"><polygon points="420,300 490,412 560,300"/><text x="490" y="333" class="fn">t</text><text x="490" y="351" class="q">Cm</text></g><g class="tri min"><polygon points="560,300 630,412 700,300"/><text x="630" y="333" class="fn">d</text><text x="630" y="351" class="q">Gm</text></g><g class="tri maj"><polygon points="210,188 280,76 350,188"/><text x="280" y="147" class="fn">SP</text><text x="280" y="165" class="q">D</text></g><g class="tri min"><polygon points="210,188 280,300 350,188"/><text x="280" y="221" class="fn">Sp</text><text x="280" y="239" class="q">Dm</text></g><g class="tri maj"><polygon points="350,188 420,76 490,188"/><text x="420" y="147" class="fn">TP</text><text x="420" y="165" class="q">A</text></g><g class="tri min"><polygon points="350,188 420,300 490,188"/><text x="420" y="221" class="fn">Tp</text><text x="420" y="239" class="q">Am</text></g><g class="tri maj"><polygon points="490,188 560,76 630,188"/><text x="560" y="147" class="fn">DP</text><text x="560" y="165" class="q">E</text></g><g class="tri min"><polygon points="490,188 560,300 630,188"/><text x="560" y="221" class="fn">Dp</text><text x="560" y="239" class="q">Em</text></g><g class="tri maj"><polygon points="630,188 700,76 770,188"/><text x="700" y="147" class="fn">DG</text><text x="700" y="165" class="q">B</text></g><g class="tri min"><polygon points="630,188 700,300 770,188"/><text x="700" y="221" class="fn">Dg</text><text x="700" y="239" class="q">Bm</text></g><g class="tri maj"><polygon points="350,412 420,300 490,412"/><text x="420" y="371" class="fn">sP</text><text x="420" y="389" class="q">A♭</text></g><g class="tri maj"><polygon points="490,412 560,300 630,412"/><text x="560" y="371" class="fn">tP</text><text x="560" y="389" class="q">E♭</text></g><g class="tri maj"><polygon points="630,412 700,300 770,412"/><text x="700" y="371" class="fn">dP</text><text x="700" y="389" class="q">B♭</text></g><g class="tri maj"><polygon points="210,412 280,300 350,412"/><text x="280" y="371" class="fn">sG</text><text x="280" y="389" class="q">D♭</text></g><g class="node"><circle cx="210" cy="188" r="19"/><text x="210" y="193">D</text></g><g class="node"><circle cx="280" cy="76" r="19"/><text x="280" y="81">F♯</text></g><g class="node"><circle cx="210" cy="412" r="19"/><text x="210" y="417">D♭</text></g><g class="node"><circle cx="280" cy="300" r="19"/><text x="280" y="305">F</text></g><g class="node"><circle cx="350" cy="188" r="19"/><text x="350" y="193">A</text></g><g class="node"><circle cx="420" cy="76" r="19"/><text x="420" y="81">C♯</text></g><g class="node"><circle cx="350" cy="412" r="19"/><text x="350" y="417">A♭</text></g><g class="node"><circle cx="420" cy="300" r="19"/><text x="420" y="305">C</text></g><g class="node"><circle cx="490" cy="188" r="19"/><text x="490" y="193">E</text></g><g class="node"><circle cx="560" cy="76" r="19"/><text x="560" y="81">G♯</text></g><g class="node"><circle cx="490" cy="412" r="19"/><text x="490" y="417">E♭</text></g><g class="node"><circle cx="560" cy="300" r="19"/><text x="560" y="305">G</text></g><g class="node"><circle cx="630" cy="188" r="19"/><text x="630" y="193">B</text></g><g class="node"><circle cx="700" cy="76" r="19"/><text x="700" y="81">D♯</text></g><g class="node"><circle cx="630" cy="412" r="19"/><text x="630" y="417">B♭</text></g><g class="node"><circle cx="700" cy="300" r="19"/><text x="700" y="305">D</text></g><g class="node"><circle cx="770" cy="188" r="19"/><text x="770" y="193">F♯</text></g><g class="node"><circle cx="770" cy="412" r="19"/><text x="770" y="417">F</text></g></svg>
+<p>Her işlev harfi bu haritada bir harekettir ve <code>(x, y, z)</code> koordinatlarıyla yazılır: <i>x</i> beşlileri, <i>y</i> büyük üçlüleri, <i>z</i> yarım sesleri sayar. Bir notanın tonikten başlayarak ses sınıfı <code>(7x + 4y + z) mod 12</code> olur.</p>
+<div class="wrap"><table>
+<thead><tr><th>Harf</th><th>Hareket</th><th>C’den</th></tr></thead>
+<tbody>
+<tr><td><code>D</code></td><td>bir beşli sağa, (1, 0, 0)</td><td>C → G</td></tr>
+<tr><td><code>S</code></td><td>bir beşli sola, (−1, 0, 0)</td><td>C → F</td></tr>
+<tr><td><code>P</code> / <code>p</code></td><td>ilgili akora: majör akordan (−1, 1, 0), minör akordan (1, −1, 0)</td><td>C → Am, Cm → E♭</td></tr>
+<tr><td><code>G</code> / <code>g</code></td><td>karşıt akora: majör akordan (0, 1, 0), minör akordan (0, −1, 0)</td><td>C → Em, Cm → A♭</td></tr>
+<tr><td><code>N</code> / <code>n</code></td><td>düzlemin dışına yarım ses, (0, 0, 1)</td><td>C → D♭</td></tr>
+</tbody></table></div>
+<p class="note">Buna göre <code>SP</code> bir adım sola ve bir adım sol yukarıya, <code>Tp</code> bir adım sol yukarıya, <code>SN</code> ise bir adım sola ve düzlemin dışına yarım ses gider. Tuşlar haritadaki yönlerdir. Nota yazımı yalnızca ses sınıfına değil, nota harflerine de uyar: Beşli dört harf adımı, büyük üçlü iki, yarım ses bir harf adımıdır. Bu yüzden <code>SN</code> G♭ olur ve <code>DN'</code> artmış altılısını F♯ olarak korur.</p>
+
+<footer>TonalPad açık kaynaklıdır (MIT). Akor harfleri <a href="https://github.com/tonalhub/tonalscript/blob/main/grammar/GRAMMAR.tr.md">TonalScript dil bilgisine</a> uyar; çaldıklarınızı <a href="https://app.tonalscript.com?lang=tr">TonalScript düzenleyicisinde</a> nota olarak açın.</footer>
+</main>
+</body>
+</html>

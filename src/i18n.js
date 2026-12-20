@@ -1,11 +1,12 @@
 // SPDX-License-Identifier: MIT
-// Screen text in English (the source), Korean and German. Music symbols and function names (T S D Tp …)
+// Screen text in English (the source), Korean and German; the other languages are in src/lang/, one file each,
+// loaded when a reader picks one. Music symbols and function names (T S D Tp …)
 // stay as written. Plain text is looked up by its English wording; blocks with inline markup carry a
 // data-i18n key and are replaced as a whole.
 (function (root) {
   'use strict';
   const P = root.TonalPad = root.TonalPad || {};
-  const LANGS = ['en', 'ko', 'de'];
+  const LANGS = ['en', 'ko', 'de', 'es', 'ja', 'fr', 'pt', 'it', 'zh', 'pl', 'tr', 'ru'];
   const NB = '\u00a0', FUNCS = ['T', 'S', 'D', 'N', 'P', 'G'].join(NB); // kept on one line, as on the key cap
 
   /** The language to show: ?lang=, then the saved choice, then the browser's languages; English otherwise. */
@@ -343,5 +344,12 @@
     }
   }
 
-  P.i18n = { LANGS, TEXT, HTML, pick, t, title, apply, keyOf };
+  /** Called by a src/lang/ file: its wordings and its blocks with inline markup. */
+  function add(lang, text, html) {
+    TEXT[lang] = text;
+    HTML[lang] = html;
+  }
+  const ready = lang => lang === 'en' || Boolean(TEXT[lang]);
+
+  P.i18n = { LANGS, TEXT, HTML, pick, t, title, apply, keyOf, add, ready };
 })(typeof window !== 'undefined' ? window : globalThis);

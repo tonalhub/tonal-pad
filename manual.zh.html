@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%23171819%22/%3E%3Crect x=%226%22 y=%226%22 width=%229%22 height=%229%22 rx=%222%22 fill=%22%23f2f2f3%22/%3E%3Crect x=%2217%22 y=%226%22 width=%229%22 height=%229%22 rx=%222%22 fill=%22%23555%22/%3E%3Crect x=%226%22 y=%2217%22 width=%229%22 height=%229%22 rx=%222%22 fill=%22%23555%22/%3E%3Crect x=%2217%22 y=%2217%22 width=%229%22 height=%229%22 rx=%222%22 fill=%22%23555%22/%3E%3C/svg%3E">
+<link rel="alternate" hreflang="en" href="manual.html">
+<link rel="alternate" hreflang="ko" href="manual.ko.html">
+<link rel="alternate" hreflang="de" href="manual.de.html">
+<link rel="alternate" hreflang="es" href="manual.es.html">
+<link rel="alternate" hreflang="ja" href="manual.ja.html">
+<link rel="alternate" hreflang="fr" href="manual.fr.html">
+<link rel="alternate" hreflang="pt" href="manual.pt.html">
+<link rel="alternate" hreflang="it" href="manual.it.html">
+<link rel="alternate" hreflang="zh" href="manual.zh.html">
+<link rel="alternate" hreflang="pl" href="manual.pl.html">
+<link rel="alternate" hreflang="tr" href="manual.tr.html">
+<link rel="alternate" hreflang="ru" href="manual.ru.html">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TonalPad 手册 — 按键原理</title>
+<meta name="description" content="TonalPad 如何把德国功能和声理论搬到电脑键盘上：设计思路、十二个根音上的所有和弦、转位、十二种音阶，以及和声地图 Tonnetz。">
+<script>document.documentElement.dataset.theme=(()=>{try{const t=localStorage.getItem('tonal-pad-theme');if(t==='mono')return 'mint';if(['studio','paper','mint','pink','hub'].includes(t))return t}catch{}return matchMedia('(prefers-color-scheme: light)').matches?'paper':'studio'})()</script>
+<style>
+:root,[data-theme=studio]{
+  --bg:#0c0c0d;--panel:#151516;--panel-2:#1c1c1e;--ink:#ededee;--muted:#98989d;--line:#2a2a2d;
+  --degree:#28282b;--degree-ink:#f5f5f6;--func:#1c1c1e;--func-ink:#c9c9ce;--mod:#18181a;--mod-ink:#b8b8bd;--bass:#18181a;--bass-ink:#d4d4d8;
+  --pad-line:transparent;--func-mark:#f2f2f3;--rec:#ff6b6b;--on:#f2f2f3;--on-ink:#0c0c0d;--link:#f2f2f3;
+  --lcd:#080809;--lcd-ink:#f5f5f6;--lcd-dim:#8a8a90;--lcd-line:#262629;--accent:#f2f2f3;--ok:#7ee2ad;
+  --func-font:ui-monospace,SFMono-Regular,Menlo,monospace;--radius:14px;color-scheme:dark}
+[data-theme=paper] .row-3 .pad,[data-theme=mint] .row-3 .pad,[data-theme=pink] .row-3 .pad{border-style:dashed}
+[data-theme=paper],[data-theme=mint],[data-theme=pink]{
+  --bg:#fafafa;--panel:#fff;--panel-2:#f5f5f5;--ink:#111;--muted:#6b6b6b;--line:#e3e3e3;
+  --degree:#f0f0f0;--degree-ink:#111;--func:#fff;--func-ink:#111;--mod:#fff;--mod-ink:#555;--bass:#fafafa;--bass-ink:#555;
+  --pad-line:#d6d6d6;--func-mark:transparent;--rec:#111;--link:#111;
+  --lcd:#e9f3ec;--lcd-ink:#0d1f14;--lcd-dim:#5e7466;--lcd-line:#cfe2d5;--ok:#0f8a4a;
+  --func-font:ui-monospace,SFMono-Regular,Menlo,monospace;color-scheme:light}
+[data-theme=paper]{--on:#3d3fb8;--on-ink:#fff;--accent:#3d3fb8;--link:#3d3fb8;--lcd:#eef0fb;--lcd-ink:#15163a;--lcd-dim:#666a8f;--lcd-line:#d9dcf3}
+[data-theme=mint]{--on:#3ddc84;--on-ink:#06331b;--accent:#0f8a4a}
+[data-theme=hub]{
+  --bg:#000;--panel:#141414;--panel-2:#1b1b1b;--ink:#fff;--muted:#9b9b9b;--line:#2a2a2a;
+  --degree:#262626;--degree-ink:#fff;--func:#1b1b1b;--func-ink:#ffa31a;--mod:#141414;--mod-ink:#c6c6c6;--bass:#141414;--bass-ink:#c6c6c6;
+  --pad-line:transparent;--func-mark:#ff9000;--rec:#ff5a4f;--on:#ff9000;--on-ink:#000;--link:#ffa31a;
+  --lcd:#000;--lcd-ink:#fff;--lcd-dim:#8a8a8a;--lcd-line:#262626;--accent:#ff9000;--ok:#7ee2ad;color-scheme:dark}
+[data-theme=pink]{--on:#f472a0;--on-ink:#fff;--accent:#d63d74;--lcd:#fcebf1;--lcd-ink:#2a1820;--lcd-dim:#86646f;--lcd-line:#f3d3df}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:52rem;margin:0 auto;padding:1.2rem 1rem 4rem}
+a{color:var(--link)}
+.top{display:flex;gap:.8rem;align-items:center;justify-content:space-between;margin:.4rem 0 1.4rem}
+.brand{font-weight:700}
+.top .open{text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:.3rem .9rem;color:var(--ink)}
+.top{flex-wrap:wrap}.top>*{white-space:nowrap}
+.langs{margin-left:auto;font:inherit;font-size:.9rem;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:.35rem .6rem}
+html[lang=ko] body{word-break:keep-all}
+nav.toc{display:flex;flex-wrap:wrap;gap:.4rem;margin:1rem 0 0}
+nav.toc a{font-size:.85rem;text-decoration:none;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:.15rem .7rem}
+h1{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.1;letter-spacing:-.02em;margin:.2rem 0 .8rem}
+h2{font-size:1.25rem;margin:2.6rem 0 .6rem;scroll-margin-top:1rem}
+.lead{color:var(--muted);font-size:1.05rem}
+code,kbd{font-family:var(--func-font);font-size:.92em}
+kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:0 .35rem;background:var(--panel);white-space:nowrap}
+code{color:var(--func-ink);font-weight:700}
+table{border-collapse:collapse;width:100%;margin:.2rem 0;font-size:.95rem}
+th,td{text-align:left;padding:.45rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child>*{border-bottom:0}
+thead th{color:var(--muted);font-weight:600;font-size:.85rem}
+tbody th{white-space:nowrap}
+.ch{font-weight:600}.ro{color:var(--muted)}
+.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);padding:.2rem .6rem;margin:.8rem 0}
+.note{border-left:3px solid var(--accent);padding:.2rem .9rem;color:var(--muted);margin:1rem 0}
+.tonnetz{width:100%;height:auto;display:block;margin:.6rem 0}
+.tonnetz polygon{stroke:var(--line);stroke-width:2}
+.tonnetz .maj polygon{fill:var(--panel-2)}
+.tonnetz .min polygon{fill:var(--panel)}
+.tonnetz text{text-anchor:middle;fill:var(--ink);font:600 15px system-ui,sans-serif}
+.tonnetz .fn{font-family:var(--func-font);font-weight:700;fill:var(--func-ink)}
+.tonnetz .q{font-size:12px;fill:var(--muted);font-weight:500}
+.tonnetz .node circle{fill:var(--bg);stroke:var(--accent);stroke-width:2}
+.tonnetz .node text{font-size:14px}
+footer{margin-top:3rem;color:var(--muted);font-size:.85rem}
+@media (max-width:560px){th,td{padding:.4rem .35rem}}
+</style>
+</head>
+<body>
+<main>
+<header class="top"><span class="brand">TonalPad · 手册</span><select class="langs" aria-label="语言" onchange="location.href='manual'+(this.value==='en'?'':'.'+this.value)+'.html'+location.hash"><option value="en">English</option><option value="ko">한국어</option><option value="de">Deutsch</option><option value="es">Español</option><option value="ja">日本語</option><option value="fr">Français</option><option value="pt">Português</option><option value="it">Italiano</option><option value="zh" selected>中文</option><option value="pl">Polski</option><option value="tr">Türkçe</option><option value="ru">Русский</option></select><a class="open" href="./?lang=zh">打开 TonalPad</a></header>
+
+<h1>按键原理</h1>
+<p class="lead">德国功能和声理论（<i>Funktionstheorie</i>）按和弦在调中的作用给每个和弦命名，而这些名称只需要几个字母。TonalPad 把这些字母放到电脑键盘上。本手册说明按键背后的思路、怎样弹出十二个根音上的任何和弦，以及作为基础的和声地图。</p>
+<nav class="toc" aria-label="目录"><a href="#shapes">主要功能</a><a href="#strokes">和弦关系</a><a href="#layers">和弦的三层</a><a href="#gesture">按住或轻按</a><a href="#roots">12 个根音</a><a href="#inversions">转位</a><a href="#scales">12 种音阶</a><a href="#tonnetz">Tonnetz</a></nav>
+
+<h2 id="shapes">1. 三个主要功能：T、S、D</h2>
+<p>每个调都有三个主要功能：<b>主功能</b> <kbd>T</kbd>（归宿）、<b>下属功能</b> <kbd>S</kbd>（离开）和<b>属功能</b> <kbd>D</kbd>（要求解决到主和弦的紧张感）。在 C 大调中，它们是 C、F 和 G。TonalPad 上的其他和弦都由这三个推导出来。</p>
+<p><b>大小写区分大三和弦与小三和弦。</b> 与里曼的记号一样，大写是大三和弦，小写是小三和弦：<kbd>Shift</kbd>+<kbd>T</kbd> 是 <code>T</code>（C），单按 <kbd>t</kbd> 是 <code>t</code>（Cm）。每个字母都遵循这条规则，所以键盘上的 Shift 键决定是大三和弦还是小三和弦。</p>
+
+<h2 id="strokes">2. 和弦关系：再加一个字母</h2>
+<p>再加一个字母，就把一个功能变成与它相关的和弦。</p>
+<div class="wrap"><table>
+<thead><tr><th>按键</th><th>名称</th><th>作用</th><th>在 C 大调中</th></tr></thead>
+<tbody>
+<tr><th><kbd>p</kbd> <kbd>P</kbd></th><td><i>Parallele</i></td><td>关系和弦：在同一音阶内相距小三度</td><td><code>Tp</code> Am, <code>Sp</code> Dm, <code>tP</code> E♭</td></tr>
+<tr><th><kbd>g</kbd> <kbd>G</kbd></th><td><i>Gegenklang</i></td><td>反关系和弦：朝相反方向相距大三度</td><td><code>Tg</code> Em, <code>TG</code> E, <code>tG</code> A♭</td></tr>
+<tr><th><kbd>n</kbd> <kbd>N</kbd></th><td><i>Neapolitaner</i></td><td>高半音的和弦</td><td><code>N</code> D♭, <code>SN</code> G♭</td></tr>
+<tr><th><kbd>v</kbd> <kbd>V</kbd></th><td><i>verkürzt</i></td><td>省略根音的功能：建立在其三音上的减三和弦；<kbd>V</kbd> 得到完整的减七和弦</td><td><code>Dv</code> B°, <code>Dvv</code> B°⁷</td></tr>
+</tbody></table></div>
+<p><b>两个字母的组合</b>把一个功能和一个关系连在一起。TonalPad 上没有重复的字母：<code>DD</code> 和 <code>SS</code> 属于 TonalScript 的脚本语法。在 TonalPad 上，同样的和弦是 <code>SP</code>，即 D 大三和弦（重属和弦，C 大调的 II），以及 <code>dP</code>，即 B♭（重下属和弦，♭VII）。按住第一个字母，再按下一个：<kbd>Shift</kbd>+<kbd>S</kbd> 再按 <kbd>Shift</kbd>+<kbd>P</kbd> 得到 <code>SP</code>；<kbd>D</kbd> 再按 <kbd>Shift</kbd>+<kbd>P</kbd> 得到 <code>dP</code>；<kbd>Shift</kbd>+<kbd>S</kbd> 再按 <kbd>Shift</kbd>+<kbd>N</kbd> 得到 <code>SN</code>。</p>
+
+<h2 id="layers">3. 和弦的三个层次</h2>
+<p>TonalPad 的一个和弦由三项决定，顺序与 TonalScript 的写法相同：最高音、功能和低音。每一项都有自己的一排按键。</p>
+<div class="wrap"><table>
+<thead><tr><th>层次</th><th>按键</th><th>例子</th></tr></thead>
+<tbody>
+<tr><th>最高音</th><td>数字行，<kbd>1</kbd>–<kbd>7</kbd></td><td><code>5D</code>：最高音为 D 的 G 大三和弦</td></tr>
+<tr><th>功能</th><td>字母行：<kbd>T</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>N</kbd>，配合 <kbd>p</kbd> <kbd>g</kbd> <kbd>v</kbd></td><td><code>Tp</code>, <code>SP</code>, <code>Dvv</code></td></tr>
+<tr><th>七音</th><td><kbd>'</kbd> 小七度，<kbd>"</kbd> 大七度</td><td><code>D'</code> G7, <code>T"</code> Cmaj7</td></tr>
+<tr><th>低音</th><td><kbd>.</kbd> 根音，<kbd>,</kbd> 三音，<kbd>:</kbd> 五音，<kbd>;</kbd> 七音，<kbd>/</kbd> 二度音，<kbd>\</kbd> 四度音</td><td><code>D',</code> G7/B, V⁶₅</td></tr>
+</tbody></table></div>
+<p>完整的和弦读起来像一个单词：<code>5D',</code> 是最高音为 D、低音为 B 的 G7，即 V⁶₅。按住 <kbd>5</kbd>，按 <kbd>Shift</kbd>+<kbd>D</kbd>，再加上 <kbd>'</kbd> 和 <kbd>,</kbd>。</p>
+
+<h2 id="gesture">4. 一种操作：按住，或轻按使其保持</h2>
+<p>所有改变和弦的按键都遵循同一条规则。与和弦同时按住时，不论先后，按住期间有效。单独轻按时，它对之后的每个和弦都有效，直到你再轻按一次。这条规则适用于 <kbd>p</kbd> <kbd>g</kbd> <kbd>v</kbd>、七音、转位记号、<kbd>-</kbd> / <kbd>=</kbd>（降号 / 升号）、<kbd>Space</kbd> 延音踏板，以及鼓垫上的 <kbd>-</kbd> <kbd>+</kbd> <kbd>&gt;</kbd> 和 <kbd>Shift</kbd>。按 <kbd>r</kbd> 全部重置。</p>
+<p><b>松开和弦之后。</b> 没有声音时轻按 <kbd>p</kbd>，下一次按 <kbd>T</kbd> 就奏出 Tp。再轻按 <kbd>p</kbd> 可取消。如果在弹和弦时按住某个选择键，松开后就恢复原来的选择。</p>
+<p><b>所有键盘都用同一条规则。</b> 数字行和 <kbd>0</kbd> 右边的两个键（降号和升号）按位置识别，所以位置从不改变。其他键都按键帽上印的字符识别：德文键盘用 <kbd>Shift</kbd>+<kbd>.</kbd> 输入 <kbd>:</kbd>，同样得到五音在低音的转位。韩文键盘与美式布局相同。</p>
+
+<h2 id="roots">5. 十二个根音</h2>
+<p>十二个根音上的大三和弦、小三和弦和减三和弦，都只需一到三个字母。表中以 C 大调为例；换到其他调，同样的字母得到同样的功能，只是移了调。</p>
+<div class="wrap"><table>
+<thead><tr><th>根音</th><th>大三和弦</th><th>小三和弦</th><th>减三和弦</th></tr></thead>
+<tbody>
+<tr><th>C</th><td><code>T</code> <span class="ch">C</span> <span class="ro">I</span></td><td><code>t</code> <span class="ch">Cm</span> <span class="ro">i</span></td><td><code>tv</code> <span class="ch">C°</span> <span class="ro">i°</span></td></tr>
+<tr><th>C♯ / D♭</th><td><code>N</code> <span class="ch">D♭</span> <span class="ro">♭II</span></td><td><code>n</code> <span class="ch">D♭m</span> <span class="ro">♭ii</span></td><td><code>nv</code> <span class="ch">D♭°</span> <span class="ro">♭ii°</span></td></tr>
+<tr><th>D</th><td><code>SP</code> <span class="ch">D</span> <span class="ro">II</span></td><td><code>Sp</code> <span class="ch">Dm</span> <span class="ro">ii</span></td><td><code>Spv</code> <span class="ch">D°</span> <span class="ro">ii°</span></td></tr>
+<tr><th>E♭</th><td><code>tP</code> <span class="ch">E♭</span> <span class="ro">♭III</span></td><td><code>tp</code> <span class="ch">E♭m</span> <span class="ro">♭iii</span></td><td><code>tpv</code> <span class="ch">E♭°</span> <span class="ro">♭iii°</span></td></tr>
+<tr><th>E</th><td><code>TG</code> <span class="ch">E</span> <span class="ro">III</span></td><td><code>Tg</code> <span class="ch">Em</span> <span class="ro">iii</span></td><td><code>Tv</code> <span class="ch">E°</span> <span class="ro">iii°</span></td></tr>
+<tr><th>F</th><td><code>S</code> <span class="ch">F</span> <span class="ro">IV</span></td><td><code>s</code> <span class="ch">Fm</span> <span class="ro">iv</span></td><td><code>sv</code> <span class="ch">F°</span> <span class="ro">iv°</span></td></tr>
+<tr><th>F♯ / G♭</th><td><code>SN</code> <span class="ch">G♭</span> <span class="ro">♭V</span></td><td><code>Sn</code> <span class="ch">G♭m</span> <span class="ro">♭v</span></td><td><code>Snv</code> <span class="ch">G♭°</span> <span class="ro">♭v°</span></td></tr>
+<tr><th>G</th><td><code>D</code> <span class="ch">G</span> <span class="ro">V</span></td><td><code>d</code> <span class="ch">Gm</span> <span class="ro">v</span></td><td><code>dv</code> <span class="ch">G°</span> <span class="ro">v°</span></td></tr>
+<tr><th>A♭</th><td><code>tG</code> <span class="ch">A♭</span> <span class="ro">♭VI</span></td><td><code>tg</code> <span class="ch">A♭m</span> <span class="ro">♭vi</span></td><td><code>tgv</code> <span class="ch">A♭°</span> <span class="ro">♭vi°</span></td></tr>
+<tr><th>A</th><td><code>TP</code> <span class="ch">A</span> <span class="ro">VI</span></td><td><code>Tp</code> <span class="ch">Am</span> <span class="ro">vi</span></td><td><code>Sv</code> <span class="ch">A°</span> <span class="ro">vi°</span></td></tr>
+<tr><th>B♭</th><td><code>dP</code> <span class="ch">B♭</span> <span class="ro">♭VII</span></td><td><code>dp</code> <span class="ch">B♭m</span> <span class="ro">♭vii</span></td><td><code>dpv</code> <span class="ch">B♭°</span> <span class="ro">♭vii°</span></td></tr>
+<tr><th>B</th><td><code>DG</code> <span class="ch">B</span> <span class="ro">VII</span></td><td><code>Dg</code> <span class="ch">Bm</span> <span class="ro">vii</span></td><td><code>Dv</code> <span class="ch">B°</span> <span class="ro">vii°</span></td></tr>
+</tbody></table></div>
+<p class="note">可以把每个记号读作一条路线。<code>tP</code> 是小主和弦的关系大三和弦（E♭），<code>tG</code> 是它的反关系和弦（A♭），<code>SN</code> 是下属和弦的那不勒斯和弦（G♭）。每个和弦都可以用 <kbd>'</kbd> 加七音，用转位记号选择低音。表中列出的是 TonalPad 引擎找到的最短路线；走其他路线也能到达同一个和弦。</p>
+
+<h2 id="inversions">6. 转位</h2>
+<p>转位记号决定哪个和弦音在最低处。加上七音后，就得到七和弦的原位和三种转位；<kbd>/</kbd> 和 <kbd>\</kbd> 把二度音或四度音放在普通三和弦下方。以 C 大调的 <code>T</code> 为例：</p>
+<div class="wrap"><table>
+<thead><tr><th>按键</th><th>和弦</th><th>和弦符号</th><th>罗马数字</th><th>音（从低到高）</th></tr></thead>
+<tbody>
+<tr><td><code>T.</code></td><td>三和弦，低音为根音</td><td class="ch">C</td><td class="ro">I</td><td>C4 E4 G4</td></tr>
+<tr><td><code>T,</code></td><td>三和弦，低音为三音</td><td class="ch">C/E</td><td class="ro">I⁶</td><td>E3 C4 G4</td></tr>
+<tr><td><code>T:</code></td><td>三和弦，低音为五音</td><td class="ch">C/G</td><td class="ro">I⁶₄</td><td>G3 C4 E4</td></tr>
+<tr><td><code>T/</code></td><td>三和弦，下方为二度音</td><td class="ch">C/D</td><td class="ro">I₄⁷</td><td>D3 C4 E4 G4</td></tr>
+<tr><td><code>T\</code></td><td>三和弦，下方为四度音</td><td class="ch">C/F</td><td class="ro">I₂⁷</td><td>F3 C4 E4 G4</td></tr>
+<tr><td><code>T'.</code></td><td>小七度，低音为根音</td><td class="ch">C7</td><td class="ro">I⁷</td><td>C4 E4 G4 B♭4</td></tr>
+<tr><td><code>T',</code></td><td>小七度，低音为三音</td><td class="ch">C7/E</td><td class="ro">I⁶₅</td><td>E3 C4 G4 B♭4</td></tr>
+<tr><td><code>T':</code></td><td>小七度，低音为五音</td><td class="ch">C7/G</td><td class="ro">I⁴₃</td><td>G3 C4 E4 B♭4</td></tr>
+<tr><td><code>T';</code></td><td>小七度，低音为七音</td><td class="ch">C7/B♭</td><td class="ro">I⁴₂</td><td>B♭3 C4 E4 G4</td></tr>
+<tr><td><code>T"</code></td><td>大七度，低音为根音</td><td class="ch">Cmaj7</td><td class="ro">Iᐞ⁷</td><td>C4 E4 G4 B4</td></tr>
+<tr><td><code>T",</code></td><td>大七度，低音为三音</td><td class="ch">Cmaj7/E</td><td class="ro">Iᐞ⁶₅</td><td>E3 C4 G4 B4</td></tr>
+<tr><td><code>T":</code></td><td>大七度，低音为五音</td><td class="ch">Cmaj7/G</td><td class="ro">Iᐞ⁴₃</td><td>G3 C4 E4 B4</td></tr>
+<tr><td><code>T";</code></td><td>大七度，低音为七音</td><td class="ch">Cmaj7/B</td><td class="ro">Iᐞ⁴₂</td><td>B3 C4 E4 G4</td></tr>
+</tbody></table></div>
+
+<h2 id="scales">7. 十二种音阶</h2>
+<p><kbd>←</kbd> <kbd>→</kbd> 在十二种音阶之间依次切换，<kbd>1</kbd>–<kbd>7</kbd> 弹的总是你所选的音阶。表中的数字是同主音大调的音级，变化音都写出升降号。</p>
+<div class="wrap"><table>
+<thead><tr><th>#</th><th>音阶</th><th>音级</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>伊奥尼亚（大调）</td><td><code>1 2 3 4 5 6 7</code></td></tr>
+<tr><td>2</td><td>多利亚</td><td><code>1 2 3♭ 4 5 6 7♭</code></td></tr>
+<tr><td>3</td><td>弗里几亚</td><td><code>1 2♭ 3♭ 4 5 6♭ 7♭</code></td></tr>
+<tr><td>4</td><td>利底亚</td><td><code>1 2 3 4♯ 5 6 7</code></td></tr>
+<tr><td>5</td><td>混合利底亚</td><td><code>1 2 3 4 5 6 7♭</code></td></tr>
+<tr><td>6</td><td>爱奥利亚（自然小调）</td><td><code>1 2 3♭ 4 5 6♭ 7♭</code></td></tr>
+<tr><td>7</td><td>洛克利亚</td><td><code>1 2♭ 3♭ 4 5♭ 6♭ 7♭</code></td></tr>
+<tr><td>8</td><td>和声小调</td><td><code>1 2 3♭ 4 5 6♭ 7</code></td></tr>
+<tr><td>9</td><td>旋律小调</td><td><code>1 2 3♭ 4 5 6 7</code></td></tr>
+<tr><td>10</td><td>弗里几亚属音阶</td><td><code>1 2♭ 3 4 5 6♭ 7♭</code></td></tr>
+<tr><td>11</td><td>爱奥利亚属音阶</td><td><code>1 2 3 4 5 6♭ 7♭</code></td></tr>
+<tr><td>12</td><td>利底亚属音阶</td><td><code>1 2 3 4♯ 5 6 7♭</code></td></tr>
+</tbody></table></div>
+<p><kbd>↑</kbd> <kbd>↓</kbd> 切换和弦色彩：从普通和弦向上依次为 Sus4 · Sus2 · Aug，向下依次为 Drop 2 · Drop 3。<kbd>8</kbd> <kbd>9</kbd> 移动八度，<kbd>o</kbd> 开关智能八度（每个音级都在离上一个音最近的八度发声；它和智能声部进行一样，一开始就是开启的），<kbd>a</kbd> 启动琶音器。按住 <kbd>Option</kbd>（<kbd>Alt</kbd>）再按 <kbd>1</kbd>–<kbd>7</kbd>，会在低一个八度处奏出一个独立于和弦的低音：一只手保持和弦，另一只手弹低音。低音会发声，也会送到 MIDI 输出，但不会录入步进录制。<kbd>0</kbd> 是休止符：步进录制时，它加入一步休止，与<b>休止符</b>按钮相同。</p>
+
+<h2 id="tonnetz">8. Tonnetz：功能所在的地图</h2>
+<p>以上内容都在同一张地图上。这样排列各音：向右一步是纯五度，向右上一步是大三度。于是每个三角形都是一个三和弦：尖端朝上的是大三和弦，朝下的是小三和弦。相邻的三角形共用两个音，所以移到相邻的和弦时只改变一个音。</p>
+<svg class="tonnetz" viewBox="180 46 620 396" role="img" aria-label="C 大调的 Tonnetz：由五度和大三度构成的网格，三角形表示各功能和弦"><g class="tri maj"><polygon points="280,300 350,188 420,300"/><text x="350" y="259" class="fn">S</text><text x="350" y="277" class="q">F</text></g><g class="tri maj"><polygon points="420,300 490,188 560,300"/><text x="490" y="259" class="fn">T</text><text x="490" y="277" class="q">C</text></g><g class="tri maj"><polygon points="560,300 630,188 700,300"/><text x="630" y="259" class="fn">D</text><text x="630" y="277" class="q">G</text></g><g class="tri min"><polygon points="280,300 350,412 420,300"/><text x="350" y="333" class="fn">s</text><text x="350" y="351" class="q">Fm</text></g><g class="tri min"><polygon points="420,300 490,412 560,300"/><text x="490" y="333" class="fn">t</text><text x="490" y="351" class="q">Cm</text></g><g class="tri min"><polygon points="560,300 630,412 700,300"/><text x="630" y="333" class="fn">d</text><text x="630" y="351" class="q">Gm</text></g><g class="tri maj"><polygon points="210,188 280,76 350,188"/><text x="280" y="147" class="fn">SP</text><text x="280" y="165" class="q">D</text></g><g class="tri min"><polygon points="210,188 280,300 350,188"/><text x="280" y="221" class="fn">Sp</text><text x="280" y="239" class="q">Dm</text></g><g class="tri maj"><polygon points="350,188 420,76 490,188"/><text x="420" y="147" class="fn">TP</text><text x="420" y="165" class="q">A</text></g><g class="tri min"><polygon points="350,188 420,300 490,188"/><text x="420" y="221" class="fn">Tp</text><text x="420" y="239" class="q">Am</text></g><g class="tri maj"><polygon points="490,188 560,76 630,188"/><text x="560" y="147" class="fn">DP</text><text x="560" y="165" class="q">E</text></g><g class="tri min"><polygon points="490,188 560,300 630,188"/><text x="560" y="221" class="fn">Dp</text><text x="560" y="239" class="q">Em</text></g><g class="tri maj"><polygon points="630,188 700,76 770,188"/><text x="700" y="147" class="fn">DG</text><text x="700" y="165" class="q">B</text></g><g class="tri min"><polygon points="630,188 700,300 770,188"/><text x="700" y="221" class="fn">Dg</text><text x="700" y="239" class="q">Bm</text></g><g class="tri maj"><polygon points="350,412 420,300 490,412"/><text x="420" y="371" class="fn">sP</text><text x="420" y="389" class="q">A♭</text></g><g class="tri maj"><polygon points="490,412 560,300 630,412"/><text x="560" y="371" class="fn">tP</text><text x="560" y="389" class="q">E♭</text></g><g class="tri maj"><polygon points="630,412 700,300 770,412"/><text x="700" y="371" class="fn">dP</text><text x="700" y="389" class="q">B♭</text></g><g class="tri maj"><polygon points="210,412 280,300 350,412"/><text x="280" y="371" class="fn">sG</text><text x="280" y="389" class="q">D♭</text></g><g class="node"><circle cx="210" cy="188" r="19"/><text x="210" y="193">D</text></g><g class="node"><circle cx="280" cy="76" r="19"/><text x="280" y="81">F♯</text></g><g class="node"><circle cx="210" cy="412" r="19"/><text x="210" y="417">D♭</text></g><g class="node"><circle cx="280" cy="300" r="19"/><text x="280" y="305">F</text></g><g class="node"><circle cx="350" cy="188" r="19"/><text x="350" y="193">A</text></g><g class="node"><circle cx="420" cy="76" r="19"/><text x="420" y="81">C♯</text></g><g class="node"><circle cx="350" cy="412" r="19"/><text x="350" y="417">A♭</text></g><g class="node"><circle cx="420" cy="300" r="19"/><text x="420" y="305">C</text></g><g class="node"><circle cx="490" cy="188" r="19"/><text x="490" y="193">E</text></g><g class="node"><circle cx="560" cy="76" r="19"/><text x="560" y="81">G♯</text></g><g class="node"><circle cx="490" cy="412" r="19"/><text x="490" y="417">E♭</text></g><g class="node"><circle cx="560" cy="300" r="19"/><text x="560" y="305">G</text></g><g class="node"><circle cx="630" cy="188" r="19"/><text x="630" y="193">B</text></g><g class="node"><circle cx="700" cy="76" r="19"/><text x="700" y="81">D♯</text></g><g class="node"><circle cx="630" cy="412" r="19"/><text x="630" y="417">B♭</text></g><g class="node"><circle cx="700" cy="300" r="19"/><text x="700" y="305">D</text></g><g class="node"><circle cx="770" cy="188" r="19"/><text x="770" y="193">F♯</text></g><g class="node"><circle cx="770" cy="412" r="19"/><text x="770" y="417">F</text></g></svg>
+<p>每个功能字母都是地图上的一次移动，可以写成坐标 <code>(x, y, z)</code>：<i>x</i> 是五度的个数，<i>y</i> 是大三度的个数，<i>z</i> 是半音的个数。从主音算起，一个音的音级类（pitch class）是 <code>(7x + 4y + z) mod 12</code>。</p>
+<div class="wrap"><table>
+<thead><tr><th>字母</th><th>移动</th><th>从 C 出发</th></tr></thead>
+<tbody>
+<tr><td><code>D</code></td><td>向右一个五度，(1, 0, 0)</td><td>C → G</td></tr>
+<tr><td><code>S</code></td><td>向左一个五度，(−1, 0, 0)</td><td>C → F</td></tr>
+<tr><td><code>P</code> / <code>p</code></td><td>到关系和弦：从大三和弦出发为 (−1, 1, 0)，从小三和弦出发为 (1, −1, 0)</td><td>C → Am, Cm → E♭</td></tr>
+<tr><td><code>G</code> / <code>g</code></td><td>到反关系和弦：从大三和弦出发为 (0, 1, 0)，从小三和弦出发为 (0, −1, 0)</td><td>C → Em, Cm → A♭</td></tr>
+<tr><td><code>N</code> / <code>n</code></td><td>离开平面，高半音，(0, 0, 1)</td><td>C → D♭</td></tr>
+</tbody></table></div>
+<p class="note">所以，<code>SP</code> 是向左一步再向左上一步，<code>Tp</code> 是向左上一步，<code>SN</code> 是向左一步再离开平面一个半音。按键就是地图上的方向。音名的拼写不仅取决于音级类，也取决于音名字母：五度前进四个字母，大三度前进两个，半音前进一个。因此 <code>SN</code> 是 G♭，而 <code>DN'</code> 的增六度保持写作 F♯。</p>
+
+<footer>TonalPad 是开源项目（MIT）。和弦字母遵循 <a href="https://github.com/tonalhub/tonalscript/blob/main/grammar/GRAMMAR.zh.md">TonalScript 语法</a>；可以在 <a href="https://app.tonalscript.com?lang=zh">TonalScript 编辑器</a>中把弹奏的内容打开为乐谱。</footer>
+</main>
+</body>
+</html>

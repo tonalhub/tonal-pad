@@ -6,7 +6,7 @@ import { runInNewContext } from 'node:vm';
 
 // Load the browser scripts the way the page does: one shared global.
 const context = {};
-for (const file of ['harmony', 'analysis', 'voicing', 'recorder', 'keyboard', 'drums', 'sound', 'i18n']) runInNewContext(readFileSync(new URL('../src/' + file + '.js', import.meta.url), 'utf8'), context);
+for (const file of ['harmony', 'analysis', 'voicing', 'recorder', 'keyboard', 'drums', 'sound', 'i18n', ...['es', 'ja', 'fr', 'pt', 'it', 'zh', 'pl', 'tr', 'ru'].map(lang => 'lang/' + lang)]) runInNewContext(readFileSync(new URL('../src/' + file + '.js', import.meta.url), 'utf8'), context);
 const P = context.TonalPad;
 /** Arrays made inside the script context are compared by value. */
 const plain = value => JSON.parse(JSON.stringify(value));
@@ -381,16 +381,17 @@ test('a MIDI port mutes the built-in sound and gives it back only if it took it'
   assert.equal(m.port(false, true), undefined);
 });
 
-test('screen text: language choice and complete Korean and German tables', () => {
+test('screen text: language choice and a complete table for each of the twelve languages', () => {
   const L = P.i18n;
   assert.equal(L.pick('?lang=de', 'ko', ['en-US']), 'de', 'the page address wins');
   assert.equal(L.pick('', 'ko', ['de-DE']), 'ko', 'then the saved choice');
-  assert.equal(L.pick('', null, ['fr-FR', 'de-AT']), 'de', 'then the browser languages');
-  assert.equal(L.pick('?lang=fr', null, ['ja']), 'en');
-  for (const lang of ['ko', 'de']) {
-    const other = lang === 'ko' ? 'de' : 'ko';
-    assert.deepEqual(Object.keys(L.TEXT[lang]).filter(k => !(k in L.TEXT[other])), [], lang + ' text missing in ' + other);
-    assert.deepEqual(Object.keys(L.HTML[lang]).sort(), Object.keys(L.HTML[other]).sort());
+  assert.equal(L.pick('', null, ['sv-SE', 'de-AT']), 'de', 'then the browser languages');
+  assert.equal(L.pick('?lang=sv', null, ['nl']), 'en');
+  const codes = text => (text.match(/<[^>]+>|\{\d\}/g) || []).sort().join(' ');
+  for (const lang of L.LANGS.filter(l => l !== 'en')) {
+    assert.deepEqual(Object.keys(L.TEXT[lang]).sort().join('\n'), Object.keys(L.TEXT.de).sort().join('\n'), lang + ' text');
+    assert.deepEqual(Object.keys(L.HTML[lang]).sort().join(' '), Object.keys(L.HTML.de).sort().join(' '), lang + ' blocks');
+    for (const [en, text] of Object.entries(L.TEXT[lang])) assert.equal(codes(text), codes(en), lang + ' placeholders: ' + en);
   }
   const page = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
   const keys = [...page.matchAll(/data-i18n="(\w+)"/g)].map(m => m[1]);

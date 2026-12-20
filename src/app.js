@@ -883,8 +883,21 @@
     if (current && !ports.some(p => p.id === current)) { midi.select(''); followPort(); notice('The MIDI output was disconnected.'); }
     renderMidi();
   }
+  /** Fetch a language file, next to i18n.js and with its version. Without it the page stays in English. */
+  let wanted;
+  function loadLang(next, done) {
+    const script = document.createElement('script');
+    script.src = document.querySelector('script[src*="src/i18n.js"]').src.replace('i18n.js', 'lang/' + next + '.js');
+    script.onload = script.onerror = () => { script.remove(); done(); };
+    document.head.append(script);
+  }
   /** Show the page in a language; the static text, the pad titles and everything the scripts write. */
   function setLang(next, remember) {
+    wanted = next;
+    if (!P.i18n.ready(next)) {
+      loadLang(next, () => { if (wanted === next) P.i18n.ready(next) ? setLang(next, remember) : setLang('en', false); });
+      return;
+    }
     lang = next;
     if (remember) {
       try { localStorage.setItem('tonal-pad-lang', next); } catch { /* storage may be off */ }
