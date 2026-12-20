@@ -151,7 +151,7 @@ natural-minor third is written `3b`. Choose a minor scale with `←` `→` to pl
 `src/harmony.js` is a self-contained engine for the functional chords the pad can play.
 
 - A path walks the tonal net from the tonic: `D` up a fifth, `S` down a fifth, `P`/`p` and `G`/`g` to the
-  parallel and counter-parallel chord, `N` up a semitone, `v` to a diminished chord (`vv` adds the
+  relative and the counter chord, `N` up a semitone, `v` to a diminished chord (`vv` adds the
   diminished seventh). Capitals are major, small letters minor.
 - The chord is voiced in close position under its top note: a held degree when you hold one, otherwise
   the chord's highest tone. A bass figure puts the chosen tone in the bass, the nearest one below.

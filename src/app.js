@@ -124,7 +124,10 @@
       if (direct) { router.on(action.notes); if (old) router.off(old.notes); }
       sounds.set(action.id, { notes: action.notes, atom: action.atom, bass: action.bass });
       if (action.bass) continue;
-      if (action.chord) { gesture.chord = action.atom; gesture.chordNotes = action.notes; lastChord = action.notes; }
+      if (action.chord) {
+        lastChord = action.notes;
+        if (!action.restoring) { gesture.chord = action.atom; gesture.chordNotes = action.notes; }
+      }
       else gesture.atoms.set(action.id, { atom: action.atom, midi: action.notes[0] });
       showPlayed(action.atom, action.notes, action.chord);
     }
@@ -568,7 +571,7 @@
           const code = 'pointer:' + event.pointerId;
           if (!pressed.has(code)) return;
           pressed.delete(code);
-          apply(instrument.up(code));
+          apply(instrument.up(code, event.type === 'pointercancel'));
           renderLit();
         };
         button.addEventListener('pointerup', end);

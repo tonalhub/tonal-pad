@@ -131,6 +131,20 @@ test('a selector held with a chord works in either order and ends with the key',
   assert.equal(k.down('KeyD', key('KeyD', { shiftKey: true }))[0].atom, 'D');
 });
 
+test('releasing a held selector returns to the tapped selection, and step recording keeps the played chord', () => {
+  const k = newInstrument();
+  k.down('KeyP', key('KeyP')); k.up('KeyP');
+  k.down('KeyT', key('KeyT', { shiftKey: true }));
+  assert.equal(k.down('Quote', key('Quote', { key: "'" }))[0].atom, "Tp'");
+  const released = k.up('Quote');
+  assert.deepEqual(plain(released.map(a => [a.atom, a.restoring])), [['Tp', true]]);
+  k.up('KeyT');
+  // A tap with nothing held makes no sound; a cancelled touch selects nothing.
+  assert.equal(k.down('KeyG', key('KeyG')).length, 0);
+  k.up('KeyG', true);
+  assert.equal(k.pathShift, 'p');
+});
+
 test('a held semitone shift moves a chord as a whole and spells it as a bracket', () => {
   const k = newInstrument();
   k.down('KeyB', key('KeyB'));

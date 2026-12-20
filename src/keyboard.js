@@ -141,14 +141,21 @@
       this.scaleAlters = [0, 0, 0, 0, 0, 0, 0];
       this.octaveKeys = new Set(); this.selectorKeys = new Map(); this.modifiers = new Map();
       this.held = new Map(); this.letters = new Set(); this.order = 0;
-      this.relation = undefined; this.diminished = undefined; this.seventh = ''; this.figure = '';
+      this.latched = {};
       this.target = undefined; this.flipped = undefined; this.anchor = undefined;
     }
-    get pathShift() { return this.relation; }
-    get pathV() { return this.diminished; }
-    get seventhShift() { return this.seventh; }
-    get figureShift() { return this.figure; }
     sum(kind) { let v = 0; for (const m of this.modifiers.values()) if (m.kind === kind) v += m.amount; return v; }
+    // Held changes form a temporary layer over the user's tapped choices.
+    get selection() {
+      if (!this.selectorKeys.size) return this.latched;
+      const active = { ...this.latched };
+      for (const hold of this.selectorKeys.values()) Object.assign(active, hold.change);
+      return active;
+    }
+    get pathShift() { return this.selection.relation; }
+    get pathV() { return this.selection.diminished; }
+    get seventhShift() { return this.selection.seventh ?? ''; }
+    get figureShift() { return this.selection.figure ?? ''; }
     get octave() { return clamp(this.baseOctave + this.sum('octave'), -3, 3); }
     // ♯ and ♭ move by one semitone at most: no double sharps or flats from the keys.
     get alter() { return clamp(this.baseAlter + this.sum('accidental'), -1, 1); }
@@ -167,7 +174,7 @@
     /** Back to the start: octave 0, no ♭/♯, no relation, diminished, seventh or bass figure left on. */
     reset() {
       const moved = this.setOctave(0);
-      this.baseAlter = 0; this.relation = undefined; this.diminished = undefined; this.seventh = ''; this.figure = '';
+      this.baseAlter = 0; this.latched = {}; this.selectorKeys.clear();
       return [...moved, ...this.retuneAll()];
     }
     setColor(mark) { this.color = mark; return this.retuneAll(); }
@@ -188,9 +195,10 @@
       if (!h.harmony) return { atom: soprano, notes: [this.context.pitch(soprano)] };
       // The color where the chord allows it, otherwise the plain chord.
       // Likewise a bass figure the chord cannot take is left out.
+      const { relation, diminished, seventh, figure: bass } = this.selection;
       for (const color of this.color ? [this.color, ''] : ['']) {
-        for (const figure of this.figure ? [this.figure, ''] : ['']) {
-          const fn = harmonyText(h.harmony, color, this.relation, this.diminished, this.seventh, figure);
+        for (const figure of bass ? [bass, ''] : ['']) {
+          const fn = harmonyText(h.harmony, color, relation, diminished, seventh, figure);
           if (!fn) return;
           const atom = soprano + fn, notes = this.context.chord(atom, soprano ? 0 : this.octave);
           if (!notes.length) continue;
@@ -226,26 +234,18 @@
     down(code, key) {
       if (key.kind === 'path' || key.kind === 'seventh' || key.kind === 'figure') {
         if (this.selectorKeys.has(code)) return [];
-        // Held with a chord (either order: Tp or pT) a selector lasts while held; tapped alone it stays on.
-        const hold = { used: !this.idle };
-        this.selectorKeys.set(code, hold);
-        if (key.kind === 'seventh' || key.kind === 'figure') {
-          const field = key.kind;
-          this[field] = this[field] === key.mark ? '' : key.mark;
-          Object.assign(hold, { field, value: this[field] });
-          return this.retuneAll();
+        const active = this.selection;
+        const change = key.kind === 'seventh' ? { seventh: active.seventh === key.mark ? '' : key.mark }
+          : key.kind === 'figure' ? { figure: active.figure === key.mark ? '' : key.mark }
+          : key.letter === 'v' || key.letter === 'V' ? { diminished: active.diminished === key.letter ? undefined : key.letter }
+          : { relation: active.relation === key.letter ? undefined : key.letter };
+        const used = !this.idle;
+        this.selectorKeys.set(code, { used, change });
+        if ('relation' in change && [...this.held.values()].some(h => h.harmony && !harmonyText(h.harmony, '', this.pathShift, this.pathV))) {
+          this.selectorKeys.delete(code);
+          return [];
         }
-        if (key.letter === 'v' || key.letter === 'V') {
-          this.diminished = this.diminished === key.letter ? undefined : key.letter;
-          Object.assign(hold, { field: 'diminished', value: this.diminished });
-          return this.retuneAll();
-        }
-        const before = this.relation;
-        this.relation = before === key.letter ? undefined : key.letter;
-        // A relation never silently drops an operator from an overlong path.
-        if ([...this.held.values()].some(h => h.harmony && !harmonyText(h.harmony, '', this.relation, this.diminished))) { this.relation = before; return []; }
-        Object.assign(hold, { field: 'relation', value: this.relation });
-        return this.retuneAll();
+        return used ? this.retuneAll() : [];
       }
       if (key.kind === 'octave') {
         if (this.octaveKeys.has(code)) return [];
@@ -294,7 +294,7 @@
           const previous = (h.harmony.minor ? h.harmony.letter.toLowerCase() : h.harmony.letter) + h.harmony.extensions.join('');
           if (continues(previous, ext)) {
             const literal = (compound.minor ? compound.letter.toLowerCase() : compound.letter) + compound.extensions.join('');
-            if (!H.validPath(literal) || !harmonyText(compound, '', this.relation, this.diminished)) return [];
+            if (!H.validPath(literal) || !harmonyText(compound, '', this.pathShift, this.pathV)) return [];
             const actions = this.change(id, compound);
             if (actions.length) return actions;
           }
@@ -326,13 +326,13 @@
       return [];
     }
 
-    up(code) {
+    up(code, cancel = false) {
       const hold = this.selectorKeys.get(code);
       if (hold) {
         this.selectorKeys.delete(code);
-        // Used in a chord: it ends with the key; the sounding chord keeps its name until released.
-        if (hold.used && hold.field && hold.value && this[hold.field] === hold.value) this[hold.field] = hold.field === 'seventh' || hold.field === 'figure' ? '' : undefined;
-        return [];
+        if (!hold.used && !cancel) Object.assign(this.latched, hold.change);
+        // Releasing a shift restores the sound, but Step keeps the deliberately played chord.
+        return hold.used ? this.retuneAll().map(action => ({ ...action, restoring: true })) : [];
       }
       if (this.octaveKeys.delete(code)) return [];
       this.letters.delete(code);
@@ -351,8 +351,11 @@
         // A held ♯ / ♭ springs back; a fixed one stays until it is tapped again.
         return modifier.amount ? this.retuneAll() : [];
       }
-      if (this.held.delete(code)) { if (this.target === code) this.target = undefined; return [{ type: 'off', id: code }]; }
-      return [];
+      const h = this.held.get(code);
+      if (!h) return [];
+      this.held.delete(code);
+      if (this.target === code) this.target = undefined;
+      return [{ type: 'off', id: code }];
     }
 
     /** Focus lost: stop everything and forget held keys. */
