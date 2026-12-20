@@ -399,13 +399,13 @@ test('screen text: language choice and complete Korean and German tables', () =>
   assert.equal(L.t('de', 'Sending to {0}, channel {1}.', 'IAC', 2), 'Sende an IAC, Kanal 2.');
   assert.equal(L.t('ko', 'Unknown words'), 'Unknown words', 'untranslated text stays English');
   // Pad titles are built from parts in keyboard.js.
-  assert.equal(L.title('ko', 'Degree 5 — the top note while held'), '5도 — 누르고 있는 동안 맨 위 음');
+  assert.equal(L.title('ko', 'Degree 5 — the top note while held'), '음도 5 — 누르고 있는 동안 맨 윗음');
   assert.equal(L.title('de', 'Relation P — hold with a chord (either order), or tap to keep it on (Shift+P)'),
     'Parallele P – mit einem Akkord halten (beliebige Reihenfolge) oder tippen, damit es bleibt (Shift+P)');
   assert.equal(L.title('ko', 'Bass: third (,) — hold with a chord (either order), or tap to keep it on'),
-    '베이스: 3음 (,) — 코드와 함께 누름(순서 무관) 또는 탭하면 유지');
+    '베이스: 3음 (,) — 화음과 함께 누름(순서 무관) 또는 탭하면 유지');
   assert.equal(L.title('de', 'Tonic, major (Shift+T)'), 'Tonika, Dur (Shift+T)');
-  assert.equal(L.title('ko', 'Accent (> Shift) — hold while striking, or tap to latch'), '악센트 (> Shift) — 치는 동안 누름 또는 탭하면 유지');
+  assert.equal(L.title('ko', 'Accent (> Shift) — hold while striking, or tap to latch'), '악센트 (> Shift) — 타격하는 동안 누름 또는 탭하면 유지');
 });
 
 test('the fifth pad row reads Arp, m, flat, sharp, octave down, octave up; the scale switch shows ∆ (major) or ∇ (minor)', () => {
