@@ -28,7 +28,7 @@ and the pad builds the chord in whatever key you are in.
 | --- | --- | --- |
 | `T` `S` `D` | Tonic, subdominant, dominant (major) | C, F, G |
 | `t` `s` `d` | The same functions as minor chords | Cm, Fm, Gm |
-| `P` / `p` | *Parallele*: the relative chord, as in `Tp` | `Tp` = Am |
+| `P` / `p` | *Parallelklang*: the relative chord, as in `Tp` | `Tp` = Am |
 | `G` / `g` | *Gegenklang*: the counter chord, as in `Tg` | `Tg` = Em |
 | `SP` / `dP` | The double dominant and the subdominant's subdominant (`DD` and `SS` are script grammar, not pad keys) | `SP` = D, `dP` = B♭ |
 | `N` / `n` | A semitone up: the Neapolitan chord | `N` = D♭ |
