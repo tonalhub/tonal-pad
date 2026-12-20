@@ -231,7 +231,7 @@
       k2: '<kbd>Shift</kbd>+<kbd>D</kbd> 다음 <kbd>\'</kbd>',
       h2: 'D를 누른 채 7음 추가: G7, <code>D\'</code>, V⁷. <kbd>,</kbd>도 누르면 베이스가 3음이 됩니다: <code>D\',</code>, V⁶₅. 7음처럼 베이스 기호(<kbd>.</kbd> <kbd>,</kbd> <kbd>:</kbd> <kbd>;</kbd> <kbd>/</kbd> <kbd>\\</kbd>)도 화음과 함께 누르는 동안 적용되며, 혼자 탭하면 다시 탭할 때까지 모든 화음에 유지됩니다.',
       k3: '<kbd>p</kbd> 다음 <kbd>Shift</kbd>+<kbd>T</kbd>',
-      h3: '평행 단화음, C장조에서 A단화음(<code>Tp</code>, vi). 관계는 다시 누를 때까지 유지됩니다.',
+      h3: '평행화음(Parallelklang), C장조에서 A단화음(<code>Tp</code>, vi). 관계는 다시 누를 때까지 유지됩니다.',
       k4: '<kbd>Shift</kbd>+<kbd>S</kbd> 다음 <kbd>Shift</kbd>+<kbd>P</kbd>',
       h4: 'C장조에서 <code>SP</code>(II)는 더블 도미넌트인 D장화음입니다. <kbd>D</kbd> 후 <kbd>Shift</kbd>+<kbd>P</kbd>는 B♭(<code>dP</code>, ♭VII)입니다. <code>DD</code>와 <code>SS</code>는 스크립트 문법이며 패드 키가 아닙니다.',
       k5: '<kbd>Shift</kbd>+<kbd>V</kbd> 다음 <kbd>Shift</kbd>+<kbd>D</kbd>',
