@@ -330,7 +330,7 @@
       originalText.set(node, { en, shown: text });
     }
     for (const el of root.querySelectorAll('[title],[aria-label],optgroup[label]')) {
-      if (el.closest('#lang')) continue;
+      if (el.id !== 'lang' && el.closest('#lang')) continue;
       let saved = originalAttr.get(el);
       if (!saved) originalAttr.set(el, saved = {});
       for (const name of ['title', 'aria-label', 'label']) {
@@ -341,6 +341,16 @@
         if (current !== text) el.setAttribute(name, text);
         saved[name] = { en, shown: text };
       }
+    }
+    // Localized markup is rebuilt on every language change.
+    for (const link of root.querySelectorAll('[data-i18n] a[href]')) {
+      const url = new URL(link.href);
+      if (url.origin === 'https://tonalscript.com' &&
+          (url.pathname === '/' || LANGS.some(code => url.pathname === '/' + code + '/'))) {
+        url.pathname = lang === 'en' ? '/' : '/' + lang + '/';
+      } else if (url.origin !== 'https://app.tonalscript.com') continue;
+      url.searchParams.set('lang', lang);
+      link.href = url.href;
     }
   }
 
