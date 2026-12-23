@@ -33,23 +33,34 @@
   }
 
   /**
-   * Recorded notes from MuseScore General (MIT, see samples/LICENSE.md), fetched once after the
-   * first gesture. Until a file has arrived the synthesized sound plays instead.
+   * Recorded notes (the soft piano made from MuseScore General, MIT, see samples/LICENSE.md). The files
+   * are fetched as soon as the page opens and decoded once the first gesture starts the sound, so the
+   * first notes already play the recording instead of switching sound a moment later.
    */
   class SampleBank {
-    constructor(prefix, roots) { this.prefix = prefix; this.roots = roots; this.buffers = new Map(); this.loading = false; }
+    constructor(prefix, roots) { this.prefix = prefix; this.roots = roots; this.buffers = new Map(); this.pending = new Map(); this.bytes = undefined; }
+    /** Fetch the files without decoding them: no AudioContext is needed before a gesture. */
+    prefetch() {
+      if (this.bytes || typeof fetch !== 'function') return;
+      this.bytes = new Map(this.roots.map(root => [root, fetch(this.prefix + root + '.m4a')
+        .then(r => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(r.status))))]));
+      for (const bytes of this.bytes.values()) bytes.catch(() => { /* reported when decoded */ });
+    }
     load(ctx) {
-      if (this.loading || typeof fetch !== 'function') return;
-      this.loading = true;
+      if (this.pending.size) return;
+      this.prefetch();
+      if (!this.bytes) return;
       for (const root of this.roots) {
-        fetch(this.prefix + root + '.m4a')
-          .then(r => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(r.status))))
+        const ready = this.bytes.get(root)
           .then(data => new Promise((ok, fail) => { const p = ctx.decodeAudioData(data, ok, fail); if (p && p.catch) p.catch(fail); }))
-          .then(buffer => this.buffers.set(root, buffer))
-          .catch(() => { /* keep the synthesized fallback for this root */ });
+          .then(buffer => { this.buffers.set(root, buffer); return buffer; });
+        ready.catch(() => { /* keep the synthesized fallback for this root */ });
+        this.pending.set(root, ready);
       }
     }
-    /** The loaded root nearest to `note`, for pitched banks. */
+    /** The root nearest to `note` among every root (loaded or not), for pitched banks. */
+    root(note) { return this.roots.reduce((best, root) => (Math.abs(root - note) < Math.abs(best - note) ? root : best)); }
+    /** The loaded root nearest to `note`. */
     nearest(note) {
       let best;
       for (const root of this.buffers.keys()) if (best === undefined || Math.abs(root - note) < Math.abs(best - note)) best = root;
@@ -59,10 +70,13 @@
   const PIANO_ROOTS = [21, 27, 33, 39, 45, 51, 57, 63, 69, 75, 81, 87, 93, 99, 105, 108];
   const DRUM_NOTES = Array.from({ length: 47 }, (_, i) => 35 + i);
   const SAMPLES = 'samples/';
+  /** The 88 keys, and how long a note waits for its piano sample before the made piano plays instead. */
+  const PIANO_LOW = 21, PIANO_HIGH = 108, SAMPLE_WAIT = 0.35, SHORT_HOLD = 0.12;
 
   class Synth {
     constructor() { this.ctx = undefined; this.voices = new Map(); this.volume = 0.16; this.tone = 'piano';
-      this.piano = new SampleBank(SAMPLES + 'piano/piano-', PIANO_ROOTS); this.drums = new SampleBank(SAMPLES + 'drums/drum-', DRUM_NOTES); }
+      this.piano = new SampleBank(SAMPLES + 'piano/piano-', PIANO_ROOTS); this.drums = new SampleBank(SAMPLES + 'drums/drum-', DRUM_NOTES);
+      this.piano.prefetch(); }
     async start() {
       const Ctx = root.AudioContext || root.webkitAudioContext;
       if (!Ctx) throw new Error('This browser cannot play sound.');
@@ -106,18 +120,52 @@
       a.start(t); b.start(t);
       return { gain, oscillators: [a, b] };
     }
-    /** The piano sample nearest the note, retuned; the made piano until a sample is near enough. */
+    /**
+     * The piano sample nearest the note, retuned. A sample still decoding is waited for briefly, so the
+     * opening notes do not start as the made piano and change sound; the made piano plays only when a
+     * file is missing or slow. Notes beyond the 88 keys (A0–C8) sound an octave inside them.
+     */
     pianoVoice(note) {
-      const root = this.piano.nearest(note);
-      if (root !== undefined && Math.abs(root - note) <= 6) {
-        const t = this.ctx.currentTime, src = this.ctx.createBufferSource(), gain = this.ctx.createGain();
-        src.buffer = this.piano.buffers.get(root);
-        src.playbackRate.value = Math.pow(2, (note - root) / 12);
-        gain.gain.value = this.volume * 4;
-        src.connect(gain); gain.connect(this.out); src.start(t);
-        return { gain, oscillators: [src], release: 0.15 };
-      }
-      return this.madePiano(note);
+      while (note < PIANO_LOW) note += 12;
+      while (note > PIANO_HIGH) note -= 12;
+      const root = this.piano.root(note);
+      if (this.piano.buffers.has(root)) return this.sampleVoice(note, root, this.piano.buffers.get(root));
+      const pending = this.piano.pending.get(root);
+      if (!pending) return this.madePiano(note);
+      // The voice waits for its sample. A key released meanwhile still sounds briefly when the sample arrives.
+      const gain = this.ctx.createGain(), voice = { gain, oscillators: [], release: 0.15, waiting: true }, asked = this.ctx.currentTime;
+      gain.gain.value = this.volume * 4; gain.connect(this.out);
+      const timer = setTimeout(() => {
+        if (!voice.waiting) return;
+        voice.waiting = false;
+        if (voice.cancelled || voice.released) return;
+        const made = this.madePiano(note);
+        voice.gain = made.gain; voice.oscillators.push(...made.oscillators); voice.release = made.release;
+      }, SAMPLE_WAIT * 1000);
+      pending.then(buffer => {
+        if (!voice.waiting || voice.cancelled || this.ctx.currentTime - asked > SAMPLE_WAIT) return;
+        clearTimeout(timer); voice.waiting = false;
+        const t = this.ctx.currentTime, src = this.sampleSource(note, root, buffer);
+        src.connect(gain); src.start(t); voice.oscillators.push(src);
+        if (voice.released) {
+          gain.gain.setValueAtTime(gain.gain.value, t + SHORT_HOLD);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t + SHORT_HOLD + voice.release);
+          src.stop(t + SHORT_HOLD + voice.release + 0.02); src.onended = () => src.disconnect();
+        }
+      }, () => { /* the timer plays the made piano */ });
+      return voice;
+    }
+    sampleSource(note, root, buffer) {
+      const src = this.ctx.createBufferSource();
+      src.buffer = buffer;
+      src.playbackRate.value = Math.pow(2, (note - root) / 12);
+      return src;
+    }
+    sampleVoice(note, root, buffer) {
+      const src = this.sampleSource(note, root, buffer), gain = this.ctx.createGain();
+      gain.gain.value = this.volume * 4;
+      src.connect(gain); gain.connect(this.out); src.start(this.ctx.currentTime);
+      return { gain, oscillators: [src], release: 0.15 };
     }
     /**
      * Until the piano samples arrive: a piano-like tone made with Web Audio. Slightly stretched
@@ -165,13 +213,15 @@
       const v = this.voices.get(note);
       if (!v || !this.ctx) return;
       this.voices.delete(note);
+      // Still waiting for its sample: a retrigger or sound-off cancels it, a key release keeps a short note.
+      if (v.waiting) { if (release !== undefined && release < 0.05) v.cancelled = true; else v.released = true; return; }
       const t = this.ctx.currentTime, r = release === undefined ? (v.release || 0.18) : release;
       v.gain.gain.cancelScheduledValues(t);
       v.gain.gain.setValueAtTime(Math.max(v.gain.gain.value, 0.0001), t);
       v.gain.gain.exponentialRampToValueAtTime(0.0001, t + r);
       for (const o of v.oscillators) { try { o.stop(t + r + 0.02); } catch { /* already stopped */ } o.onended = () => o.disconnect(); }
     }
-    panic() { for (const note of [...this.voices.keys()]) this.noteOff(note); }
+    panic() { for (const [note, v] of [...this.voices]) { if (v.waiting) v.cancelled = true; this.noteOff(note); } }
   }
 
   /**

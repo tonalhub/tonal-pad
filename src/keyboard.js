@@ -123,6 +123,8 @@
   }
 
   const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  /** Octave steps from the middle register: four reach every key of an 88-key piano (A0–C8). */
+  const OCTAVES = 4;
   const continues = (path, next) => !/^[TSDtsd]$/.test(next) || (path === next && (next === 'D' || next === 'S'));
   function harmonyText(h, color = '', relation, diminished, seventh = '', figure = '') {
     const path = chordPath(h.letter, h.minor, h.extensions) + (relation || '') + (diminished === 'V' ? 'vv' : diminished || '');
@@ -156,18 +158,18 @@
     get pathV() { return this.selection.diminished; }
     get seventhShift() { return this.selection.seventh ?? ''; }
     get figureShift() { return this.selection.figure ?? ''; }
-    get octave() { return clamp(this.baseOctave + this.sum('octave'), -3, 3); }
+    get octave() { return clamp(this.baseOctave + this.sum('octave'), -OCTAVES, OCTAVES); }
     // ♯ and ♭ move by one semitone at most: no double sharps or flats from the keys.
     get alter() { return clamp(this.baseAlter + this.sum('accidental'), -1, 1); }
     get idle() { return !this.held.size; }
     get sounding() { return [...new Set([...this.held.values()].filter(h => !h.bass).flatMap(h => h.notes))].sort((a, b) => a - b); }
 
     setOctave(octave) {
-      const next = clamp(octave, -3, 3), delta = next - this.baseOctave;
+      const next = clamp(octave, -OCTAVES, OCTAVES), delta = next - this.baseOctave;
       if (!delta) return [];
       if (this.anchor !== undefined) this.anchor += 12 * delta;
       this.baseOctave = next;
-      for (const h of this.held.values()) if (h.base !== undefined) h.base = clamp(h.base + delta, -3, 3);
+      for (const h of this.held.values()) if (h.base !== undefined) h.base = clamp(h.base + delta, -OCTAVES, OCTAVES);
       return this.retuneAll();
     }
     setScale(alters) { this.scaleAlters = alters; return this.retuneAll(); }
@@ -184,13 +186,13 @@
     sound(h) {
       // A bass note: the degree one octave below the current octave, with the scale and ♭ / ♯.
       if (h.bass) {
-        const atom = H.degreeAtom(h.degree, clamp(this.octave - 1, -3, 3), clamp(this.scaleAlters[h.degree - 1] + this.alter, -2, 2));
+        const atom = H.degreeAtom(h.degree, clamp(this.octave - 1, -OCTAVES, OCTAVES), clamp(this.scaleAlters[h.degree - 1] + this.alter, -2, 2));
         return { atom, notes: [this.context.pitch(atom)] };
       }
       // b / # move a melody note by its accidental (3 → 3b); a chord moves as a whole.
       const shift = h.harmony ? this.alter : 0;
       const soprano = h.degree === undefined ? '' : H.degreeAtom(h.degree,
-        h.base === undefined ? this.octave : clamp(h.base + this.sum('octave'), -3, 3),
+        h.base === undefined ? this.octave : clamp(h.base + this.sum('octave'), -OCTAVES, OCTAVES),
         clamp(this.scaleAlters[h.degree - 1] + this.alter - shift, -2, 2));
       if (!h.harmony) return { atom: soprano, notes: [this.context.pitch(soprano)] };
       // The color where the chord allows it, otherwise the plain chord.
@@ -273,10 +275,10 @@
         let base = this.baseOctave;
         if (this.autoOctave && this.anchor !== undefined && this.context.nearest) {
           // Auto octave: the octave nearest the previous note.
-          base = clamp(this.context.nearest(H.degreeAtom(key.degree, 0, alter), this.anchor), -3, 3) - heldOctave;
+          base = clamp(this.context.nearest(H.degreeAtom(key.degree, 0, alter), this.anchor), -OCTAVES, OCTAVES) - heldOctave;
         }
         const h = { order: ++this.order, degree: key.degree, base, ...this.sound({ degree: key.degree, base }) };
-        const sounding = clamp(base + heldOctave, -3, 3);
+        const sounding = clamp(base + heldOctave, -OCTAVES, OCTAVES);
         this.anchor = this.context.pitch(H.degreeAtom(key.degree, sounding, alter));
         if (this.autoOctave) this.baseOctave = sounding;
         this.held.set(code, h);

@@ -496,3 +496,14 @@ test('the language picker announces its label in the selected language and keeps
   }
   assert.equal(P.i18n.t('ko', 'Key'), '조성');
 });
+
+test('8 and 9 step four octaves each way, so every key of an 88-key piano (A0–C8) is in reach', () => {
+  const k = newInstrument();
+  k.setOctave(-9);
+  assert.equal(k.octave, -4);
+  assert.deepEqual(plain(k.down('Digit6', key('Digit6')))[0].notes, [21], 'degree 6 is A0');
+  k.up('Digit6');
+  k.setOctave(9);
+  assert.equal(k.octave, 4);
+  assert.deepEqual(plain(k.down('Digit1', key('Digit1')))[0].notes, [108], 'degree 1 is C8');
+});
